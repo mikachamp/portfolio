@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHAMP OS case study</title>
-<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 33 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 13 agents, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M7 24V8l9 10 9-10v16' fill='none' stroke='%23ff9d42' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 35 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 13 agents, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -19,12 +20,12 @@
 <p class="eyebrow">Case study &middot; Multi-agent system &middot; 2026</p>
 <h1>CHAMP OS: a multi-agent system with human approval gates</h1>
 <p><span class="badge">In progress</span><span class="badge warn">Security hardening in review</span></p>
-<p class="lede">A multi-agent system: a lead agent orchestrates 33 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates. A separate always-on fleet of 13 agents runs the day-to-day under PM2, with an Electron desktop app as the control surface and a folder of plain markdown files as the shared memory. This page shows how it is wired, where the data goes, and which safety work is done and which is still planned.</p>
+<p class="lede">A lead agent orchestrates 35 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day. An Electron desktop app provides the control surface and a local vault of markdown files holds shared memory.</p>
 <div class="meta">
-<div><b>My role</b><span>Creator and systems architect</span></div>
+<div><b>My role</b><span>AI developer &middot; I built it, using Claude Code as my AI coding tool</span></div>
 <div><b>Stack</b><span>Claude Code &middot; Gemini (Antigravity) &middot; Node.js &middot; PM2 &middot; Electron &middot; Obsidian vault &middot; Three.js</span></div>
-<div><b>Scale</b><span>33 role agents &middot; always-on fleet of 1 orchestrator + 13 agents</span></div>
-<div><b>Status</b><span>Working locally; moving to a lean orchestrator</span></div>
+<div><b>Scale</b><span>35 role agents &middot; always-on fleet of 1 orchestrator + 13 agents</span></div>
+<div><b>Status</b><span>Working locally; moving to the target architecture</span></div>
 </div>
 </header>
 
@@ -36,30 +37,32 @@
 <h2 id="s1">What it is for, and what I built</h2>
 <div class="brief">
 <div><b>Problem</b><p>I wanted one place to hand work to AI agents and keep my notes, with every task tracked, reviewed and approved by me, instead of a pile of separate dashboards and chats.</p></div>
-<div><b>My role</b><p>I designed the architecture and built the system: the agent fleet, the desktop app and the vault layout.</p></div>
-<div><b>What I built</b><p>A lead agent that hands tasks from a markdown queue to 33 specialist role agents, with lock files, leases, review and security gates, and my approval before anything ships. Alongside it, an always-on PM2 fleet: an orchestrator that routes requests and runs a &ldquo;Director&rdquo; check-in loop, 13 agents and a local-model service. There is also an Electron app with an Agent Chat page and a 3D graph of the vault.</p></div>
-<div><b>Status</b><p>Runs on my Windows PC. Next steps: apply the security hardening that is in review, then replace the always-on fleet with one orchestrator and short-lived role agents.</p></div>
+<div><b>My role</b><p>I designed the system and built it, using Claude Code as my AI coding tool (alongside Gemini via Antigravity).</p></div>
+<div><b>What it is</b><p>One workspace combining specialist role agents for tracked build tasks, an always-on background fleet for daily briefings and audits, and a desktop control app with signed approvals.</p></div>
+<div><b>Status</b><p>Runs locally on my Windows PC. Roles and architecture are unified below, alongside the planned target architecture.</p></div>
 </div>
 </section>
 
-<section class="wide" aria-labelledby="s2">
+<section class="wide" id="roles-architecture" aria-labelledby="s2">
 <div class="col">
-<p class="n">02 &middot; Architecture</p>
-<h2 id="s2">The always-on fleet: an orchestrator, 13 agents and a markdown vault</h2>
-<p>The desktop app never runs agent logic itself. Its main process starts the fleet with <code>pm2 start</code> and talks to the services over HTTP on the same PC. Every service writes its results into the vault through one shared module. Models are called through another shared module: it can use a local model and falls back to Gemini; the Researcher and the app chat page call Anthropic.</p>
+<p class="n">02 &middot; Roles &amp; Architecture</p>
+<h2 id="s2">Agent roles, today's pipeline, and the target architecture</h2>
+<p>A lead agent orchestrates 35 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day.</p>
+<h3 class="subhead">Today's setup <span class="today">Today</span></h3>
+<p>The desktop app never runs agent logic itself. Its main process manages the local background fleet over localhost and reads shared vault state. Model calls use a local model first with cloud fallback; web research and the app chat use Anthropic.</p>
 </div>
 <p class="dg-tools"><span class="dg-hint" id="h-arch">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
 <svg viewBox="0 0 960 744" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
 <title id="arch-t">CHAMP OS architecture</title>
-<desc id="arch-d">The main path, drawn first: Mika assigns and approves tasks at the terminal or with a signed Agent Chat line. A lead agent, Claude Code or Gemini via Antigravity (cloud models), orchestrates 33 specialist role agents through a markdown task queue with lock files in the Obsidian vault. Tasks pass an explorer, builder roles, a reviewer, a design and UX check, security and privacy roles and a scribe. A human approval gate stops anything that publishes, sends, pushes, deletes, spends or changes security settings, and only Mika marks a task done. Below it, a smaller always-on fleet: a desktop app (Electron) and a PM2 fleet of one orchestrator and 13 agents on this PC. Its model provider is a local model by default with a Gemini fallback. The Researcher agent and the app chat page call Anthropic (Claude). Everything is stored as markdown in the vault on the local disk.</desc>
+<desc id="arch-d">The main path, drawn first: Mika assigns and approves tasks at the terminal or with a signed Agent Chat line. A lead agent, Claude Code or Gemini via Antigravity (cloud models), orchestrates 35 specialist role agents through a markdown task queue with lock files in the Obsidian vault. Tasks pass an explorer, builder roles, a reviewer, a design and UX check, security and privacy roles and a scribe. A human approval gate stops anything that publishes, sends, pushes, deletes, spends or changes security settings, and only Mika marks a task done. Below it, a smaller always-on fleet: a desktop app (Electron) and a PM2 fleet of one orchestrator and 13 agents on this PC. Its model provider is a local model by default with a Gemini fallback. The Researcher agent and the app chat page call Anthropic (Claude). Everything is stored as markdown in the vault on the local disk.</desc>
 <defs>
 <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
 <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-a"/></marker>
 <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-c"/></marker>
 </defs>
 <rect class="grp" x="20" y="44" width="920" height="300" rx="12"/>
-<text class="tt" x="36" y="70">Main path: a lead agent orchestrates 33 specialist role agents</text>
+<text class="tt" x="36" y="70">Main path: a lead agent orchestrates 35 specialist role agents</text>
 <text class="ts" x="36" y="88">tasks move through a markdown queue with lock files, and through human, review and security gates</text>
 <rect class="bx" x="36" y="104" width="170" height="96" rx="8"/>
 <text class="t" x="48" y="126">You (Mika)</text>
@@ -74,7 +77,7 @@
 <path class="ln" d="M206,152 H246" marker-end="url(#am)"/>
 <path class="ln" d="M446,152 H486" marker-end="url(#am)"/>
 <rect class="grp" x="486" y="100" width="438" height="232" rx="10"/>
-<text class="t" x="500" y="122">33 specialist role agents</text>
+<text class="t" x="500" y="122">35 specialist role agents</text>
 <text class="ts" x="500" y="138">run by the lead, in a fixed pipeline</text>
 <rect class="bx" x="498" y="148" width="204" height="50" rx="6"/>
 <text class="tn" x="508" y="169">1 Explorer</text>
@@ -106,19 +109,19 @@
 <rect class="grp-l" x="20" y="376" width="920" height="118" rx="12"/>
 <text class="tt" x="36" y="402">Obsidian vault &middot; plain markdown files on the local disk</text>
 <rect class="bx" x="36" y="414" width="213" height="68" rx="8"/>
-<text class="t" x="48" y="436">Tasks/ queue</text>
+<text class="t" x="48" y="436">Task queue</text>
 <text class="ts" x="48" y="454">one file per task</text>
 <text class="ts" x="48" y="470">lock files + 30-min leases</text>
 <rect class="bx" x="261" y="414" width="213" height="68" rx="8"/>
-<text class="t" x="273" y="436">Results/ and Lessons/</text>
+<text class="t" x="273" y="436">Results and lessons</text>
 <text class="ts" x="273" y="454">a result note per task</text>
 <text class="ts" x="273" y="470">lessons per role</text>
 <rect class="bx" x="486" y="414" width="213" height="68" rx="8"/>
-<text class="t" x="498" y="436">Logs/ and Agents/</text>
+<text class="t" x="498" y="436">Logs and state</text>
 <text class="ts" x="498" y="454">fleet output and state</text>
 <text class="ts" x="498" y="470">briefings &middot; audits &middot; logs</text>
 <rect class="bx" x="711" y="414" width="213" height="68" rx="8"/>
-<text class="t" x="723" y="436">Notes/</text>
+<text class="t" x="723" y="436">Notes</text>
 <text class="ts" x="723" y="454">plans, playbooks</text>
 <text class="ts" x="723" y="470">context agents read</text>
 <path class="ln-a" d="M640,516 V494" marker-end="url(#aa)"/>
@@ -160,28 +163,100 @@
 </svg>
 </div>
 <div class="col">
-<p class="foot-note">Source: <code>agents/ecosystem.config.cjs</code> (the fleet: 1 orchestrator + 13 agents, plus an optional local-model service), <code>agents/shared/llm.js</code>, <code>agents/shared/obsidian.js</code> and <code>app/main.js</code>.</p>
+<p class="foot-note">Source: local fleet configuration, shared model caller, vault helper module, and desktop main process.</p>
+
+<h3 class="subhead">Target architecture <span class="planned">In progress / planned</span></h3>
+<p>To replace polling and scattered text scans with one audited local core, the system is moving toward five connected layers (in progress / planned):</p>
+</div>
+<div class="dg" tabindex="0" role="region" aria-label="Target architecture diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 960 360" role="img" aria-labelledby="tgt-t tgt-d" xmlns="http://www.w3.org/2000/svg">
+<title id="tgt-t">CHAMP OS target architecture (in progress / planned)</title>
+<desc id="tgt-d">Target architecture labeled in progress / planned: requests from Mika and agents enter through one MCP gateway with path jails and audit logs, backed by an orchestrator with budgets, a SQLite knowledge engine with hybrid search, a task queue with leases, and an observe and protect layer for evals and human approval gates.</desc>
+<defs>
+<marker id="dm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+<marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-a"/></marker>
+<marker id="dc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-c"/></marker>
+</defs>
+<rect class="grp-c" x="20" y="20" width="920" height="320" rx="12"/>
+<text class="tt tc" x="36" y="48">Target architecture &middot; in progress / planned</text>
+<text class="ts" x="36" y="66">moving from polling and raw file access to one audited front door, indexed retrieval and leased execution</text>
+
+<rect class="bx-g" x="36" y="92" width="170" height="106" rx="8"/>
+<text class="t" x="48" y="118">MCP Gateway</text>
+<text class="ts" x="48" y="138">planned front door</text>
+<text class="ts" x="48" y="156">token-gated calls</text>
+<text class="ts" x="48" y="174">path jail &amp; audit trail</text>
+
+<path class="ln-a" d="M206,145 H246" marker-end="url(#da)"/>
+
+<rect class="bx-a" x="246" y="92" width="210" height="106" rx="8"/>
+<text class="t" x="258" y="118">Orchestrator + Budgets</text>
+<text class="ts" x="258" y="138">in progress / planned</text>
+<text class="ts" x="258" y="156">routing &amp; concurrency</text>
+<text class="ts" x="258" y="174">token &amp; cost caps</text>
+
+<path class="ln" d="M456,120 H496" marker-end="url(#dm)"/>
+<path class="ln" d="M456,170 H496" marker-end="url(#dm)"/>
+
+<rect class="bx" x="496" y="84" width="210" height="84" rx="8"/>
+<text class="t" x="508" y="108">SQLite Knowledge Engine</text>
+<text class="ts" x="508" y="126">in progress / planned</text>
+<text class="ts" x="508" y="144">FTS5 + embeddings + graph</text>
+
+<rect class="bx" x="496" y="182" width="210" height="84" rx="8"/>
+<text class="t" x="508" y="206">Task Queue with Leases</text>
+<text class="ts" x="508" y="224">in progress / planned</text>
+<text class="ts" x="508" y="242">atomic claim &amp; TTL leases</text>
+
+<path class="ln-c" d="M706,126 H736" marker-end="url(#dc)"/>
+<path class="ln-c" d="M706,224 H736" marker-end="url(#dc)"/>
+
+<rect class="bx-c" x="736" y="92" width="188" height="174" rx="8"/>
+<text class="t" x="748" y="118">Observe &amp; Protect</text>
+<text class="ts" x="748" y="138">in progress / planned</text>
+<text class="ts" x="748" y="160">golden eval suites</text>
+<text class="ts" x="748" y="178">security &amp; privacy gates</text>
+<text class="ts" x="748" y="196">prompt-injection bounds</text>
+<text class="ts" x="748" y="214">signed human approval</text>
+<text class="ts" x="748" y="232">before public actions</text>
+
+<text class="ts" x="36" y="308">Status note: retrieval spike and queue projection prototyped locally; rollout across live workflows is in progress / planned.</text>
+</svg>
+</div>
+
+<div class="col">
+<h3 class="subhead">35 specialist roles by group</h3>
+<p>Rather than spinning up 35 separate interfaces, the lead assigns work across six specialist role groups (every role shares strict limits: never push, publish, delete, send or spend without Mika's approval):</p>
+<div class="role-groups">
+<div class="rg-card"><h4>Planning &amp; Architecture <span class="rg-count">3</span></h4><p><code>solutions-architect</code>, <code>researcher</code>, <code>explorer</code> — architecture diagrams, ADRs, codebase search, web research.</p></div>
+<div class="rg-card"><h4>Builders &amp; Content <span class="rg-count">6</span></h4><p><code>web-builder</code>, <code>motion-3d-builder</code>, <code>app-builder</code>, <code>engine-developer</code>, <code>case-study-writer</code>, <code>content-designer</code> — sites, Three.js, apps, engines, copy.</p></div>
+<div class="rg-card"><h4>Design, UX &amp; A11y <span class="rg-count">3</span></h4><p><code>design-librarian</code>, <code>ux-psychologist</code>, <code>accessibility-auditor</code> — visual patterns, usability briefs, contrast &amp; keyboard checks.</p></div>
+<div class="rg-card"><h4>Quality, Evals &amp; Cost <span class="rg-count">4</span></h4><p><code>reviewer</code>, <code>eval-runner</code>, <code>cost-monitor</code>, <code>performance-seo</code> — code review, golden regression runs, budget &amp; load checks.</p></div>
+<div class="rg-card"><h4>Security &amp; Privacy <span class="rg-count">6</span></h4><p><code>sql-security</code>, <code>ai-agent-security</code>, <code>electron-security</code>, <code>dependency-auditor</code>, <code>web-security</code>, <code>privacy-guard</code> — read-only hardening and leak scans.</p></div>
+<div class="rg-card"><h4>Ops, Vault &amp; Domain <span class="rg-count">13</span></h4><p><code>scribe</code>, <code>git-keeper</code>, <code>github-organizer</code>, <code>maintenance</code>, <code>manufacturing-specialist</code>, <code>life-admin</code>, <code>fitness</code>, <code>learning</code>, <code>business-expert</code>, <code>career-expert</code>, <code>memory</code>, <code>network-security</code>, <code>applications</code>.</p></div>
+</div>
+<p class="rg-note">All 35 roles share one registry and follow a fixed build pipeline (explore &rarr; build &rarr; review &rarr; UX check &rarr; security &amp; privacy &rarr; scribe) before reaching the human gate.</p>
 </div>
 </section>
 
 <section class="col" aria-labelledby="s2b">
-<h3 id="s2b">What each service does</h3>
+<h3 id="s2b">Always-on fleet: what each background service does</h3>
 <div class="tbl"><table>
 <thead><tr><th>Service</th><th>Job (from its code)</th></tr></thead>
 <tbody>
-<tr><td>orchestrator</td><td>An LLM classifies each request and forwards it to one of 12 agents. The Director checks agent states every 30 s and can pause or resume an agent. It posts check-ins and status remarks into Agent Chat.</td></tr>
-<tr><td>life-admin</td><td>Morning briefing 07:00, end-of-day wrap 18:00, weekly plan Mondays 08:00</td></tr>
-<tr><td>fitness</td><td>Daily fitness note at 06:00</td></tr>
-<tr><td>learning</td><td>Evening study plan at 20:00</td></tr>
-<tr><td>memory</td><td>Summarises notes into <code>Notes/Memory Index.md</code></td></tr>
+<tr><td>orchestrator</td><td>An LLM classifies each request and forwards it to one of 12 routed agents. The Director checks agent states periodically and posts check-ins into Agent Chat.</td></tr>
+<tr><td>life-admin</td><td>Morning briefing, end-of-day wrap, and Monday weekly plan</td></tr>
+<tr><td>fitness</td><td>Daily morning fitness note</td></tr>
+<tr><td>learning</td><td>Evening study plan</td></tr>
+<tr><td>memory</td><td>Summarises notes into a central memory index</td></tr>
 <tr><td>vault-manager</td><td>Watches a &ldquo;raw files&rdquo; drop folder (processing is a stub)</td></tr>
 <tr><td>researcher</td><td>Web research through Claude's web search tool; saves the answer and sources</td></tr>
 <tr><td>builder</td><td>Generates project files into its own output folder; never runs or installs anything</td></tr>
 <tr><td>business-, manufacturing-, career-expert</td><td>Advice agents with their own system prompts</td></tr>
-<tr><td>network-security</td><td>Daily 04:00: checks the agent services are reachable from this PC only and reads the firewall state</td></tr>
-<tr><td>it-security</td><td>Daily 04:15: <code>npm audit</code> and checks that <code>.env</code> is git-ignored; reports only</td></tr>
-<tr><td>maintenance</td><td>Sundays 05:00: <code>npm outdated</code> report. <code>npm update</code> runs only when called directly for one named project</td></tr>
-<tr><td>offline-llm</td><td>Optional bridge to a local model: LM Studio, or a standalone llama-server for a GGUF file</td></tr>
+<tr><td>network-security</td><td>Daily check that agent services stay local-only and reads firewall state</td></tr>
+<tr><td>it-security</td><td>Daily dependency audit and checks that secret config stays git-ignored; reports only</td></tr>
+<tr><td>maintenance</td><td>Weekly outdated-package report; updates run only when called directly for one project</td></tr>
+<tr><td>offline-llm</td><td>Optional bridge to a local model runtime (LM Studio or llama-server)</td></tr>
 </tbody></table></div>
 </section>
 
@@ -269,19 +344,19 @@
 <rect class="grp-l" x="706" y="84" width="218" height="326" rx="8"/>
 <text class="t" x="720" y="108">Vault (local markdown)</text>
 <rect class="bx" x="720" y="120" width="190" height="50" rx="6"/>
-<text class="tn" x="730" y="140">Tasks/ queue + locks</text>
+<text class="tn" x="730" y="140">Task queue + locks</text>
 <text class="ts" x="730" y="158">one file per task</text>
 <rect class="bx" x="720" y="178" width="190" height="50" rx="6"/>
-<text class="tn" x="730" y="198">Results/ and Lessons/</text>
+<text class="tn" x="730" y="198">Results and lessons</text>
 <text class="ts" x="730" y="216">result and lessons</text>
 <rect class="bx" x="720" y="236" width="190" height="50" rx="6"/>
-<text class="tn" x="730" y="256">Logs/</text>
+<text class="tn" x="730" y="256">Logs</text>
 <text class="ts" x="730" y="274">briefings &middot; research</text>
 <rect class="bx" x="720" y="294" width="190" height="50" rx="6"/>
-<text class="tn" x="730" y="314">Logs/Agents/</text>
+<text class="tn" x="730" y="314">Agent state</text>
 <text class="ts" x="730" y="332">state file per agent</text>
 <rect class="bx" x="720" y="352" width="190" height="50" rx="6"/>
-<text class="tn" x="730" y="372">Notes/</text>
+<text class="tn" x="730" y="372">Notes</text>
 <text class="ts" x="730" y="390">plans &middot; context for agents</text>
 <path class="ln" d="M815,410 V426" marker-end="url(#bm)"/>
 <rect class="bx" x="706" y="430" width="218" height="70" rx="8"/>
@@ -295,7 +370,7 @@
 </svg>
 </div>
 <div class="col">
-<p class="foot-note">Source: <code>agents/shared/llm.js</code> (local first, Gemini fallback, <code>LLM_PROVIDER</code>), <code>agents/researcher/index.js</code>, the <code>ai:chat</code> handler in <code>app/main.js</code>, each agent's <code>scheduleJob</code> and <code>writeNote</code> calls.</p>
+<p class="foot-note">Source: shared model caller, Researcher service, desktop chat handler, and scheduled agent jobs.</p>
 </div>
 </section>
 
@@ -354,7 +429,7 @@
 <text class="t" x="664" y="298">5 &middot; Agent runs</text><text class="ts" x="664" y="316">Director triggers it</text><text class="ts" x="664" y="332">Working &rarr; model &rarr; note</text>
 <path class="ln-a" d="M737,346 V370" marker-end="url(#ca)"/>
 <rect class="bx" x="652" y="374" width="170" height="70" rx="8"/>
-<text class="t" x="664" y="396">6 &middot; Saved</text><text class="ts" x="664" y="414">note under Logs/&hellip;</text><text class="ts" x="664" y="430">+ chat and director log</text>
+<text class="t" x="664" y="396">6 &middot; Saved</text><text class="ts" x="664" y="414">note saved to vault</text><text class="ts" x="664" y="430">+ chat and director log</text>
 <path class="ln-a" d="M822,311 H916 V124" marker-end="url(#ca)"/>
 <rect class="bx" x="846" y="50" width="140" height="70" rx="8"/>
 <text class="t" x="858" y="74">7 &middot; Result</text><text class="ts" x="858" y="92">posted back in</text><text class="ts" x="858" y="108">Agent Chat</text>
@@ -362,7 +437,7 @@
 </div>
 <div class="col">
 <p>The approval step has two parts. A model reads my reply and decides whether I agreed, which is a soft check. Then plain code accepts only the 8 listed actions, such as the morning briefing or a security audit; that is the hard limit. Nothing on the list deletes files, installs packages or pushes code. The Builder only writes files and never runs them, and <code>npm update</code> is not on the Director's list.</p>
-<p class="foot-note">Source: <code>DIRECTOR_ACTIONS</code>, <code>handleDirectorAnswer</code> and <code>runDirectorAction</code> in <code>agents/orchestrator/index.js</code>; <code>announceSession</code> in <code>app/main.js</code>.</p>
+<p class="foot-note">Source: orchestrator action allowlist and desktop session check-in handler.</p>
 </div>
 </section>
 
@@ -375,7 +450,7 @@
 <li><span><span class="today">Today</span></span><b>Local-only services.</b> The agent services can only be reached from this PC, and the network-security agent checks that every night.</li>
 <li><span><span class="today">Today</span></span><b>What goes to the cloud.</b> If LM Studio is down, the shared caller sends that prompt to Google Gemini; prompts can include vault context such as tasks and notes. Setting <code>LLM_PROVIDER=local</code> turns the fallback off. The Researcher agent and the app's chat page always send their prompts to Anthropic. The IT-security and maintenance agents contact the npm registry, and the desktop app loads its fonts from Google Fonts. Those are the outside calls in the current code.</li>
 <li><span><span class="today">Today</span></span><b>Where data lives.</b> In the vault: plain markdown on the local disk. Agent state, briefings, research, chat transcripts and PM2 logs are all files there. There is no database and no sync service in the code.</li>
-<li><span><span class="today">Today</span></span><b>Secrets.</b> API keys live in <code>.env</code> files that are git-ignored in both <code>agents/</code> and <code>app/</code>. The IT-security agent checks that nightly. The app's Anthropic key is read in the Electron main process, not in the page.</li>
+<li><span><span class="today">Today</span></span><b>Secrets.</b> API keys live in git-ignored local environment config files. The IT-security agent checks that nightly. The app's Anthropic key is read in the Electron main process, not in the page.</li>
 <li><span><span class="today">Today</span></span><b>Desktop app boundary.</b> <code>contextIsolation: true</code> and <code>nodeIntegration: false</code>. The page reaches files and the system only through the functions the preload script exposes.</li>
 <li><span><span class="today">Today</span></span><b>Approval gates.</b> The Director runs only the 8 listed actions, and only after my reply. The Builder writes files into its own folder with a path-escape check and never executes them. IT security only reports. Maintenance only reports on its schedule; it runs <code>npm update</code> only when called for one named project.</li>
 </ul>
@@ -387,8 +462,8 @@
 <p class="n">06 &middot; Stack, numbers, limits, next</p>
 <h2 id="s6">The facts, with sources</h2>
 <div class="nums">
-<div><b>33</b><span>specialist role agents the lead agent can hand a task to</span></div>
-<div><b>15</b><span>PM2 processes: 1 orchestrator + 13 agents + 1 local-model service</span></div>
+<div><b>35</b><span>specialist role agents the lead agent can hand a task to</span></div>
+<div><b>15</b><span>background processes: 1 orchestrator + 13 agents + 1 local-model service</span></div>
 <div><b>12</b><span>agents the orchestrator can route a request to</span></div>
 <div><b>8</b><span>actions the Director may run, after a reply</span></div>
 <div><b>8</b><span>scheduled jobs across 6 agents</span></div>
