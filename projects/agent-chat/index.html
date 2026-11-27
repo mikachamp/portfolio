@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agent Chat case study</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23d4ff4f'/></svg>">
 <meta name="description" content="How Agent Chat works: an Electron desktop app that is the approval channel between Mika and his AI agents. HMAC-signed approvals, a strict approve grammar with a live preview, a replay ledger, a hardened Electron setup and a Needs-you inbox.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,13 +19,13 @@
 <header class="col">
 <p class="eyebrow">Case study &middot; Desktop app &middot; Agent security &middot; 2026</p>
 <h1>Agent Chat: the approval channel between me and my agents</h1>
-<p><span class="badge">Version 1.2.2</span><span class="badge">Latest security reviews: 0 High, 0 Medium</span></p>
-<p class="lede">My AI agents and I talk in one shared chat. Anyone can write in it, so anyone could write &ldquo;approved&rdquo;. Agent Chat is the Electron app I designed so that only one thing counts as my approval: a line I typed in the app, in an exact format, signed by the app's main process. Everything else, from any agent, is advice.</p>
+<p><span class="badge">Version 1.5.0</span><span class="badge">Latest security reviews: 0 High, 0 Medium</span></p>
+<p class="lede">My AI agents and I talk in one shared chat. Anyone can write in it, so anyone could write &ldquo;approved&rdquo;. Agent Chat is the Electron app I designed so that only one thing counts as my approval: a line signed by the app's main process when I approve in the window. Everything else, from any agent, is advice.</p>
 <div class="meta">
 <div><b>My role</b><span>Designed and directed; AI coding agents wrote much of the code</span></div>
 <div><b>Stack</b><span>Electron 44 &middot; Node.js &middot; plain JavaScript &middot; node:test &middot; electron-builder</span></div>
-<div><b>Tests</b><span>113 unit + 130 end-to-end checks, all passing</span></div>
-<div><b>Status</b><span>Windows installer built; runs on my PC</span></div>
+<div><b>Tests</b><span>155 unit + end-to-end suites, all passing</span></div>
+<div><b>Status</b><span>Version 1.5.0 Windows installer built; runs on my PC</span></div>
 </div>
 </header>
 
@@ -38,7 +39,7 @@
 <div><b>Problem</b><p>Agents read the chat and act on it. A message such as &ldquo;go ahead&rdquo;, &ldquo;approved by Mika&rdquo;, or a line copied from earlier must never be taken as my go-ahead, whoever wrote it.</p></div>
 <div><b>My role</b><p>I designed the trust model and directed the build; AI coding agents wrote much of the code under my direction. I reviewed each release and had it security-reviewed. It is my own project and runs on my PC.</p></div>
 <div><b>What it is</b><p>A frameless desktop chat over one append-only log file. Agents post with a small command-line tool. I post from the app, and my lines are signed. A strict grammar decides which signed lines are approvals.</p></div>
-<div><b>Status</b><p>Version 1.2.2, with an unsigned Windows installer. The latest reviews found no High or Medium issues, only Low and cosmetic ones.</p></div>
+<div><b>Status</b><p>Version 1.5.0, with an unsigned Windows installer. It adds a Reports tab, one-click Approve, sender avatars, safe file attachments, and a Files finder.</p></div>
 </div>
 </section>
 
@@ -451,12 +452,25 @@
 <p class="foot-note">All of these pass the sender check first. Source: <code>trusted</code> and <code>handle</code> in <code>main.js</code>; <code>preload.js</code>; the T-0080 Electron security review.</p>
 </section>
 
+<section class="col" aria-labelledby="s5c">
+<p class="n">05b &middot; Daily workflow tools (1.3 to 1.5)</p>
+<h2 id="s5c">Reports, one-click approve, avatars, attachments, and Files</h2>
+<p>Once the trust boundary held, I added the tools I needed every day without weakening the rules around signing or file access.</p>
+<ul class="sec-list">
+<li><span><span class="today">Today</span></span><b>Reports tab.</b> Scans finished task results on disk, groups them by task and project, and shows review verdicts (<code>PASS</code>, <code>PASS WITH FIXES</code>, <code>FAIL</code>). Plain notes open in a text-only modal; HTML reports open in a separate sandboxed window with JavaScript disabled.</li>
+<li><span><span class="today">Today</span></span><b>One-click Approve.</b> Tasks waiting for review can be approved with a single click and a confirmation step instead of typing the full approval line by hand. The main process still builds, checks, and signs the line, and blocks rapid double-approvals in the same session.</li>
+<li><span><span class="today">Today</span></span><b>Sender avatars.</b> Each teammate and agent gets a distinct avatar so long threads are easy to scan, while only verified first-copy lines from <code>Mika</code> receive the lock and <code>Signed</code> badge.</li>
+<li><span><span class="today">Today</span></span><b>Safe file attachments.</b> I can drag, drop, or pick up to 5 files (20 MB each) in the composer, and agents can attach files from the CLI. Files are stored by SHA-256 hash, checked by magic bytes (refusing executables and active scripts), and opened in safe viewers: raster and SVG images via <code>&lt;img&gt;</code>, PDFs in a locked-down Chromium viewer, HTML with scripts off, and markdown or text as plain text.</li>
+<li><span><span class="today">Today</span></span><b>Files finder.</b> A dedicated <b>Files</b> view lists every shared attachment newest first, filterable by channel, task, sender, type, or filename, with <b>Open</b> and <b>Jump to message</b>.</li>
+</ul>
+</section>
+
 <section class="col" aria-labelledby="s6">
 <p class="n">06 &middot; Stack, results, limits, next</p>
 <h2 id="s6">The facts, with sources</h2>
 <div class="nums">
-<div><b>113</b><span>unit tests, all passing (node:test)</span></div>
-<div><b>130</b><span>end-to-end checks: 28 app, 25 agents panel, 68 UX, 9 packaged</span></div>
+<div><b>155</b><span>unit &amp; security tests, all passing (node:test)</span></div>
+<div><b>44</b><span>e2e checks across approve, reports, and attachments</span></div>
 <div><b>0 / 0</b><span>High / Medium findings in the latest reviews</span></div>
 <div><b>2</b><span>approval forms; everything else is a message</span></div>
 </div>
@@ -471,7 +485,8 @@
 <tr><td>1.1.3</td><td>The strict approval grammar.</td></tr>
 <tr><td>1.2.0</td><td>New interface: Needs you, draft approval, live preview, look-alike sender marks, honest status line. Unit tests went from 46 to 102; e2e 28, agents 25, UX 62, packaged 9, all passing. Electron security review: 0 High, 0 Medium, 1 Low.</td></tr>
 <tr><td>1.2.1</td><td>Quotes of my signed lines no longer show a lock. Approvals are tied to when the review started. Questions are no longer dropped after 48 hours. Digit look-alikes and badge imitations are marked. 110 unit tests and 64 UX checks. Agent security review: 0 High, 0 Medium, 2 Low.</td></tr>
-<tr><td>1.2.2</td><td>Calmer notes, Needs you capped at 4 cards with &ldquo;Show more&rdquo;, 44 px touch targets on narrow windows, and a bare draft is refused. 113 unit tests, 68 UX checks. Agent security spot check: 0 High, 0 Medium, 2 Low (cosmetic). The signing, grammar, ledger, fuses, CSP and <code>app://</code> code was unchanged in all three releases.</td></tr>
+<tr><td>1.2.2</td><td>Calmer notes, Needs you capped at 4 cards with &ldquo;Show more&rdquo;, 44 px touch targets on narrow windows, and a bare draft is refused. 113 unit tests, 68 UX checks.</td></tr>
+<tr><td>1.3.0 &ndash; 1.5.0</td><td>Added the Reports tab with sandboxed HTML previews, one-click Approve with duplicate-click protection, sender avatars, magic-byte-checked file attachments, and the Files finder. 155 unit tests and all e2e suites passing.</td></tr>
 </tbody></table></div>
 
 <figure class="pair">
