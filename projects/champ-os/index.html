@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHAMP OS case study</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M7 24V8l9 10 9-10v16' fill='none' stroke='%23ff9d42' stroke-width='3'/%3E%3C/svg%3E">
-<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 35 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 13 agents, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
+<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 41 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 13 agents, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -20,11 +20,11 @@
 <p class="eyebrow">Case study &middot; Multi-agent system &middot; 2026</p>
 <h1>CHAMP OS: a multi-agent system with human approval gates</h1>
 <p><span class="badge">In progress</span><span class="badge warn">Security hardening in review</span></p>
-<p class="lede">A lead agent orchestrates 35 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day. An Electron desktop app provides the control surface and a local vault of markdown files holds shared memory.</p>
+<p class="lede">A lead agent orchestrates 41 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day. An Electron desktop app provides the control surface and a local vault of markdown files holds shared memory.</p>
 <div class="meta">
 <div><b>My role</b><span>AI developer &middot; I built it, using Claude Code as my AI coding tool</span></div>
 <div><b>Stack</b><span>Claude Code &middot; Gemini (Antigravity) &middot; Node.js &middot; PM2 &middot; Electron &middot; Obsidian vault &middot; Three.js</span></div>
-<div><b>Scale</b><span>35 role agents &middot; always-on fleet of 1 orchestrator + 13 agents</span></div>
+<div><b>Scale</b><span>41 role agents &middot; always-on fleet of 1 orchestrator + 13 agents</span></div>
 <div><b>Status</b><span>Working locally; moving to the target architecture</span></div>
 </div>
 </header>
@@ -47,7 +47,7 @@
 <div class="col">
 <p class="n">02 &middot; Roles &amp; Architecture</p>
 <h2 id="s2">Agent roles, today's pipeline, and the target architecture</h2>
-<p>A lead agent orchestrates 35 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day.</p>
+<p>A lead agent orchestrates 41 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day.</p>
 <h3 class="subhead">Today's setup <span class="today">Today</span></h3>
 <p>The desktop app never runs agent logic itself. Its main process manages the local background fleet over localhost and reads shared vault state. Model calls use a local model first with cloud fallback; web research and the app chat use Anthropic.</p>
 </div>
@@ -55,14 +55,14 @@
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
 <svg viewBox="0 0 960 744" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
 <title id="arch-t">CHAMP OS architecture</title>
-<desc id="arch-d">The main path, drawn first: Mika assigns and approves tasks at the terminal or with a signed Agent Chat line. A lead agent, Claude Code or Gemini via Antigravity (cloud models), orchestrates 35 specialist role agents through a markdown task queue with lock files in the Obsidian vault. Tasks pass an explorer, builder roles, a reviewer, a design and UX check, security and privacy roles and a scribe. A human approval gate stops anything that publishes, sends, pushes, deletes, spends or changes security settings, and only Mika marks a task done. Below it, a smaller always-on fleet: a desktop app (Electron) and a PM2 fleet of one orchestrator and 13 agents on this PC. Its model provider is a local model by default with a Gemini fallback. The Researcher agent and the app chat page call Anthropic (Claude). Everything is stored as markdown in the vault on the local disk.</desc>
+<desc id="arch-d">The main path, drawn first: Mika assigns and approves tasks at the terminal or with a signed Agent Chat line. A lead agent, Claude Code or Gemini via Antigravity (cloud models), orchestrates 41 specialist role agents through a markdown task queue with lock files in the Obsidian vault. Tasks pass an explorer, builder roles, a reviewer, a design and UX check, security and privacy roles and a scribe. A human approval gate stops anything that publishes, sends, pushes, deletes, spends or changes security settings, and only Mika marks a task done. Below it, a smaller always-on fleet: a desktop app (Electron) and a PM2 fleet of one orchestrator and 13 agents on this PC. Its model provider is a local model by default with a Gemini fallback. The Researcher agent and the app chat page call Anthropic (Claude). Everything is stored as markdown in the vault on the local disk.</desc>
 <defs>
 <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
 <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-a"/></marker>
 <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-c"/></marker>
 </defs>
 <rect class="grp" x="20" y="44" width="920" height="300" rx="12"/>
-<text class="tt" x="36" y="70">Main path: a lead agent orchestrates 35 specialist role agents</text>
+<text class="tt" x="36" y="70">Main path: a lead agent orchestrates 41 specialist role agents</text>
 <text class="ts" x="36" y="88">tasks move through a markdown queue with lock files, and through human, review and security gates</text>
 <rect class="bx" x="36" y="104" width="170" height="96" rx="8"/>
 <text class="t" x="48" y="126">You (Mika)</text>
@@ -77,7 +77,7 @@
 <path class="ln" d="M206,152 H246" marker-end="url(#am)"/>
 <path class="ln" d="M446,152 H486" marker-end="url(#am)"/>
 <rect class="grp" x="486" y="100" width="438" height="232" rx="10"/>
-<text class="t" x="500" y="122">35 specialist role agents</text>
+<text class="t" x="500" y="122">41 specialist role agents</text>
 <text class="ts" x="500" y="138">run by the lead, in a fixed pipeline</text>
 <rect class="bx" x="498" y="148" width="204" height="50" rx="6"/>
 <text class="tn" x="508" y="169">1 Explorer</text>
@@ -225,17 +225,17 @@
 </div>
 
 <div class="col">
-<h3 class="subhead">35 specialist roles by group</h3>
-<p>Rather than spinning up 35 separate interfaces, the lead assigns work across six specialist role groups (every role shares strict limits: never push, publish, delete, send or spend without Mika's approval):</p>
+<h3 class="subhead">41 specialist roles by group</h3>
+<p>Rather than spinning up 41 separate interfaces, the lead assigns work across six specialist role groups (every role shares strict limits: never push, publish, delete, send or spend without Mika's approval):</p>
 <div class="role-groups">
-<div class="rg-card"><h4>Planning &amp; Architecture <span class="rg-count">3</span></h4><p><code>solutions-architect</code>, <code>researcher</code>, <code>explorer</code> — architecture diagrams, ADRs, codebase search, web research.</p></div>
+<div class="rg-card"><h4>Planning &amp; Architecture <span class="rg-count">4</span></h4><p><code>solutions-architect</code>, <code>researcher</code>, <code>explorer</code>, <code>product-manager</code> — architecture diagrams, ADRs, codebase search, web research, scoping and priorities.</p></div>
 <div class="rg-card"><h4>Builders &amp; Content <span class="rg-count">6</span></h4><p><code>web-builder</code>, <code>motion-3d-builder</code>, <code>app-builder</code>, <code>engine-developer</code>, <code>case-study-writer</code>, <code>content-designer</code> — sites, Three.js, apps, engines, copy.</p></div>
 <div class="rg-card"><h4>Design, UX &amp; A11y <span class="rg-count">3</span></h4><p><code>design-librarian</code>, <code>ux-psychologist</code>, <code>accessibility-auditor</code> — visual patterns, usability briefs, contrast &amp; keyboard checks.</p></div>
-<div class="rg-card"><h4>Quality, Evals &amp; Cost <span class="rg-count">4</span></h4><p><code>reviewer</code>, <code>eval-runner</code>, <code>cost-monitor</code>, <code>performance-seo</code> — code review, golden regression runs, budget &amp; load checks.</p></div>
+<div class="rg-card"><h4>Quality, Evals &amp; Cost <span class="rg-count">5</span></h4><p><code>reviewer</code>, <code>eval-runner</code>, <code>cost-monitor</code>, <code>performance-seo</code>, <code>acceptance-tester</code> — code review, golden regression runs, budget &amp; load checks, acceptance tests.</p></div>
 <div class="rg-card"><h4>Security &amp; Privacy <span class="rg-count">6</span></h4><p><code>sql-security</code>, <code>ai-agent-security</code>, <code>electron-security</code>, <code>dependency-auditor</code>, <code>web-security</code>, <code>privacy-guard</code> — read-only hardening and leak scans.</p></div>
-<div class="rg-card"><h4>Ops, Vault &amp; Domain <span class="rg-count">13</span></h4><p><code>scribe</code>, <code>git-keeper</code>, <code>github-organizer</code>, <code>maintenance</code>, <code>manufacturing-specialist</code>, <code>life-admin</code>, <code>fitness</code>, <code>learning</code>, <code>business-expert</code>, <code>career-expert</code>, <code>memory</code>, <code>network-security</code>, <code>applications</code>.</p></div>
+<div class="rg-card"><h4>Ops, Vault &amp; Domain <span class="rg-count">17</span></h4><p><code>scribe</code>, <code>git-keeper</code>, <code>github-organizer</code>, <code>maintenance</code>, <code>manufacturing-specialist</code>, <code>life-admin</code>, <code>fitness</code>, <code>learning</code>, <code>business-expert</code>, <code>career-expert</code>, <code>memory</code>, <code>network-security</code>, <code>applications</code>, <code>finance</code>, <code>client-manager</code>, <code>legal-compliance</code>, <code>release-coordinator</code>.</p></div>
 </div>
-<p class="rg-note">All 35 roles share one registry and follow a fixed build pipeline (explore &rarr; build &rarr; review &rarr; UX check &rarr; security &amp; privacy &rarr; scribe) before reaching the human gate.</p>
+<p class="rg-note">All 41 roles share one registry and follow a fixed build pipeline (explore &rarr; build &rarr; review &rarr; UX check &rarr; security &amp; privacy &rarr; scribe) before reaching the human gate.</p>
 </div>
 </section>
 
@@ -462,7 +462,7 @@
 <p class="n">06 &middot; Stack, numbers, limits, next</p>
 <h2 id="s6">The facts, with sources</h2>
 <div class="nums">
-<div><b>35</b><span>specialist role agents the lead agent can hand a task to</span></div>
+<div><b>41</b><span>specialist role agents the lead agent can hand a task to</span></div>
 <div><b>15</b><span>background processes: 1 orchestrator + 13 agents + 1 local-model service</span></div>
 <div><b>12</b><span>agents the orchestrator can route a request to</span></div>
 <div><b>8</b><span>actions the Director may run, after a reply</span></div>

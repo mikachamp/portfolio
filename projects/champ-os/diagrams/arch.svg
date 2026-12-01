@@ -6,14 +6,14 @@
 <svg viewBox="0 0 960 744" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg" class="dgfile">
 <g class="dg">
 <title id="arch-t">CHAMP OS architecture</title>
-<desc id="arch-d">The main path, drawn first: Mika assigns and approves tasks at the terminal or with a signed Agent Chat line. A lead agent, Claude Code or Gemini via Antigravity (cloud models), orchestrates 35 specialist role agents through a markdown task queue with lock files in the Obsidian vault. Tasks pass an explorer, builder roles, a reviewer, a design and UX check, security and privacy roles and a scribe. A human approval gate stops anything that publishes, sends, pushes, deletes, spends or changes security settings, and only Mika marks a task done. Below it, a smaller always-on fleet: a desktop app (Electron) and a PM2 fleet of one orchestrator and 13 agents on this PC. Its model provider is a local model by default with a Gemini fallback. The Researcher agent and the app chat page call Anthropic (Claude). Everything is stored as markdown in the vault on the local disk.</desc>
+<desc id="arch-d">The main path, drawn first: Mika assigns and approves tasks at the terminal or with a signed Agent Chat line. A lead agent, Claude Code or Gemini via Antigravity (cloud models), orchestrates 41 specialist role agents through a markdown task queue with lock files in the Obsidian vault. Tasks pass an explorer, builder roles, a reviewer, a design and UX check, security and privacy roles and a scribe. A human approval gate stops anything that publishes, sends, pushes, deletes, spends or changes security settings, and only Mika marks a task done. Below it, a smaller always-on fleet: a desktop app (Electron) and a PM2 fleet of one orchestrator and 13 agents on this PC. Its model provider is a local model by default with a Gemini fallback. The Researcher agent and the app chat page call Anthropic (Claude). Everything is stored as markdown in the vault on the local disk.</desc>
 <defs>
 <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
 <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-a"/></marker>
 <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-c"/></marker>
 </defs>
 <rect class="grp" x="20" y="44" width="920" height="300" rx="12"/>
-<text class="tt" x="36" y="70">Main path: a lead agent orchestrates 35 specialist role agents</text>
+<text class="tt" x="36" y="70">Main path: a lead agent orchestrates 41 specialist role agents</text>
 <text class="ts" x="36" y="88">tasks move through a markdown queue with lock files, and through human, review and security gates</text>
 <rect class="bx" x="36" y="104" width="170" height="96" rx="8"/>
 <text class="t" x="48" y="126">You (Mika)</text>
@@ -28,7 +28,7 @@
 <path class="ln" d="M206,152 H246" marker-end="url(#am)"/>
 <path class="ln" d="M446,152 H486" marker-end="url(#am)"/>
 <rect class="grp" x="486" y="100" width="438" height="232" rx="10"/>
-<text class="t" x="500" y="122">35 specialist role agents</text>
+<text class="t" x="500" y="122">41 specialist role agents</text>
 <text class="ts" x="500" y="138">run by the lead, in a fixed pipeline</text>
 <rect class="bx" x="498" y="148" width="204" height="50" rx="6"/>
 <text class="tn" x="508" y="169">1 Explorer</text>
