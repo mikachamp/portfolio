@@ -12,7 +12,7 @@ const P=[
 const CLOSE={0: "media/scene-2.jpg", 2: "media/scene-4.jpg", 4: "media/scene-3.jpg"};
 const $=s=>document.querySelector(s), stage=$('#stage'), lit=$('#lit');
 $('#dark').src=DARK; lit.src=LIT;
-let open=-1;
+let open=-1, activeP=null;
 P.forEach((p,i)=>{
   const h=document.createElement('div');h.className='hit';
   Object.assign(h.style,{left:(p.x-p.w/2)*100+'%',top:(p.y-p.h/2)*100+'%',width:p.w*100+'%',height:p.h*100+'%'});
@@ -36,10 +36,18 @@ function zoom(i){
   $('#back').classList.add('show');
 }
 function card(p){
-  $('#cname').textContent=p.n; $('#cnotes').textContent=p.notes;
+  activeP=p;
+  $('#cname').textContent=p.n; $('#cnotes').textContent=p.notes; $('#bagMsg').textContent='';
+  $('#add').textContent='Add to bag';
   const s=$('#sizes'); s.innerHTML='';
-  p.prices.forEach(([ml,pr],j)=>{const b=document.createElement('button');b.textContent=`${ml} · $${pr}`;if(!j)b.className='sel';b.onclick=()=>{[...s.children].forEach(c=>c.className='');b.className='sel'};s.appendChild(b)});
+  p.prices.forEach(([ml,pr],j)=>{const b=document.createElement('button');b.textContent=`${ml} · $${pr}`;if(!j)b.className='sel';b.onclick=()=>{[...s.children].forEach(c=>c.className='');b.className='sel';$('#bagMsg').textContent='';};s.appendChild(b)});
   $('#card').classList.add('show');
 }
-$('#back').onclick=()=>{open=-1;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1)};
+$('#add').onclick=()=>{
+  if(!activeP) return;
+  const sel=$('#sizes .sel')?.textContent || 'Standard';
+  $('#add').textContent='Added (demo)';
+  $('#bagMsg').textContent=`Added ${activeP.n} (${sel}) — concept demo only, no checkout.`;
+};
+$('#back').onclick=()=>{open=-1;activeP=null;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)$('#back').click()});

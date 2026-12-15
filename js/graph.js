@@ -21,6 +21,7 @@ function webgl() {
 // 2D fallback: each skill area and learning source with the projects it links to.
 function flat(data, byId) {
   box.classList.add('flat');
+  box.closest('.gsec')?.classList.add('is-flat');
   const hubs = data.nodes.filter(n => n.type !== 'project');
   const ul = document.createElement('ul');
   ul.className = 'gflat';

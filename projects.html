@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>All projects | Mika Williamson</title>
 <meta name="description" content="Every project in Mika Williamson's portfolio with its status: live, in progress, or practice and study.">
@@ -12,11 +12,12 @@
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://mikachamp.github.io/portfolio/projects.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M7 24V8l9 10 9-10v16' fill='none' stroke='%23ff9d42' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="">
+<link href="/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/back.css">
+<link rel="stylesheet" href="css/back.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top solid" id="nav" aria-label="Main">
@@ -33,7 +34,7 @@
     <p class="lede">Live means built and viewable (some run locally or on GitHub Pages). Concept means a design for a real business, not yet approved by the owner. Where a full case study does not exist yet, the card links to the preview.</p>
     <section class="gsec" aria-labelledby="graph-h">
       <h2 id="graph-h">How it connects</h2>
-      <p class="gintro">Projects, the skill areas they use and where I learned them. Hover a node to see its links; click a project to open it.</p>
+      <p class="gintro">Projects, the skill areas they use and where I learned them. <span class="gintro-live">Hover a node to see its links; click a project to open it.</span><span class="gintro-flat">Tap a project chip below to open it.</span></p>
       <div class="graph" id="graph" role="img" aria-label="Graph linking each project to its skill areas and learning sources"></div>
     </section>
     <div class="filters" role="group" aria-label="Filter projects by status">
@@ -142,7 +143,7 @@
           <h3>Agent Chat</h3>
           <p>Chat with a local model and review signed approvals: replies stream in with a Stop button, and the app only talks to local addresses.</p>
           <div class="stack"><span>Electron</span><span>Node</span><span>LM Studio</span></div>
-          <div class="links two"><a href="projects/agent-chat/index.html">Case study &rarr;</a><a href="projects/offline-chat/index.html">See the project &rarr;</a></div>
+          <div class="links"><a href="projects/agent-chat/index.html">Read the case study &rarr;</a></div>
         </article>
         <article class="pcard" id="roles" data-status="progress">
           <img class="pthumb" src="media/thumbs/roles-new.webp" alt="AI-generated illustration of specialist and security agent roles" width="640" height="400" loading="lazy" decoding="async">
@@ -174,5 +175,6 @@
 <script src="js/nav.js"></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/back.js"></script>
-<script type="module" src="js/graph.js"></script>
+<script type="module" src="js/graph.js"></script>
+</body>
 </html>

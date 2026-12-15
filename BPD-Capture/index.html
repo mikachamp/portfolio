@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BPD Capture Case Study</title>
 <meta name="description" content="How I designed and built BPD Capture, an offline field photo app for Blueprint Digital on Android and Windows, using Claude Code as my AI coding tool.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="">
+<link rel="stylesheet" href="/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: single reading column (~68ch) with full-width figures that break out to a wider measure; numbered steps because the process really is a sequence. */
 :root {
@@ -47,6 +46,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 figure { margin: 0; display: grid; gap: 10px; }
 figure img, figure video { width: 100%; max-width: 100%; height: auto; border-radius: 14px; display: block; background: #111; }
 figure video { max-width: 240px; margin-inline: auto; }
+@media (max-width: 760px) { figure video { max-width: 100%; } }
+[id] { scroll-margin-top: 72px; }
 figcaption { font: 400 .85rem/1.5 var(--f-head); color: var(--muted); max-width: 70ch; }
 .wide { width: 100%; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
@@ -77,7 +78,8 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
 }
 </style>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../css/back.css">
+<link rel="stylesheet" href="../css/back.css">
+</head>
 <body><nav class="pgback pad" aria-label="Page navigation"><a href="../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
 <main>
 
@@ -218,5 +220,6 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
 
 </main>
 <script src="../js/reveal.js" defer></script>
-<script src="../js/back.js"></script>
+<script src="../js/back.js"></script>
+</body>
 </html>

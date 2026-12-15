@@ -349,3 +349,27 @@ section.alt + section { padding-top: 96px; }
   nav.top .links a, .ddbtn { font-size: 13.5px; padding: 0 5px; }
 }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* T-0161: landscape mobile & coarse pointer touch targets, scroll-margin anchors, graph copy, and 12px mobile minimum labels */
+section[id], main section[id] { scroll-margin-top: 72px; }
+.gintro-flat { display: none; }
+.gsec.is-flat .gintro-live, .gsec:has(.graph.flat) .gintro-live { display: none; }
+.gsec.is-flat .gintro-flat, .gsec:has(.graph.flat) .gintro-flat { display: inline; }
+.gflat a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 12px; }
+.pcard .links a, .info .links a, .wrap a.btn { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 760px), (pointer: coarse), (max-height: 500px) {
+  .eyebrow, .tag, .badge, .now, .stack span { font-size: 12px; }
+  nav.top .wrap { height: 54px; }
+  nav.top .links { gap: 4px; align-items: center; font-size: 14px; }
+  nav.top .links a, nav.top .name, .ddbtn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; white-space: nowrap; }
+  nav.top .ddmenu a { min-height: 44px; display: flex; align-items: center; }
+  .gintro-live { display: none; }
+  .gintro-flat { display: inline; }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  .hero { min-height: min(100svh, 460px); }
+  .hero .wrap { padding-top: 64px; padding-bottom: 24px; }
+  .hero h1 { font-size: clamp(26px, 4.4vw, 36px); margin-bottom: 10px; }
+  .hero p.lede { font-size: 15px; margin-bottom: 16px; }
+  .now { margin-top: 14px; }
+}

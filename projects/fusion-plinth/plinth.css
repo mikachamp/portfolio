@@ -26,8 +26,8 @@ code{font:400 .88em var(--f-mono);background:var(--card);border:1px solid var(--
 .dg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .dg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .dg svg{display:block;width:100%;height:auto;min-width:800px}
-.dg-hint{display:none;font:400 .8rem var(--f-head);color:var(--muted)}
-@media (max-width:860px){.dg-hint{display:block}}
+.dg-hint{display:none;font:500 .85rem var(--f-head);color:var(--fg)}
+@media (max-width:1120px),(pointer:coarse){.dg-hint{display:inline-flex}}
 
 .dg .grp{fill:none;stroke:var(--line);stroke-width:1.5}
 .dg .grp-c{fill:var(--flag);fill-opacity:.06;stroke:var(--flag);stroke-width:1.5;stroke-dasharray:6 5}
@@ -42,7 +42,7 @@ code{font:400 .88em var(--f-mono);background:var(--card);border:1px solid var(--
 .dg text{font-family:var(--f-head);fill:var(--fg)}
 .dg .tt{font-size:15px;font-weight:700}
 .dg .t{font-size:13.5px;font-weight:600}
-.dg .ts{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.dg .ts{font-family:var(--f-mono);font-size:12px;fill:var(--muted)}
 .dg .tc{fill:var(--flag)}
 .dg .ta{fill:var(--accent)}
 .dg .mid{text-anchor:middle}

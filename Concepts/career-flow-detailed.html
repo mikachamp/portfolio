@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Career Flow</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preconnect" href="">
+<link rel="stylesheet" href="/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Stand-alone Career Flow: the detailed workshop (router from concept D2, H2D-style printer, CO2 laser, industrial arms) with the stage card and career timeline. */
 html, body { margin: 0; height: 100%; background: #0b0c0e; overflow: hidden; }
@@ -23,12 +22,12 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--
   padding: calc(18px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
 .card { pointer-events: auto; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.card .k { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+.card .k { font: 700 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
 .card h1 { margin: 6px 0 4px; font-size: 24px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 .card p { margin: 0; color: var(--fg-2); font-size: 14.5px; }
 .files { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-.files span { font: 500 11px var(--mono); color: var(--fg-2); padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; }
-.tag { font: 700 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); white-space: nowrap; }
+.files span { font: 500 12px var(--mono); color: var(--fg-2); padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; }
+.tag { font: 700 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); white-space: nowrap; }
 .bottom { pointer-events: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .play { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #1a1d22; color: var(--fg); font: 700 15px var(--mono); cursor: pointer; }
 .tl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -36,23 +35,24 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--
 .seg .bar { height: 4px; border-radius: 9px; background: rgba(255,255,255,.1); overflow: hidden; }
 .seg .bar i { display: block; height: 100%; width: 0; background: var(--amber); }
 .seg.ai .bar i { background: var(--ai); }
-.seg .y { font: 700 10.5px var(--mono); letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg .y { font: 700 12px var(--mono); letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seg .n { font-size: 13px; font-weight: 600; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seg.on .y { color: var(--amber); } .seg.ai.on .y { color: var(--ai); }
 .seg.on .n { color: var(--fg); }
 .play:focus-visible, .seg:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-@media (max-width: 640px) {
+@media (max-width: 640px), (pointer: coarse), (max-height: 500px) {
   .card { max-width: none; padding: 12px 14px; }
   .card h1 { font-size: 19px; }
   .card p { font-size: 13.5px; }
   .files { display: none; }
   .tag { display: none; }
-  .seg .n { font-size: 11.5px; }
-  .seg .y { font-size: 9.5px; }
+  .seg .n { font-size: 12px; }
+  .seg .y { font-size: 12px; }
 }
 </style>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../css/back.css"><body><nav class="pgback shift" aria-label="Page navigation"><a href="../projects.html#lab" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
+<link rel="stylesheet" href="../css/back.css"></head>
+<body><nav class="pgback shift" aria-label="Page navigation"><a href="../projects.html#lab" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
 <canvas id="scene" role="img" aria-label="Animation of Mika's career as a workshop: two robot arms load a CNC router and a CO2 laser cutter, both cut while a 3D printer prints a ring, the parts are assembled into a gyro watch winder, and the product becomes an AI agent network that runs every machine"></canvas>
 <div class="ui">
   <div class="top">
@@ -788,4 +788,5 @@ addEventListener('message', (e) => { const d = e.data || {}; if (d.type === 'pau
 if (reduce) { T = STAGES[3].t1 - 2; draw() } else { apply(0, 0, true); updUI(0); requestAnimationFrame(loop) }
 window.__cf = { set: (t) => { T = t; clearChips(); apply(T, .016, true); R.render(scene, cam); updUI(T) }, pause: () => { playing = false; setPlayBtn() } }
 </script>
-<script src="../js/back.js"></script></html>
+<script src="../js/back.js"></script></body>
+</html>

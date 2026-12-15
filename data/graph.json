@@ -8,7 +8,7 @@
     { "id": "eduvos", "label": "Eduvos", "type": "source" },
     { "id": "ztm", "label": "ZTM Academy", "type": "source" },
     { "id": "mika-os", "label": "CHAMP OS + Agent Chat", "type": "project", "href": "projects.html#mika-os" },
-    { "id": "offline-chat", "label": "Agent Chat", "type": "project", "href": "projects/offline-chat/index.html" },
+    { "id": "offline-chat", "label": "Agent Chat", "type": "project", "href": "projects/agent-chat/index.html" },
     { "id": "roles", "label": "Specialist & security roles", "type": "project", "href": "projects.html#roles" },
     { "id": "bpd-capture", "label": "BPD Capture", "type": "project", "href": "projects/bpd-capture/index.html" },
     { "id": "dog-breed", "label": "Dog Breed Classifier", "type": "project", "href": "projects/dog-breed-classifier/index.html" },

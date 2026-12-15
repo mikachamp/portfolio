@@ -41,10 +41,17 @@ footer{border-top:1px solid var(--line);padding-top:20px;font:400 .85rem var(--f
   .js-reveal .rv.rv-now { transition: none; }
 }
 
-/* T-0120: diagram tools line (scroll hint + "Open full size" link to diagrams/*.svg), thumb-sized targets */
-.dg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin:0 0 -6px;font:400 .85rem var(--f-head);color:var(--muted)}
+/* T-0120 / T-0161: diagram tools line (scroll hint badge + "Open full size" link + 44px tap targets) */
+.dg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 6px;font:400 .88rem var(--f-head);color:var(--muted)}
 .dg-tools .dg-hint{margin:0}
-.dg-full{display:inline-flex;align-items:center;min-height:44px;font:600 .9rem var(--f-head);margin-left:auto}
+.dg-full{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:600 .9rem var(--f-head);margin-left:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .dg-full::after{content:"\2197";margin-left:6px}
-/* T-0120: footer links and the top "All work" link get 44px-tall tap areas on every width */
-footer a[href*="projects.html"], footer a[href="https://github.com/mikachamp"], a.back { display: inline-flex; align-items: center; min-height: 44px; }
+footer a[href*="projects.html"], footer a[href="https://github.com/mikachamp"], a.back, .btn, p.btn-row a, p.arch-new a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width:1120px), (pointer:coarse), (max-height:500px){
+  .eyebrow,.meta b,.n,.badge,.dg-tools{font-size:12px}
+  .dg-hint{display:inline-flex!important;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:12.5px}
+  .dg-hint::before{content:"Swipe \2194";color:var(--accent);font:700 12px var(--f-mono);white-space:nowrap}
+  .dg{box-shadow:inset -22px 0 18px -16px rgba(127,195,185,.35)}
+}
+
+[id]{scroll-margin-top:72px}

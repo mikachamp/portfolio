@@ -3,7 +3,7 @@
 // Pauses the animation when the hero is off-screen or the tab is hidden; shows what it's machining.
 const frame = document.getElementById('heroScene'), now = document.getElementById('now'), nav = document.getElementById('nav')
 const hero = frame && frame.closest('.hero')
-const still = matchMedia('(max-width: 640px), (prefers-reduced-motion: reduce)')
+const still = matchMedia('(max-width: 640px), (pointer: coarse), (max-height: 500px), (prefers-reduced-motion: reduce)')
 const saveData = !!(navigator.connection && navigator.connection.saveData)
 let visible = true, started = false
 function start () {
