@@ -7,8 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BPD Capture Case Study</title>
 <meta name="description" content="How I designed and built BPD Capture, an offline field photo app for Blueprint Digital on Android and Windows, using Claude Code as my AI coding tool.">
-<link rel="preconnect" href="">
-<link rel="stylesheet" href="/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* Layout: single reading column (~68ch) with full-width figures that break out to a wider measure; numbered steps because the process really is a sequence. */
 :root {
@@ -47,6 +46,7 @@ figure { margin: 0; display: grid; gap: 10px; }
 figure img, figure video { width: 100%; max-width: 100%; height: auto; border-radius: 14px; display: block; background: #111; }
 figure video { max-width: 240px; margin-inline: auto; }
 @media (max-width: 760px) { figure video { max-width: 100%; } }
+@media (max-width:1120px),(pointer:coarse){ main p a, main li a, figcaption a { padding-block: 14px; margin-block: -14px; } }
 [id] { scroll-margin-top: 72px; }
 figcaption { font: 400 .85rem/1.5 var(--f-head); color: var(--muted); max-width: 70ch; }
 .wide { width: 100%; }

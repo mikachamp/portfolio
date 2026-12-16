@@ -55,3 +55,8 @@ footer a[href*="projects.html"], footer a[href="https://github.com/mikachamp"], 
 }
 
 [id]{scroll-margin-top:72px}
+
+/* T-0161: inline links in running text get a 44px touch area on touch screens without changing line spacing */
+@media (max-width:1120px),(pointer:coarse){
+  main p a:not(.btn):not(.dg-full), main li a:not(.btn), main figcaption a, main td a{padding-block:14px;margin-block:-14px}
+}

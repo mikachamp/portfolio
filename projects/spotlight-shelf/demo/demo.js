@@ -47,7 +47,7 @@ $('#add').onclick=()=>{
   if(!activeP) return;
   const sel=$('#sizes .sel')?.textContent || 'Standard';
   $('#add').textContent='Added (demo)';
-  $('#bagMsg').textContent=`Added ${activeP.n} (${sel}) — concept demo only, no checkout.`;
+  $('#bagMsg').textContent=`Added ${activeP.n} (${sel}). Concept demo only, no checkout.`;
 };
 $('#back').onclick=()=>{open=-1;activeP=null;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)$('#back').click()});
