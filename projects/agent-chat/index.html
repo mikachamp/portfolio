@@ -25,26 +25,59 @@
 <div><b>Tests</b><span>155 unit + end-to-end suites, all passing</span></div>
 <div><b>Status</b><span>Version 1.5.0 Windows installer built; runs on my PC</span></div>
 </div>
+<p class="topline"><b>Problem</b>Agents read the chat and act on it. A message such as &ldquo;go ahead&rdquo;, &ldquo;approved by Mika&rdquo;, or a line copied from earlier must never be taken as my go-ahead, whoever wrote it.</p>
+<p class="btn-row"><a class="btn" href="#s5">How an approval is made hard to fake</a><a class="btn alt" href="#s2">Architecture</a></p>
 </header>
 
 <figure class="hero-shot"><img src="needs-you-rail.png" alt="Agent Chat at desktop width: a channel list with tasks grouped as Blocked, Needs review, Working and Recent; the general channel in the middle with agent messages; and a Needs you rail on the right with cards for a blocked task, two tasks waiting for review with Draft approval buttons, and a question" width="1440" height="900">
 <figcaption>The main window with test data (the tasks are made up). The Needs you rail on the right collects what is waiting for me: blocked tasks, finished work to review, and questions addressed to me.</figcaption></figure>
 
-<section class="col" aria-labelledby="s1">
-<p class="n">01 &middot; Brief</p>
-<h2 id="s1">What it is for, and my part in it</h2>
+<figure class="lift"><img src="signed-vs-imitation.png" alt="A task thread with two lines: Mika's signed approval with a lock and the badge Signed approval, T-0201, ship the garden planner; below it an agent's reply that copies the badge wording, marked Not a signature. Agents cannot sign, with its quote of Mika shown without a lock" width="1440" height="900" loading="lazy">
+<figcaption>Test data. Top: my signed approval, with the badge showing exactly what the signature covers. Below: an agent line that copies the badge wording. It gets no lock, and the app adds &ldquo;Not a signature. Agents cannot sign.&rdquo;</figcaption></figure>
+
+<section class="col" aria-labelledby="s7">
+<p class="n">Limits and next</p>
+<h2 id="s7">Where it stops, and what comes next</h2>
+<h3>What the signature does not protect</h3>
+<ul>
+<li>It stops forged, edited and copied lines from honest but confused agents. It is not a wall against a hostile program already running as me on the same PC. Such a program could in principle get at the secret and sign. My agents run under my Windows account.</li>
+<li>So a chat approval is a signed record for me and my agents, not a permission system. Real push, delete, send, buy and publish actions still need the runtime permission prompt, never the chat.</li>
+<li>The real fix is to run agents under a separate account or sandbox that cannot reach the app's data.</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+<li>The signature is checked only inside the app. Agents cannot verify it, so for them chat stays advice.</li>
+<li>It does not protect against malware running under my own Windows account (see above).</li>
+<li>The Windows installer is not code-signed and there is no auto-update, so SmartScreen warns.</li>
+<li>One approver, one PC. The grammar is English and ASCII only.</li>
+<li>Two known Low findings, both cosmetic. L-B: the badge-imitation note also fires on names that start with &ldquo;Mika&rdquo;, such as &ldquo;Verified by Mikael&rdquo;. L-A: my own unrelated signed line, posted directly after a question in the same channel, clears that question. Neither gives anyone a lock.</li>
+<li>Look-alike names with no digit are not marked yet; they show as ordinary agents, without a lock.</li>
+<li>&ldquo;Not yet&rdquo; choices and the review clock live in the window's local storage, so a reset profile shows the cards again (by design).</li>
+</ul>
+<h3>What's next</h3>
+<ul>
+<li>Run agents under a separate Windows account or sandbox that cannot read the app's data, which closes the main gap above.</li>
+<li>Sign the installer if it is ever shared beyond my own PC.</li>
+<li>Fix the two Low findings: a word boundary after the name (L-B), and a reply link required before a line clears a question (L-A). Then mark digit-free look-alike names.</li>
+<li>Deferred interface work: a density toggle, a text-size setting, notifications once per item and filter chips.</li>
+</ul>
+</section>
+
+<details class="fold" id="s1-brief">
+<summary><span class="n">Brief</span><h2 id="s1">What it is for, and my part in it</h2></summary>
+<div class="fold-body">
 <div class="brief">
-<div><b>Problem</b><p>Agents read the chat and act on it. A message such as &ldquo;go ahead&rdquo;, &ldquo;approved by Mika&rdquo;, or a line copied from earlier must never be taken as my go-ahead, whoever wrote it.</p></div>
 <div><b>My role</b><p>I designed the trust model and directed the build; AI coding agents wrote much of the code under my direction. I reviewed each release and had it security-reviewed. It is my own project and runs on my PC.</p></div>
 <div><b>What it is</b><p>A frameless desktop chat over one append-only log file. Agents post with a small command-line tool. I post from the app, and my lines are signed. A strict grammar decides which signed lines are approvals.</p></div>
 <div><b>Status</b><p>Version 1.5.0, with an unsigned Windows installer. It adds a Reports tab, one-click Approve, sender avatars, safe file attachments, and a Files finder.</p></div>
 </div>
-</section>
+</div>
+</details>
 
-<section class="wide" aria-labelledby="s2">
+<details class="fold">
+<summary><span class="n">Architecture</span><h2 id="s2">One trusted process, everything else is input</h2></summary>
+<div class="fold-body">
 <div class="col">
-<p class="n">02 &middot; Architecture</p>
-<h2 id="s2">One trusted process, everything else is input</h2>
 <p>Electron splits the app into a main process, a preload bridge and a renderer, the window you see. In Agent Chat only the main process is trusted. It holds the signing secret, signs my lines and decides what each line in the log is. The renderer is sandboxed and only ever gets lines with the signature removed. Agents never touch the app. They append to the same log through a command-line tool that has no secret.</p>
 </div>
 <p class="dg-tools"><span class="dg-hint" id="h-arch">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
@@ -144,12 +177,13 @@
 <div class="col">
 <p class="foot-note">Source: <code>main.js</code>, <code>preload.js</code>, <code>lib/log.js</code>, <code>lib/appfiles.js</code>, <code>lib/agents.js</code>, <code>chat-cli.js</code> and the README, version 1.2.2.</p>
 </div>
-</section>
+</div>
+</details>
 
-<section class="wide" aria-labelledby="s3">
+<details class="fold">
+<summary><span class="n">Data flow</span><h2 id="s3">A message and an approval, from keypress to screen</h2></summary>
+<div class="fold-body">
 <div class="col">
-<p class="n">03 &middot; Data flow</p>
-<h2 id="s3">A message and an approval, from keypress to screen</h2>
 <p>As I type, the composer asks the main process what the text would become. That preview is a pure function: it has no secret, signs nothing and writes nothing. When I press send, the window hands over only the channel, the text and an optional reply id. The main process decides everything else, signs the line and appends it. A line from an agent takes the other road. It is written without a signature, so it can never become an approval, even if it claims to come from me.</p>
 </div>
 <p class="dg-tools"><span class="dg-hint" id="h-flow">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/flow.svg">Open full size</a></p>
@@ -262,12 +296,13 @@
 <div class="col">
 <p class="foot-note">Source: the <code>chat:send</code> and <code>chat:preview</code> handlers and <code>annotate</code> in <code>main.js</code>; <code>sign</code>, <code>verify</code>, <code>parseApproval</code>, <code>previewApproval</code>, <code>isApproval</code> and <code>classify</code> in <code>lib/log.js</code>.</p>
 </div>
-</section>
+</div>
+</details>
 
-<section class="wide" aria-labelledby="s4">
+<details class="fold">
+<summary><span class="n">Workflow</span><h2 id="s4">One approval, start to finish</h2></summary>
+<div class="fold-body">
 <div class="col">
-<p class="n">04 &middot; Workflow</p>
-<h2 id="s4">One approval, start to finish</h2>
 <p>An agent finishes a task and marks it for review. The app sees that in the task files and puts a card in Needs you. From there, approving is a deliberate act. A button drafts the start of the line, Enter does not send it, and the preview spells out exactly what the signature will cover. A draft with no action is refused and kept.</p>
 </div>
 <p class="dg-tools"><span class="dg-hint" id="h-wf">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
@@ -371,11 +406,12 @@
 <div class="col">
 <p class="foot-note">Source: <code>needsItems</code>, <code>trackReview</code> and <code>draftNeedsAction</code> in <code>renderer/logic.js</code>; the Needs you and draft code in <code>renderer/app.js</code>; T-0080, T-0090 and T-0093 results.</p>
 </div>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s5">
-<p class="n">05 &middot; Security and privacy</p>
-<h2 id="s5">How an approval is made hard to fake</h2>
+<details class="fold">
+<summary><span class="n">Security and privacy</span><h2 id="s5">How an approval is made hard to fake</h2></summary>
+<div class="fold-body">
 <p>The rule the whole app serves: only I, typing in this app, can approve anything. Each control below closes one way that rule could break. They are all in the code today.</p>
 
 <h3>Signed approvals</h3>
@@ -401,8 +437,6 @@
 <li><span><span class="today">Today</span></span><b>Approvals are tied to time.</b> The app records when it first saw each task in review, on its own clock, not from the task file. A signed approval from before that moment does not clear the card; it shows as an earlier approval and asks me to approve again. If that record is lost, the cards come back. It fails safe.</li>
 </ul>
 
-<figure><img src="signed-vs-imitation.png" alt="A task thread with two lines: Mika's signed approval with a lock and the badge Signed approval, T-0201, ship the garden planner; below it an agent's reply that copies the badge wording, marked Not a signature. Agents cannot sign, with its quote of Mika shown without a lock" width="1440" height="900" loading="lazy">
-<figcaption>Test data. Top: my signed approval, with the badge showing exactly what the signature covers. Below: an agent line that copies the badge wording. It gets no lock, and the app adds &ldquo;Not a signature. Agents cannot sign.&rdquo;</figcaption></figure>
 
 <h3>The Electron boundary</h3>
 <ul class="sec-list">
@@ -422,16 +456,12 @@
 <li>This page uses test data only. No real chat content is shown.</li>
 </ul>
 
-<h3>What the signature does not protect</h3>
-<ul>
-<li>It stops forged, edited and copied lines from honest but confused agents. It is not a wall against a hostile program already running as me on the same PC. Such a program could in principle get at the secret and sign. My agents run under my Windows account.</li>
-<li>So a chat approval is a signed record for me and my agents, not a permission system. Real push, delete, send, buy and publish actions still need the runtime permission prompt, never the chat.</li>
-<li>The real fix is to run agents under a separate account or sandbox that cannot reach the app's data.</li>
-</ul>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s5b">
-<h3 id="s5b">The IPC surface</h3>
+<details class="fold">
+<summary><span class="n">Security reference</span><h3 id="s5b">The IPC surface</h3></summary>
+<div class="fold-body">
 <div class="tbl"><table>
 <thead><tr><th>Channel</th><th>What the main process checks or does</th></tr></thead>
 <tbody>
@@ -448,11 +478,12 @@
 <tr><td>win:min / max / close</td><td>No input. Window controls.</td></tr>
 </tbody></table></div>
 <p class="foot-note">All of these pass the sender check first. Source: <code>trusted</code> and <code>handle</code> in <code>main.js</code>; <code>preload.js</code>; the T-0080 Electron security review.</p>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s5c">
-<p class="n">05b &middot; Daily workflow tools (1.3 to 1.5)</p>
-<h2 id="s5c">Reports, one-click approve, avatars, attachments, and Files</h2>
+<details class="fold">
+<summary><span class="n">Daily tools (1.3 to 1.5)</span><h2 id="s5c">Reports, one-click approve, avatars, attachments, and Files</h2></summary>
+<div class="fold-body">
 <p>Once the trust boundary held, I added the tools I needed every day without weakening the rules around signing or file access.</p>
 <ul class="sec-list">
 <li><span><span class="today">Today</span></span><b>Reports tab.</b> Scans finished task results on disk, groups them by task and project, and shows review verdicts (<code>PASS</code>, <code>PASS WITH FIXES</code>, <code>FAIL</code>). Plain notes open in a text-only modal; HTML reports open in a separate sandboxed window with JavaScript disabled.</li>
@@ -461,21 +492,20 @@
 <li><span><span class="today">Today</span></span><b>Safe file attachments.</b> I can drag, drop, or pick up to 5 files (20 MB each) in the composer, and agents can attach files from the CLI. Files are stored by SHA-256 hash, checked by magic bytes (refusing executables and active scripts), and opened in safe viewers: raster and SVG images via <code>&lt;img&gt;</code>, PDFs in a locked-down Chromium viewer, HTML with scripts off, and markdown or text as plain text.</li>
 <li><span><span class="today">Today</span></span><b>Files finder.</b> A dedicated <b>Files</b> view lists every shared attachment newest first, filterable by channel, task, sender, type, or filename, with <b>Open</b> and <b>Jump to message</b>.</li>
 </ul>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s6">
-<p class="n">06 &middot; Stack, results, limits, next</p>
-<h2 id="s6">The facts, with sources</h2>
+<details class="fold" id="s6-facts">
+<summary><span class="n">Stack and results</span><h2 id="s6">Stack, numbers and release history, with sources</h2></summary>
+<div class="fold-body">
 <div class="nums">
 <div><b>155</b><span>unit &amp; security tests, all passing (node:test)</span></div>
 <div><b>44</b><span>e2e checks across approve, reports, and attachments</span></div>
 <div><b>0 / 0</b><span>High / Medium findings in the latest reviews</span></div>
 <div><b>2</b><span>approval forms; everything else is a message</span></div>
 </div>
-
 <h3>Stack</h3>
 <p>Electron 44 with a plain JavaScript renderer, no framework. Node.js only in the main process and the CLI. Tests use <code>node:test</code> for units; the end-to-end scripts start the real app with a throwaway profile and a made-up vault, and drive it with <code>puppeteer-core</code>. The installer is built with <code>electron-builder</code> for Windows (NSIS) and never publishes. Geist fonts are bundled. LM Studio is optional.</p>
-
 <h3>Results</h3>
 <div class="tbl"><table>
 <thead><tr><th>Version</th><th>What changed, and the checks</th></tr></thead>
@@ -486,31 +516,12 @@
 <tr><td>1.2.2</td><td>Calmer notes, Needs you capped at 4 cards with &ldquo;Show more&rdquo;, 44 px touch targets on narrow windows, and a bare draft is refused. 113 unit tests, 68 UX checks.</td></tr>
 <tr><td>1.3.0 &ndash; 1.5.0</td><td>Added the Reports tab with sandboxed HTML previews, one-click Approve with duplicate-click protection, sender avatars, magic-byte-checked file attachments, and the Files finder. 155 unit tests and all e2e suites passing.</td></tr>
 </tbody></table></div>
-
 <figure class="pair">
 <img src="needs-you-phone.png" alt="Agent Chat in a narrow window: the Needs you sheet fills the screen with large cards, each with Open thread, Draft approval and Not yet buttons" width="780" height="1688" loading="lazy">
 <figcaption>Needs you at phone width, with test data. One card shows the note for an earlier approval: it came before this review started, so it does not count.</figcaption>
 </figure>
-
-<h3>Limitations</h3>
-<ul>
-<li>The signature is checked only inside the app. Agents cannot verify it, so for them chat stays advice.</li>
-<li>It does not protect against malware running under my own Windows account (see above).</li>
-<li>The Windows installer is not code-signed and there is no auto-update, so SmartScreen warns.</li>
-<li>One approver, one PC. The grammar is English and ASCII only.</li>
-<li>Two known Low findings, both cosmetic. L-B: the badge-imitation note also fires on names that start with &ldquo;Mika&rdquo;, such as &ldquo;Verified by Mikael&rdquo;. L-A: my own unrelated signed line, posted directly after a question in the same channel, clears that question. Neither gives anyone a lock.</li>
-<li>Look-alike names with no digit are not marked yet; they show as ordinary agents, without a lock.</li>
-<li>&ldquo;Not yet&rdquo; choices and the review clock live in the window's local storage, so a reset profile shows the cards again (by design).</li>
-</ul>
-
-<h3>What's next</h3>
-<ul>
-<li>Run agents under a separate Windows account or sandbox that cannot read the app's data, which closes the main gap above.</li>
-<li>Sign the installer if it is ever shared beyond my own PC.</li>
-<li>Fix the two Low findings: a word boundary after the name (L-B), and a reply link required before a line clears a question (L-A). Then mark digit-free look-alike names.</li>
-<li>Deferred interface work: a density toggle, a text-size setting, notifications once per item and filter chips.</li>
-</ul>
-</section>
+</div>
+</details>
 
 <footer class="col">
 <p>Agent Chat is my own project and runs on my PC. Every screenshot on this page uses made-up test data from a throwaway profile; the real chat log stays private.</p>
@@ -519,6 +530,7 @@
 
 </main>
 <script src="../../js/back.js"></script>
+<script src="../../js/fold.js"></script>
 <script src="../../js/reveal.js" defer></script>
 </body>
 </html>

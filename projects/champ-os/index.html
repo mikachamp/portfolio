@@ -25,27 +25,57 @@
 <div><b>Scale</b><span>41 role agents &middot; always-on fleet of 1 orchestrator + 13 agents</span></div>
 <div><b>Status</b><span>Working locally; moving to the target architecture</span></div>
 </div>
+<p class="topline"><b>Problem</b>I wanted one place to hand work to AI agents and keep my notes, with every task tracked, reviewed and approved by me, instead of a pile of separate dashboards and chats.</p>
+<div class="nums">
+<div><b>41</b><span>specialist role agents the lead agent can hand a task to</span></div>
+<div><b>8</b><span>actions the Director may run, after a reply</span></div>
+<div><b>18</b><span>automated tests for the task-lock helpers, all passing (run 17 Nov 2026)</span></div>
+</div>
+<p class="btn-row"><a class="btn" href="architecture/index.html">Full architecture (Dec 2026) &rarr;</a><a class="btn alt" href="https://github.com/mikachamp/champ-os" target="_blank" rel="noopener">Code on GitHub</a></p>
 </header>
 
 <figure class="hero-shot"><img src="../../media/champ-os-dashboard.jpg" srcset="../../media/champ-os-dashboard-720.jpg 720w, ../../media/champ-os-dashboard.jpg 1440w" sizes="(max-width: 1100px) 100vw, 1100px" alt="CHAMP OS desktop app: the AI Core figure in the centre, an agent overview showing 14 of 14 agents running, quick commands and the Director panel" width="1440" height="900">
 <figcaption>The desktop app's command centre, shown with demo content. The app was first called Mika OS, which is why the screenshot still shows that name.</figcaption></figure>
 
-<section class="col" aria-labelledby="s1">
-<p class="n">01 &middot; Brief</p>
-<h2 id="s1">What it is for, and what I built</h2>
+<section class="col" aria-labelledby="s7">
+<p class="n">Results, limits, next</p>
+<h2 id="s7">What it does today, and where it stops</h2>
+<h3>Results</h3>
+<ul>
+<li>How models are called: the fleet's shared caller can run on a local model and falls back to Gemini; the Researcher and the app chat page call Anthropic.</li>
+<li>Tasks and their locks are plain markdown files. Shared helpers claim a task with an atomic lock file and a 30-minute lease. A stale lease can be taken over after a 10-minute grace period. All 18 tests pass.</li>
+<li>The fleet watches itself: nightly exposure and dependency audits write reports into the vault.</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+<li>The always-on fleet costs memory, even when idle.</li>
+<li>The task-lock helpers are tested but not yet called by the PM2 agents themselves.</li>
+<li>It is a single-user desktop tool: no login, no multi-user data, and some agents are Windows-specific (firewall check, notifications).</li>
+<li>It does not train models; it orchestrates existing open-weights and cloud models.</li>
+</ul>
+<h3>What's next</h3>
+<ul>
+<li>Apply the two hardening changes once they pass review.</li>
+<li>Replace the always-on fleet with one orchestrator and on-demand role agents that claim a task, write their result and stop.</li>
+<li>Publish a cleaned README and architecture diagram in the public repository.</li>
+</ul>
+</section>
+
+<details class="fold" id="s1-brief">
+<summary><span class="n">Brief</span><h2 id="s1">What it is for, and what I built</h2></summary>
+<div class="fold-body">
 <div class="brief">
-<div><b>Problem</b><p>I wanted one place to hand work to AI agents and keep my notes, with every task tracked, reviewed and approved by me, instead of a pile of separate dashboards and chats.</p></div>
 <div><b>My role</b><p>I designed the system and built it, using Claude Code as my AI coding tool (alongside Gemini via Antigravity).</p></div>
 <div><b>What it is</b><p>One workspace combining specialist role agents for tracked build tasks, an always-on background fleet for daily briefings and audits, and a desktop control app with signed approvals.</p></div>
 <div><b>Status</b><p>Runs locally on my Windows PC. Roles and architecture are unified below, alongside the planned target architecture.</p></div>
 </div>
-</section>
+</div>
+</details>
 
-<section class="wide" id="roles-architecture" aria-labelledby="s2">
+<details class="fold" id="roles-architecture">
+<summary><span class="n">Roles and architecture</span><h2 id="s2">Agent roles, today's pipeline, and the target architecture</h2></summary>
+<div class="fold-body">
 <div class="col">
-<p class="n">02 &middot; Roles &amp; Architecture</p>
-<h2 id="s2">Agent roles, today's pipeline, and the target architecture</h2>
-<p>A lead agent orchestrates 41 specialist role agents (Claude Code, Gemini via Antigravity) through a markdown task queue with locks, human approval gates and review/security gates; a separate always-on fleet of 13 agents runs the day-to-day.</p>
 <h3 class="subhead">Today's setup <span class="today">Today</span></h3>
 <p>The desktop app never runs agent logic itself. Its main process manages the local background fleet over localhost and reads shared vault state. Model calls use a local model first with cloud fallback; web research and the app chat use Anthropic.</p>
 </div>
@@ -238,10 +268,12 @@
 </div>
 <p class="rg-note">All 41 roles share one registry and follow a fixed build pipeline (explore &rarr; build &rarr; review &rarr; UX check &rarr; security &amp; privacy &rarr; scribe) before reaching the human gate.</p>
 </div>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s2b">
-<h3 id="s2b">Always-on fleet: what each background service does</h3>
+<details class="fold">
+<summary><span class="n">Always-on fleet</span><h3 id="s2b">Always-on fleet: what each background service does</h3></summary>
+<div class="fold-body">
 <div class="tbl"><table>
 <thead><tr><th>Service</th><th>Job (from its code)</th></tr></thead>
 <tbody>
@@ -259,12 +291,15 @@
 <tr><td>maintenance</td><td>Weekly outdated-package report; updates run only when called directly for one project</td></tr>
 <tr><td>offline-llm</td><td>Optional bridge to a local model runtime (LM Studio or llama-server)</td></tr>
 </tbody></table></div>
-</section>
+<figure class="hero-shot"><img src="../../media/champ-os-agents.jpg" srcset="../../media/champ-os-agents-720.jpg 720w, ../../media/champ-os-agents.jpg 1440w" sizes="(max-width: 1100px) 100vw, 1100px" alt="CHAMP OS agent fleet page: 14 agent cards, each showing online status, its job and a Pause button, under a Director's summary" width="1440" height="900" loading="lazy">
+<figcaption>The agent fleet page, with demo data. Each card has a Pause button.</figcaption></figure>
+</div>
+</details>
 
-<section class="wide" aria-labelledby="s3">
+<details class="fold">
+<summary><span class="n">Data flow</span><h2 id="s3">Where data comes from, where it goes, where it is kept</h2></summary>
+<div class="fold-body">
 <div class="col">
-<p class="n">03 &middot; Data flow</p>
-<h2 id="s3">Where data comes from, where it goes, where it is kept</h2>
 <p>Everything is stored as markdown in the vault on the local disk; there is no database. Data leaves the PC in four cases. The shared model caller falls back to Gemini when LM Studio is not reachable. The Researcher agent and the app's chat page use the Anthropic API. The IT-security and maintenance agents contact the npm registry. The desktop app loads its fonts from Google Fonts.</p>
 </div>
 <p class="dg-tools"><span class="dg-hint" id="h-flow">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/flow.svg">Open full size</a></p>
@@ -373,12 +408,13 @@
 <div class="col">
 <p class="foot-note">Source: shared model caller, Researcher service, desktop chat handler, and scheduled agent jobs.</p>
 </div>
-</section>
+</div>
+</details>
 
-<section class="wide" aria-labelledby="s4">
+<details class="fold">
+<summary><span class="n">Workflow</span><h2 id="s4">One task, start to finish, with the approval step</h2></summary>
+<div class="fold-body">
 <div class="col">
-<p class="n">04 &middot; Workflow</p>
-<h2 id="s4">One task, start to finish, with the approval step</h2>
 <p>This is the Director flow in the orchestrator. When the app starts, the Director writes a check-in from facts it gathers (fleet state, recent vault changes, the latest briefing) and may offer to run a job. A job runs only if I reply in Agent Chat and agree. The job must also be one of 8 fixed actions in the code; anything else is ignored.</p>
 </div>
 <p class="dg-tools"><span class="dg-hint" id="h-wf">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
@@ -440,11 +476,12 @@
 <p>The approval step has two parts. A model reads my reply and decides whether I agreed, which is a soft check. Then plain code accepts only the 8 listed actions, such as the morning briefing or a security audit; that is the hard limit. Nothing on the list deletes files, installs packages or pushes code. The Builder only writes files and never runs them, and <code>npm update</code> is not on the Director's list.</p>
 <p class="foot-note">Source: orchestrator action allowlist and desktop session check-in handler.</p>
 </div>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s5">
-<p class="n">05 &middot; Security and privacy</p>
-<h2 id="s5">What is true today, and what is planned</h2>
+<details class="fold">
+<summary><span class="n">Security and privacy</span><h2 id="s5">What is true today, and what is planned</h2></summary>
+<div class="fold-body">
 <p>This describes the code as it runs now. Hardening that is written and tested but not yet switched on is marked as planned.</p>
 <h3>Today</h3>
 <ul class="sec-list">
@@ -457,44 +494,22 @@
 </ul>
 <h3>Planned</h3>
 <p>Further hardening for the agent services and the desktop app is built, tested and in review.</p>
-</section>
+</div>
+</details>
 
-<section class="col" aria-labelledby="s6">
-<p class="n">06 &middot; Stack, numbers, limits, next</p>
-<h2 id="s6">The facts, with sources</h2>
+<details class="fold" id="s6-facts">
+<summary><span class="n">Stack and numbers</span><h2 id="s6">Stack, more numbers, and where they come from</h2></summary>
+<div class="fold-body">
 <div class="nums">
-<div><b>41</b><span>specialist role agents the lead agent can hand a task to</span></div>
 <div><b>15</b><span>background processes: 1 orchestrator + 13 agents + 1 local-model service</span></div>
 <div><b>12</b><span>agents the orchestrator can route a request to</span></div>
-<div><b>8</b><span>actions the Director may run, after a reply</span></div>
 <div><b>8</b><span>scheduled jobs across 6 agents</span></div>
-<div><b>18</b><span>automated tests for the task-lock helpers, all passing (run 17 Nov 2026)</span></div>
 </div>
 <h3>Stack</h3>
 <p>Claude Code and Gemini (via Antigravity) for the lead and role agents, the Anthropic API for research and the app chat page, and the Gemini API as the fleet's fallback. Node.js with Express for each service, PM2 to run and restart them, <code>node-schedule</code> for timed jobs, an Electron 31 desktop app (Windows build target), Three.js for the 3D vault graph, and an Obsidian vault of markdown files. Optional: LM Studio and llama.cpp for local models.</p>
-<h3>Results</h3>
-<ul>
-<li>How models are called: the fleet's shared caller can run on a local model and falls back to Gemini; the Researcher and the app chat page call Anthropic.</li>
-<li>Tasks and their locks are plain markdown files. Shared helpers claim a task with an atomic lock file and a 30-minute lease. A stale lease can be taken over after a 10-minute grace period. All 18 tests pass.</li>
-<li>The fleet watches itself: nightly exposure and dependency audits write reports into the vault.</li>
-</ul>
-<h3>Limitations</h3>
-<ul>
-<li>The always-on fleet costs memory, even when idle.</li>
-<li>The task-lock helpers are tested but not yet called by the PM2 agents themselves.</li>
-<li>It is a single-user desktop tool: no login, no multi-user data, and some agents are Windows-specific (firewall check, notifications).</li>
-<li>It does not train models; it orchestrates existing open-weights and cloud models.</li>
-</ul>
-<h3>What's next</h3>
-<ul>
-<li>Apply the two hardening changes once they pass review.</li>
-<li>Replace the always-on fleet with one orchestrator and on-demand role agents that claim a task, write their result and stop.</li>
-<li>Publish a cleaned README and architecture diagram in the public repository.</li>
-</ul>
-</section>
+</div>
+</details>
 
-<figure class="hero-shot"><img src="../../media/champ-os-agents.jpg" srcset="../../media/champ-os-agents-720.jpg 720w, ../../media/champ-os-agents.jpg 1440w" sizes="(max-width: 1100px) 100vw, 1100px" alt="CHAMP OS agent fleet page: 14 agent cards, each showing online status, its job and a Pause button, under a Director's summary" width="1440" height="900" loading="lazy">
-<figcaption>The agent fleet page, with demo data. Each card has a Pause button.</figcaption></figure>
 
 <footer class="col">
 <p>CHAMP OS is my own project and runs on my PC. The screenshots use demo content; the real vault stays private. Code: <a href="https://github.com/mikachamp/champ-os" target="_blank" rel="noopener">github.com/mikachamp/champ-os</a>.</p>
@@ -503,6 +518,7 @@
 
 </main>
 <script src="../../js/back.js"></script>
+<script src="../../js/fold.js"></script>
 <script src="../../js/reveal.js" defer></script>
 </body>
 </html>
