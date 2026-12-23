@@ -18,75 +18,29 @@
 <p class="eyebrow">Case study &middot; Android + Windows desktop &middot; 2026</p>
 <h1>BPD Capture: an offline job tracker for a workshop floor</h1>
 <p><span class="badge">v1.4.2</span></p>
-<p class="lede">An Android app, with a Windows desktop version, that I built for Blueprint Digital, the workshop where I work. Every order is tracked by its CE number, from the client's sample through production, dispatch and installation.</p>
-<p class="topline"><b>Problem</b>Job photos taken on a normal phone camera end up mixed with everything else. There is no record of due dates, who signed off a step, or whether jobs finish on time, and reports take manual sorting.</p>
-<div class="meta">
-<div><b>My role</b><span>Builder: design, build, testing</span></div>
-<div><b>Stack</b><span>React Native &middot; Expo &middot; Electron &middot; TypeScript &middot; SQLite &middot; Three.js</span></div>
-<div><b>Platform</b><span>Android (APK) + Windows desktop</span></div>
-</div>
-<div class="nums">
-<div><b>0</b><span>crashes in 9,000 random UI events, v1.4.2 on an emulator</span></div>
-<div><b>412&nbsp;ms</b><span>median cold start over 6 rounds, same emulator run</span></div>
-<div><b>3 of 3</b><span>scripted 12-step workflow runs passed</span></div>
-</div>
-<p class="foot-note">The device numbers come from an overnight test run on 21 October 2026 on an Android emulator, not a physical phone, so they compare builds rather than describe a real device.</p>
-<p class="btn-row"><a class="btn" href="../../BPD-Capture/index.html">Field demo and build story &rarr;</a><a class="btn alt" href="#s2">Architecture</a></p>
+<p class="lede">Job photos taken on a normal phone camera end up mixed with everything else, with no record of due dates or sign-offs.</p>
+<p class="btn-row"><a class="btn" href="../../BPD-Capture/index.html">Field demo and build story &rarr;</a></p>
 </header>
-<section class="col" aria-labelledby="s7">
-<p class="n">Results, limits, next</p>
-<h2 id="s7">What it does today, and where it stops</h2>
-<h3>Results</h3>
+
+
+<section class="col" aria-labelledby="built">
+<h2 id="built">What I built</h2>
+<p>I built BPD Capture for Blueprint Digital, the workshop where I work, using Claude Code. It is an Android app with a Windows desktop version. Every order is tracked by its CE number, from the client&rsquo;s sample through production, dispatch and installation. It works with no signal and no server.</p>
+</section>
+<section class="col" aria-labelledby="results">
+<h2 id="results">Results</h2>
 <ul>
-<li>Every job's photos, notes, due date and sign-off history sit under one CE number, and can be found by CE number, client or month.</li>
-<li>A PDF report for one job, or a digest of every job completed that day, is made on the phone and can go straight to a saved dispatcher's email.</li>
-<li>Android updates install from inside the app, and a backup is always taken first.</li>
-<li>The same records, CE rules and stages work on a phone and on a Windows PC.</li>
-<li>A bug where a CE number made only of dots could point outside the jobs folder was found in a security review, fixed, and covered by tests.</li>
-</ul>
-<h3>Known gaps</h3>
-<ul>
-<li>Data lives on one device. If a phone is lost or reset, only exported or gallery copies remain.</li>
-<li>A backup zip exported without a password is not encrypted.</li>
-<li>Some build-tool dependencies have open advisories. They are used to build the app, not shipped inside it.</li>
-</ul>
-<h3>Limitations</h3>
-<ul>
-<li>Installed as an APK, not through the Play Store, so each phone is set up by hand the first time. The desktop app is Windows only.</li>
-<li>Data is not shared between phones and PCs until sync is switched on.</li>
-<li>Reports go out by email or the share sheet only.</li>
-<li>Device testing so far: an Android emulator; real-phone testing is limited.</li>
-</ul>
-<h3>What's next</h3>
-<ul>
-<li>Release signing hardening (planned).</li>
-<li>Switch on sync with a private repository, so jobs can be shared between phones and the desktop app.</li>
-<li>Wider testing on more phone models.</li>
+<li>0 crashes in 9,000 random UI events, a 412&nbsp;ms median cold start, and 3 of 3 scripted workflow runs passed. These come from an Android emulator, not a physical phone.</li>
+<li>A security review found a path bug with CE numbers made only of dots. It is fixed and covered by 9 path-safety tests.</li>
+<li>4 order stages and 3 production steps, with the same rules on phone and PC.</li>
 </ul>
 </section>
-
-<details class="fold" id="s1-brief">
-<summary><span class="n">Brief</span><h2 id="s1">What it is for, and what I built</h2></summary>
-<div class="fold-body">
-<p>Photos are filed under the stage they were taken in, each step is signed off by name, and PDF reports are made on the device. It works with no signal and no server.</p>
-<div class="brief">
-<div><b>My role</b><p>I built it, using Claude Code as my AI coding tool. That covers both apps: the screens, the local database and its migrations, file storage, PDF reports, backups, the update flow, the Three.js logo animation and the safety tests.</p></div>
-<div><b>What I built</b><p>A native Android app (React Native and Expo) and a Windows desktop app (Electron), both in TypeScript and sharing the same CE rules, stages and sync code. Orders move through 4 stages, with 3 production steps, photo capture per stage, work-ticket items, hold reasons and an Insights screen.</p></div>
-<div><b>Status</b><p>Android version 1.4.2, installed directly as an APK (not through the Play Store), plus the Windows desktop app. A sync feature is built but not switched on yet, and release signing hardening is planned.</p></div>
-</div>
-<div class="meta">
-<div><b>Client</b><span>Blueprint Digital (BPD)</span></div>
-</div>
-</div>
-</details>
-
-<details class="fold">
-<summary><span class="n">Architecture</span><h2 id="s2">Two apps, one design: a database and one folder per job</h2></summary>
-<div class="fold-body">
-<div class="col">
-<p>On the phone, the screens call a small set of services. All job data goes into a local SQLite database, and photos and videos go into one folder per CE number inside the app's own storage. The only parts that reach the internet are drawn dashed, and each one runs only when the user acts or, for sync, once it is switched on. Every database write notifies the sync engine; with sync off, nothing is sent. The Windows app has the same layout: an untrusted page, a narrow bridge, and a main process that owns the database and the job folders.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-arch">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
+<section class="col" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p>Job data goes into a local SQLite database, and photos go into one folder per CE number. Input is checked before it reaches the database or the file system. Each step is signed off by name, and that history goes into the PDF report. Sync is built but not switched on, so data lives on one device.</p>
+</section>
+<section class="wide" aria-label="Diagrams">
+<p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
 <svg viewBox="0 0 800 850" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
 <title id="arch-t">BPD Capture architecture</title>
@@ -181,19 +135,7 @@
 <path class="ln" d="M612,830 H652"/><text class="ts" x="660" y="834">internal call</text>
 </svg>
 </div>
-<div class="col">
-<p class="foot-note">Source, Android: <code>src/db/schema.ts</code>, <code>src/services/</code>, <code>src/sync/</code>, <code>src/navigation/RootNavigator.tsx</code>, <code>src/components/StartupAnimation.tsx</code>. Desktop: <code>src/main/index.ts</code>, <code>ipc.ts</code>, <code>navigation.ts</code>, <code>services/storage.ts</code>, <code>src/preload/</code>, <code>LoadingScreen.tsx</code>. The CE number shown is an example.</p>
-</div>
-</div>
-</details>
-
-<details class="fold">
-<summary><span class="n">Data flow</span><h2 id="s3">What goes in, what is checked, where it ends up</h2></summary>
-<div class="fold-body">
-<div class="col">
-<p>Everything a user enters is checked before it touches the database or the file system. A CE number becomes a folder name, so it is cleaned up and the folder it points to must sit inside the app's orders folder. After that, data is only read back on the phone, unless the user sends a report or a backup. The diagram shows the phone; the desktop app applies the same CE rules (an identical copy of the file) and takes photos from a webcam.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-flow">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/flow.svg">Open full size</a></p>
+<p class="dg-tools"><span class="dg-hint" id="h-flow">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/flow.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Data flow diagram, scrolls sideways on small screens" aria-describedby="h-flow">
 <svg viewBox="0 0 800 540" role="img" aria-labelledby="flow-t flow-d" xmlns="http://www.w3.org/2000/svg">
 <title id="flow-t">BPD Capture data flow</title>
@@ -266,19 +208,7 @@
 <path class="ln" d="M612,516 H652"/><text class="ts" x="660" y="520">internal step</text>
 </svg>
 </div>
-<div class="col">
-<p class="foot-note">Source: <code>src/utils/ceNumber.ts</code>, <code>src/utils/pathGuard.ts</code>, <code>src/services/storage.ts</code>, <code>src/sync/changes.ts</code> and <code>config.ts</code>, <code>src/screens/InsightsScreen.tsx</code>, <code>deliverPdf</code> in <code>reportPdf.ts</code>.</p>
-</div>
-</div>
-</details>
-
-<details class="fold">
-<summary><span class="n">Workflow</span><h2 id="s4">One order, from sample to install</h2></summary>
-<div class="fold-body">
-<div class="col">
-<p>Each order moves through the same four stages as the workshop: Sample, Production, Dispatch and Installed. Production is split into the steps the order needs. To move on, someone signs off the current stage or step by name, and the app saves who, when and any notes. That history goes into the PDF report. Both apps use the same stage and step definitions.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-wf">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
+<p class="dg-tools"><span class="dg-hint" id="h-wf">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Workflow diagram, scrolls sideways on small screens" aria-describedby="h-wf">
 <svg viewBox="0 0 800 400" role="img" aria-labelledby="wf-t wf-d" xmlns="http://www.w3.org/2000/svg">
 <title id="wf-t">BPD Capture order workflow with sign-offs</title>
@@ -337,51 +267,15 @@
 <text class="t" x="460" y="346">Due date</text><text class="ts" x="460" y="364">late = overdue in Insights</text>
 </svg>
 </div>
-<div class="col">
-<p>The person who signs off is filled in for them: the client for a sample approval, otherwise the user chosen on that phone in Settings. Each phone can also be set to a bench, such as Machining or Dispatch, so its job list puts the orders waiting at that bench first.</p>
-<p class="foot-note">Source: <code>STAGES</code> and <code>PRODUCTION_STEPS</code> in <code>src/utils/stages.ts</code>, <code>signOffFor</code> in <code>src/utils/signOff.ts</code>, <code>src/db/team.ts</code>, and the <code>stage_history</code> and <code>order_items</code> tables in <code>src/db/schema.ts</code>.</p>
-</div>
-</div>
-</details>
+</section>
 
-<details class="fold">
-<summary><span class="n">Security and privacy</span><h2 id="s5">What is true today, and what is planned</h2></summary>
-<div class="fold-body">
-<p>This describes the current Android and Windows apps. They are tools for one workshop, so the main risks are losing job photos and data, and photos ending up where they should not.</p>
-<h3>Today</h3>
-<ul class="sec-list">
-<li><span><span class="today">Today</span></span><b>Offline-first.</b> The app needs no account and no server to work. Job data lives in a SQLite database inside the app's private storage, and photos and videos live in one folder per CE number next to it.</li>
-<li><span><span class="today">Today</span></span><b>Permissions.</b> Camera, and microphone for sound on job videos. Photo and media access to import from the gallery and to save a backup copy of camera captures. Photo location access is turned off. The app may also install packages, which is used only for the in-app update.</li>
-<li><span><span class="today">Today</span></span><b>What leaves the phone.</b> Only what the user sends: a PDF report or daily digest (by email to a saved dispatcher address, or through the share sheet) and backup zips. Checking for an update contacts GitHub only when the user taps the button. There are no analytics or tracking libraries in the app.</li>
-<li><span><span class="today">Today</span></span><b>Gallery copy.</b> Camera captures are also saved to a &ldquo;BPD Capture&rdquo; album, by design, so photos survive if the app is removed. That copy can be seen by other gallery apps on the phone.</li>
-<li><span><span class="today">Today</span></span><b>Input safety.</b> SQL always uses parameters, never typed text. CE numbers are cleaned up before they become folder names, and every job folder must resolve to a place inside the orders folder. Renaming or deleting a photo cannot reach outside its job. Text in PDF reports is escaped, and a backup restore rejects unsafe zip entries.</li>
-<li><span><span class="today">Today</span></span><b>Backups and updates.</b> A backup can be exported as a zip with an optional password. Before every in-app update the app saves a local backup (keeping the last 3), and Android asks the user to confirm the install.</li>
-<li><span><span class="today">Today</span></span><b>Desktop app boundary.</b> The window runs with context isolation and the sandbox on, and no Node.js in the page. Every file call from the page is checked to stay inside the orders folder, the window cannot navigate away or open pop-ups, and the webcam is allowed only for the app's own page. Data lives in the Windows app-data folder, and the sync token is encrypted by Windows.</li>
-<li><span><span class="today">Today</span></span><b>Checks before release.</b> A script scans the code for SQL built from strings, raw HTML or <code>eval</code>, and hard-coded secrets. Path-safety tests run the real storage code: on a fake file system for Android, and in a temporary folder for desktop, including its window navigation lock.</li>
-</ul>
-<h3>Planned</h3>
-<ul class="sec-list">
-<li><span><span class="planned">Planned</span></span><b>Release signing hardening (planned).</b></li>
-<li><span><span class="planned">Planned</span></span><b>Sync, switched on.</b> The sync engine is written and tested but turned off. When it is on, each phone or PC signs in with a one-time code approved in the browser, the sign-in token stays in the system's encrypted store, and job data goes to a private repository only.</li>
-</ul>
-</div>
-</details>
-
-<details class="fold" id="s6-facts">
-<summary><span class="n">Stack and sources</span><h2 id="s6">Stack, more numbers, and where they come from</h2></summary>
-<div class="fold-body">
-<div class="nums">
-<div><b>9</b><span>path-safety tests; 7 of them fail on the code before the fix</span></div>
-<div><b>0</b><span>errors in 30 desktop UI rounds, same test run</span></div>
-<div><b>4 + 3</b><span>order stages, plus 3 production steps</span></div>
-</div>
-<h3>Stack</h3>
-<p>React Native 0.86 with Expo SDK 57 and React 19, written in TypeScript and built to a native Android app. Data: <code>expo-sqlite</code> in WAL mode with versioned migrations, <code>expo-file-system</code> for job folders. Camera and media: <code>expo-camera</code>, <code>expo-image-picker</code>, <code>expo-media-library</code>, <code>expo-video</code>. Reports: <code>expo-print</code> for PDFs, <code>expo-mail-composer</code> and <code>expo-sharing</code> to send them. Also React Navigation, Reanimated, <code>date-fns</code>, <code>react-native-zip-archive</code> for backups and <code>expo-secure-store</code> for the sync sign-in. The start-up animation is a Three.js scene on <code>expo-gl</code>: the logo's pencil draws the logo, then the colours fill in. Desktop: Electron 44 with electron-vite, Vite 6 and React 19, Node's built-in <code>node:sqlite</code>, and the same Three.js logo animation on its loading screen.</p>
-</div>
-</details>
+<section class="col" aria-labelledby="stack">
+<h2 id="stack">Stack</h2>
+<p>React Native, Expo, Electron, TypeScript, SQLite, Three.js.</p>
+</section>
 
 <footer class="col">
-<p>BPD Capture was built for Blueprint Digital (BPD). This page uses example data only; no real orders, client names, addresses or job photos are shown.</p>
+<p>Built for Blueprint Digital (BPD). This page uses example data only.</p>
 <p><a href="../../projects.html#bpd-capture">&larr; All projects</a></p>
 </footer>
 

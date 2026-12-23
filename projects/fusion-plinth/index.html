@@ -19,37 +19,29 @@
 <p class="eyebrow">Case study &middot; AI-assisted CAD &middot; Fusion 360 &middot; 3D printing</p>
 <h1>Designing in Fusion 360 with an AI agent</h1>
 <p><span class="badge">In progress</span><span class="badge warn">Sample not printed yet</span></p>
-<p class="lede">A retail display plinth for a sneaker launch: a soft, twisted &ldquo;cloud&rdquo; column that a single shoe stands on. I connected an AI agent to Fusion 360, directed it in plain language through four design rounds, and ended the same afternoon with a parametric Fusion model that is set up to print in one piece on my Bambu Lab H2D.</p>
-<div class="meta">
-<div><b>My role</b><span>Design direction, review, print prep</span></div>
-<div><b>AI + CAD</b><span>Claude agent driving Fusion 360 through its API connector</span></div>
-<div><b>Machine</b><span>Bambu Lab H2D, one piece</span></div>
-<div><b>Size</b><span>&Oslash;315 &times; 320 mm</span></div>
-<div><b>Time</b><span>One afternoon, brief to print file</span></div>
-</div>
+<p class="lede">A sneaker launch needed a soft, twisted display plinth that prints in one piece, with no support marks.</p>
 </header>
 
 <figure class="hero-shot"><img src="media/final-iso.jpg" alt="Grey Fusion render of a short round plinth made of five thick tubes twisting upward, with a flat flower-shaped top" width="700" height="830">
-<figcaption>Final model in Fusion: five equal &Oslash;120 mm tubes twisting 180&deg; around a solid core, cut flat top and bottom.</figcaption></figure>
-
-<section class="col" aria-labelledby="s1">
-<p class="n">01 &middot; Brief</p>
-<h2 id="s1">A soft shape that still prints clean</h2>
-<div class="brief">
-<div><b>Problem</b><p>The reference was a puffy, rope-like column. The sample had to be 315 mm wide, 320 mm high and white, printed in one piece on the H2D, which only just fits that diameter. So it had to look soft inside a tight build volume, with no support marks on a white surface.</p></div>
-<div><b>My role</b><p>I set the size, finish and printer limits, judged every render, gave the design notes and decided when it was done. I never typed a sketch dimension by hand.</p></div>
-<div><b>What was built</b><p>A native, parametric Fusion 360 model: five helix paths, a round tube swept along each, joined to a centre core and trimmed flat. Plus an STL exported from it for printing.</p></div>
-<div><b>Status</b><p>In progress. The model and the print file are done. The next step is to print the sample and check it on the real machine.</p></div>
-</div>
+<figcaption>Final model in Fusion: five tubes twisting around a core.</figcaption></figure>
+<section class="col" aria-labelledby="built">
+<h2 id="built">What I built</h2>
+<p>I connected an AI agent to Fusion 360 and directed it in plain language through four design rounds. It wrote and ran the modelling scripts. I judged every render and signed off. The result is an editable Fusion model and an STL file.</p>
 </section>
-
-<section class="wide" aria-labelledby="s2">
-<div class="col">
-<p class="n">02 &middot; Architecture</p>
-<h2 id="s2">I direct, the AI drafts, Fusion holds the model</h2>
-<p>The AI agent had a live connection to Fusion 360 on my laptop through Fusion's API connector. It wrote the modelling scripts and ran them inside Fusion. Then it took screenshots of the result and measured the overhangs. The model itself only ever lives in Fusion. The agent sees it through scripts and screenshots, and I see it in Fusion and in the renders.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-arch">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
+<section class="col" aria-labelledby="results">
+<h2 id="results">Results</h2>
+<ul>
+<li>Brief to print file in one afternoon, over four rounds.</li>
+<li>0% of the side area is steeper than 45&deg;, so it is designed to print without supports.</li>
+<li>Exactly 315 mm across, so it fits the Bambu Lab H2D in one piece. Not printed yet.</li>
+</ul>
+</section>
+<section class="col" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p>I set the size, finish and printer limits. The agent writes a script, runs it in Fusion, takes a screenshot and measures the overhang. I review and send a note. After four rounds I signed off and the agent exported the STL. Next step: print the sample. The client is not named.</p>
+</section>
+<section class="wide" aria-label="Diagrams">
+<p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
 <svg viewBox="0 0 800 580" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
 <title id="arch-t">Architecture: me, the AI agent, Fusion 360 and the printer</title>
@@ -122,18 +114,7 @@
 <path class="ln-n" d="M470,546 H510"/><text class="ts" x="518" y="550">next step, not done yet</text>
 </svg>
 </div>
-<div class="col">
-<p class="foot-note">The agent never edits a mesh file behind Fusion&rsquo;s back: every change is a script run inside Fusion, so the result is a normal Fusion design I can open and edit.</p>
-</div>
-</section>
-
-<section class="wide" aria-labelledby="s3">
-<div class="col">
-<p class="n">03 &middot; Design flow</p>
-<h2 id="s3">From brief to parameters, model, export and print</h2>
-<p>The brief turned into a handful of numbers. Those numbers drive the model, and the model is checked before anything is exported. When a check or my eye said no, the loop went back to the parameters with one note.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-flow">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/flow.svg">Open full size</a></p>
+<p class="dg-tools"><span class="dg-hint" id="h-flow">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/flow.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Design flow diagram, scrolls sideways on small screens" aria-describedby="h-flow">
 <svg viewBox="0 0 800 450" role="img" aria-labelledby="flow-t flow-d" xmlns="http://www.w3.org/2000/svg">
 <title id="flow-t">Design flow from brief to print</title>
@@ -199,32 +180,7 @@
 <path class="ln-n" d="M480,416 H520"/><text class="ts" x="528" y="420">not done yet</text>
 </svg>
 </div>
-</section>
-
-<section class="col" aria-labelledby="s4">
-<p class="n">04 &middot; Directing the AI</p>
-<h2 id="s4">Four rounds of plain-language feedback</h2>
-<ul class="rounds">
-<li><b>Round 1, smooth sweep.</b> The first lofts rippled between sections, so the AI rebuilt the shape as one twisted sweep. It was clean, but plain.</li>
-<li><b>Round 2, &ldquo;Double the swirls&rdquo;.</b> More twist turned it into a screw thread. The undersides went nearly flat, which would need supports.</li>
-<li><b>Round 3, &ldquo;Not threads, make it flow up like the render&rdquo;.</b> The AI generated the surface in Python so the twist could vary up the height. My note back: the tubes looked squeezed.</li>
-<li><b>Round 4, &ldquo;The tubes must be a consistent diameter&rdquo;.</b> Five true round tubes of equal size. That was the look, and it stays printable.</li>
-</ul>
-</section>
-<div class="strip wide">
-<figure><img src="media/iter-1-sweep.jpg" alt="Round 1: four-lobe twisted sweep with a round lofted top" width="540" height="620" loading="lazy"><figcaption>1. Twisted sweep</figcaption></figure>
-<figure><img src="media/iter-2-triple.jpg" alt="Round 2: tight triple twist that looks like a screw thread" width="540" height="580" loading="lazy"><figcaption>2. Triple twist: too thread-like</figcaption></figure>
-<figure><img src="media/iter-3-flow.jpg" alt="Round 3: organic variable-twist lobes" width="540" height="580" loading="lazy"><figcaption>3. Variable flow: tubes squeezed</figcaption></figure>
-<figure><img src="media/iter-4-tubes.jpg" alt="Round 4: five equal round tubes twisting up" width="610" height="620" loading="lazy"><figcaption>4. Equal round tubes: the final look</figcaption></figure>
-</div>
-
-<section class="wide" aria-labelledby="s5">
-<div class="col">
-<p class="n">05 &middot; Workflow</p>
-<h2 id="s5">Where the human review sits</h2>
-<p>The AI does the drafting and the measuring. Every decision about what is right stays with me: each round ends at my review, and nothing is exported until I sign off.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-wf">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
+<p class="dg-tools"><span class="dg-hint" id="h-wf">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Workflow diagram, scrolls sideways on small screens" aria-describedby="h-wf">
 <svg viewBox="0 0 800 440" role="img" aria-labelledby="wf-t wf-d" xmlns="http://www.w3.org/2000/svg">
 <title id="wf-t">Workflow with the human review steps</title>
@@ -292,67 +248,25 @@
 <path class="ln-n" d="M480,416 H520"/><text class="ts" x="528" y="420">not done yet</text>
 </svg>
 </div>
-<div class="col">
-<div class="pair">
-<div class="nums one"><div><b class="big">What I did</b><span>Set the size, finish and printer limits &middot; judged every render &middot; gave the design notes &middot; decided when it was done</span></div></div>
-<div class="nums one"><div><b class="big">What the AI did</b><span>Wrote and ran the Fusion scripts &middot; rebuilt the shape after each note &middot; measured overhangs &middot; exported the STL</span></div></div>
+</section>
+<div class="strip wide">
+<figure><img src="media/iter-1-sweep.jpg" alt="Round 1: four-lobe twisted sweep with a round lofted top" width="540" height="620" loading="lazy"><figcaption>1. Twisted sweep</figcaption></figure>
+<figure><img src="media/iter-2-triple.jpg" alt="Round 2: tight triple twist that looks like a screw thread" width="540" height="580" loading="lazy"><figcaption>2. Triple twist: too thread-like</figcaption></figure>
+<figure><img src="media/iter-3-flow.jpg" alt="Round 3: organic variable-twist lobes" width="540" height="580" loading="lazy"><figcaption>3. Variable flow: tubes squeezed</figcaption></figure>
+<figure><img src="media/iter-4-tubes.jpg" alt="Round 4: five equal round tubes twisting up" width="610" height="620" loading="lazy"><figcaption>4. Equal round tubes: the final look</figcaption></figure>
 </div>
-</div>
-</section>
 
-<section class="col" aria-labelledby="s6">
-<p class="n">06 &middot; Printability and native CAD</p>
-<h2 id="s6">Checked by numbers, then rebuilt as a real Fusion model</h2>
-<p>For every version the AI measured how much of the side surface faces downward more steeply than 45&deg;, the usual limit for printing without supports. The final shape scores zero, so it should print with no supports and no scars to sand off a white finish.</p>
-<div class="nums"><div><b>0%</b><span>side area steeper than 45&deg;</span></div><div><b>315 mm</b><span>exact max diameter</span></div><div><b>1 piece</b><span>fits the H2D, no seams</span></div><div><b>4</b><span>design rounds, one afternoon</span></div></div>
-<p>A generated mesh prints fine but is hard to edit, so I had the AI rebuild the final version as native Fusion features: five helix paths, a round tube swept along each, joined to a centre core, then trimmed flat. If the client asks for thicker tubes or more twist, it is a one-number change.</p>
+<section class="col" aria-labelledby="stack">
+<h2 id="stack">Stack</h2>
+<p>Autodesk Fusion 360, a Claude agent through its API connector, Python scripts, STL export, Bambu Lab H2D.</p>
 </section>
-<figure class="col"><img src="media/final-top.jpg" alt="Top view of the plinth showing a five-lobed flower outline" width="600" height="600" loading="lazy" class="w380"><figcaption>Top view: the five-lobe flat face the shoe stands on.</figcaption></figure>
-
-<section class="col" aria-labelledby="s7">
-<p class="n">07 &middot; Security and privacy</p>
-<h2 id="s7">Client confidentiality, and what stays on my laptop</h2>
-<ul class="sec-list">
-<li><span><span class="tag-l">Confidential</span></span><b>The client is never named.</b> No client or brand name appears on this page, in its images or in its file names. The reference image from the brief is not shown. The only pictures are my own plain grey renders of the model, and the page is set to noindex.</li>
-<li><span><span class="tag-l">Local</span></span><b>Fusion and the model run on my laptop.</b> The Fusion session, the scripts it runs and the exported STL are all on my machine. The agent reaches Fusion only through the API connector.</li>
-<li><span><span class="tag-c">Leaves the laptop</span></span><b>The AI agent is a cloud model.</b> My notes, the scripts it writes and the screenshots it takes pass through it. So the conversation should hold only what the design needs: dimensions, finish and shape, not client documents.</li>
-<li><span><span class="tag-c">Runs code</span></span><b>The agent runs its own scripts inside Fusion.</b> That is what makes it fast, and it is also the main risk: the code runs with Fusion&rsquo;s access on my laptop. My review covered the renders and the numbers each round.</li>
-</ul>
-</section>
-
-<section class="col" aria-labelledby="s8">
-<p class="n">08 &middot; Stack, results, limits, next</p>
-<h2 id="s8">The facts</h2>
-<h3>Stack</h3>
-<p>Autodesk Fusion 360 for the parametric model. An AI agent (Claude) connected to Fusion through its API connector, writing and running the modelling scripts; round 3 used a Python-generated surface. STL export for printing. Bambu Lab H2D 3D printer, one piece.</p>
-<h3>Results</h3>
-<ul>
-<li>Brief to print file in one afternoon, over four rounds of plain-language notes.</li>
-<li>The final shape measures 0% of side area steeper than 45&deg;, so it is designed to print without supports.</li>
-<li>Exactly 315 mm across, so it fits the H2D in one piece with no seams.</li>
-<li>A native, parametric Fusion model, not just a mesh: tube size and twist are editable numbers.</li>
-<li>I never typed a sketch dimension by hand; my time went into judging the look and the printability.</li>
-</ul>
-<h3>Limitations</h3>
-<ul>
-<li>Not printed yet. The 0% figure is a geometry check on the model, not proof from the machine; the first layer and the lobe undersides are still to be tested.</li>
-<li>The agent sees the design only through scripts and screenshots, so the judgement of what looks right is mine, round by round.</li>
-<li>The round 3 surface was a generated mesh that is hard to edit, which is why the final version had to be rebuilt as native features.</li>
-<li>It is one design made in one afternoon, not a reusable tool.</li>
-</ul>
-<h3>What&rsquo;s next</h3>
-<ul>
-<li>Print the sample on the H2D.</li>
-<li>Check the first layer and the lobe undersides on the real machine.</li>
-<li>Fillet the top edge if the client wants it softer.</li>
-</ul>
-<p class="note">Client and brand are deliberately not named.</p>
-</section>
+<figure class="col"><img src="media/final-top.jpg" alt="Top view of the plinth showing a five-lobed flower outline" width="600" height="600" loading="lazy" class="w380"><figcaption>Top view of the plinth.</figcaption></figure>
 
 <footer class="col">
 <p>Mika Williamson &middot; <a href="https://github.com/mikachamp">github.com/mikachamp</a></p>
 <p><a href="../../projects.html#plinth">&larr; All projects</a></p>
 </footer>
+
 </main>
 <script src="../../js/back.js"></script>
 <script src="../../js/reveal.js" defer></script>

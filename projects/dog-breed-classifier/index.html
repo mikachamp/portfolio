@@ -18,36 +18,29 @@
 <p class="eyebrow">Case study &middot; Computer vision &middot; 2024</p>
 <h1>Dog Breed Classifier: 120 breeds with transfer learning</h1>
 <p><span class="badge">Course project, complete</span><span class="badge warn">Overfits: 97.2% train vs 78.1% validation</span></p>
-<p class="lede">An image classifier that names a dog's breed from a photo, out of 120 breeds. It reuses a MobileNetV2 network that was pre-trained on ImageNet, keeps it frozen, and trains only one new softmax layer on top. The saved model gets 78.1% of the validation images right. This page shows how it is built, what I tried, and where it falls short.</p>
-<div class="meta">
-<div><b>My role</b><span>Built and trained it, then ran my own experiments</span></div>
-<div><b>Stack</b><span>Python &middot; TensorFlow 2.15 &middot; TF Hub &middot; Keras &middot; Google Colab</span></div>
-<div><b>Data</b><span>10,222 labelled photos, 120 breeds (public Kaggle set)</span></div>
-<div><b>Result</b><span>78.1% validation accuracy (top-1)</span></div>
-</div>
+<p class="lede">Tell 120 dog breeds apart from a single photo, with only about 85 labelled photos per breed.</p>
 </header>
 
 <figure class="hero-shot"><img src="dog-samples.jpg" alt="Twelve training photos in a grid, each titled with its breed label: tibetan terrier, beagle, chow, bull mastiff, brabancon griffon, silky terrier, pekinese, african hunting dog, brabancon griffon, tibetan terrier, dhole and border collie" width="803" height="493">
-<figcaption>The first 12 images of a shuffled training batch with their labels, as the notebook plots them after preprocessing to 224 &times; 224. Photos from the public Kaggle Dog Breed Identification dataset.</figcaption></figure>
-
-<section class="col" aria-labelledby="s1">
-<p class="n">01 &middot; Brief</p>
-<h2 id="s1">The problem, and what I built</h2>
-<div class="brief">
-<div><b>Problem</b><p>Tell 120 dog breeds apart from a single photo. Many breeds look alike, and there are only about 85 labelled photos per breed (10,222 images for 120 breeds).</p></div>
-<div><b>My role</b><p>I built it during the Zero To Mastery machine learning bootcamp (Oct&ndash;Nov 2024), then added my own experiments: augmentation, fine-tuning and an extra dense layer.</p></div>
-<div><b>What I built</b><p>A <code>tf.data</code> input pipeline, a transfer-learning model on a frozen MobileNetV2 from TensorFlow Hub, six compared training runs, and a full-data version of the same frozen-base model to predict the Kaggle test set.</p></div>
-<div><b>Status</b><p>Complete as a course project. The notebook is public on GitHub and opens in Colab. The improvements listed under &ldquo;What's next&rdquo; are not started.</p></div>
-</div>
+<figcaption>Twelve training photos with their breed labels (public Kaggle set).</figcaption></figure>
+<section class="col" aria-labelledby="built">
+<h2 id="built">What I built</h2>
+<p>I built it in the Zero To Mastery machine learning bootcamp (Oct&ndash;Nov 2024), then ran my own experiments. It reuses a frozen MobileNetV2 and trains one new softmax layer on 10,222 photos. I compared six runs.</p>
 </section>
-
-<section class="wide" aria-labelledby="s2">
-<div class="col">
-<p class="n">02 &middot; Model</p>
-<h2 id="s2">A frozen MobileNetV2 with one trained layer on top</h2>
-<p>The base network is MobileNetV2 (width 1.3, 224-pixel input) from TensorFlow Hub. It is loaded with <code>trainable=False</code>, so its 5.4 million weights stay as ImageNet trained them. Only the new 120-way softmax layer learns: 120,240 weights, about 2% of the model. The Hub module I used is the <em>classification</em> version, so the new layer reads the base's 1001 ImageNet class scores, not its internal feature vector.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-arch">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
+<section class="col" aria-labelledby="results">
+<h2 id="results">Results</h2>
+<ul>
+<li>78.1% validation accuracy (top-1) on 2,045 images, against 0.8% for a random guess.</li>
+<li>97.2% training accuracy against 78.1% validation: the model overfits.</li>
+<li>Fine-tuning the base cut validation accuracy to about 45%, so the last run froze it again.</li>
+</ul>
+</section>
+<section class="col" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p>A <code>tf.data</code> pipeline reads the Kaggle photos, resizes them to 224 &times; 224 and batches them by 32, with 20% held back for validation. Only 120,240 of the weights are trained, about 2%. Early stopping did not restore the best weights, so the saved model scores 78.1%, not the 80.8% peak.</p>
+</section>
+<section class="wide" aria-label="Diagrams">
+<p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Model architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
 <svg viewBox="0 0 960 400" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
 <title id="arch-t">Model architecture</title>
@@ -103,18 +96,7 @@
 <text class="ts end" x="940" y="384">total 5,552,953 parameters, 2.2% trained</text>
 </svg>
 </div>
-<div class="col">
-<p class="foot-note">Source: <code>create_model</code> and the <code>model.summary()</code> output in <code>DogsCode.ipynb</code>.</p>
-</div>
-</section>
-
-<section class="wide" aria-labelledby="s3">
-<div class="col">
-<p class="n">03 &middot; Data pipeline</p>
-<h2 id="s3">From Kaggle files to batches of tensors</h2>
-<p>The labels come as a CSV of image ids and breed names, plus a folder of JPEGs. The notebook checks that the two counts match, turns each breed into a one-hot array of 120, and holds back 20% of the images for validation. A <code>tf.data</code> pipeline then reads, decodes and resizes each image as it is needed and groups them into batches of 32. Only the training set is shuffled.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-data">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/data.svg">Open full size</a></p>
+<p class="dg-tools"><span class="dg-hint" id="h-data">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/data.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Data pipeline diagram, scrolls sideways on small screens" aria-describedby="h-data">
 <svg viewBox="0 0 960 470" role="img" aria-labelledby="data-t data-d" xmlns="http://www.w3.org/2000/svg">
 <title id="data-t">Data pipeline</title>
@@ -184,19 +166,7 @@
 <text class="ts" x="36" y="436">training set: shuffle(buffer = whole set) runs before the map, so paths are shuffled, not decoded images</text>
 </svg>
 </div>
-<div class="col">
-<p class="foot-note">Source: the data and batching cells of <code>DogsCode.ipynb</code> (<code>labels_csv</code>, <code>boolean_labels</code>, <code>train_test_split</code>, <code>process_image</code>, <code>batches</code>). The 8,177 / 2,045 split follows from <code>test_size=0.2</code> on 10,222 images and matches the 256 and 64 batches per epoch in the training log.</p>
-</div>
-</section>
-
-<section class="wide" aria-labelledby="s4">
-<div class="col">
-<p class="n">04 &middot; Train and evaluate</p>
-<h2 id="s4">Six runs, one lesson: keep the base frozen</h2>
-<p>Every run follows the same loop: build the model, train with early stopping, score it on the validation set, and save it to Drive. I changed one thing at a time. Making the base trainable (fine-tuning) cut validation accuracy from about 77% to about 45%, so the last run froze it again. The likely cause is that the whole base was unfrozen from the start at Adam&rsquo;s default learning rate, which overwrites the pre-trained weights; about 85 images per breed makes that worse. Run 6 is the best, and it is the model the results below describe.</p>
-<p>The notebook also trains the same frozen-base model on all 10,222 images (15 epochs, no validation set). The Kaggle test predictions load a full-data model file dated 16 Nov 2024. That is a week before the run-1 file (23 Nov 2024), so the prediction model came before the experiment runs, not after run 6.</p>
-</div>
-<p class="dg-tools"><span class="dg-hint" id="h-wf">Diagram is wide: scroll it sideways, or open it full size to zoom.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
+<p class="dg-tools"><span class="dg-hint" id="h-wf">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/wf.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Training and evaluation workflow diagram, scrolls sideways on small screens" aria-describedby="h-wf">
 <svg viewBox="0 0 1000 470" role="img" aria-labelledby="wf-t wf-d" xmlns="http://www.w3.org/2000/svg">
 <title id="wf-t">Training, evaluation and experiments</title>
@@ -261,35 +231,7 @@
 <text class="ts" x="312" y="420">3 dog photos from the web</text>
 </svg>
 </div>
-<div class="col">
-<h3>The six runs</h3>
-<div class="tbl"><table>
-<thead><tr><th>Run</th><th>Data</th><th>Change</th><th>Train acc.</th><th>Val acc.</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>5,000-image subset</td><td>Baseline <span class="ok">in notebook</span></td><td class="num">n/a</td><td class="num">77.1%</td></tr>
-<tr><td>2</td><td>5,000-image subset</td><td>Rotation and brightness augmentation</td><td class="num">n/a</td><td class="num">75.2%</td></tr>
-<tr class="bad"><td>3</td><td>Full, 80/20</td><td>Base trainable (fine-tuning)</td><td class="num">n/a</td><td class="num">46.1%</td></tr>
-<tr class="bad"><td>4</td><td>Full, 80/20</td><td>Fine-tuning plus an extra ReLU dense layer</td><td class="num">n/a</td><td class="num">45.9%</td></tr>
-<tr class="bad"><td>5</td><td>Full, 80/20</td><td>ReLU layer and augmentation removed, base still trainable</td><td class="num">80.4%</td><td class="num">44.4%</td></tr>
-<tr class="best"><td>6</td><td>Full, 80/20</td><td>Base frozen again <span class="ok">in notebook</span></td><td class="num">97.2%</td><td class="num">78.1%</td></tr>
-</tbody></table></div>
-<p class="foot-note">Source: my experiment log (<code>RESULTS.md</code>). Runs 1 and 6 are also in the public notebook's saved output: run 1's model reloads and scores 0.7710, run 6 scores 0.7814. The notebook keeps only the last state of the code, so runs 2&ndash;5 are not visible in it. Runs 1 and 2 were scored on a smaller validation split, so compare them with each other, not with runs 3&ndash;6.</p>
-</div>
 </section>
-
-<section class="wide" aria-labelledby="s5">
-<div class="col">
-<p class="n">05 &middot; Results</p>
-<h2 id="s5">78.1% on held-out validation photos, and a clear overfitting gap</h2>
-<div class="nums">
-<div><b>78.1%</b><span>validation accuracy of the saved model, 2,045 images</span></div>
-<div><b>97.2%</b><span>training accuracy in the same, final epoch</span></div>
-<div><b>80.8%</b><span>best validation accuracy, epoch 14, not kept</span></div>
-<div><b>0.8%</b><span>a random guess among 120 breeds</span></div>
-</div>
-<p>The charts show run 6 epoch by epoch. Training accuracy climbs to 99.9% while validation accuracy stays near 80%, so the head memorises the training photos. Validation loss is lowest at epoch 5 and rises after that. Around epochs 16&ndash;17 training became unstable: training loss jumped about thirtyfold and validation accuracy fell to 74.7%.</p>
-<p>Early stopping watched validation accuracy with a patience of 5 epochs. It stopped at epoch 19, five epochs after the 80.8% peak. It was not set to restore the best weights, so the saved model has the epoch-19 weights and scores 78.1%, not 80.8%.</p>
-</div>
 <div class="charts">
 <figure>
 <svg class="ch" viewBox="0 0 400 280" role="img" aria-labelledby="cha-t cha-d" xmlns="http://www.w3.org/2000/svg">
@@ -354,7 +296,7 @@
 <text class="lb tr-t" x="62" y="22">training</text>
 <text class="lb va-t" x="146" y="22">validation</text>
 </svg>
-<figcaption>Accuracy per epoch for run 6. The axis starts at 60%.</figcaption>
+<figcaption>Accuracy per epoch, run 6.</figcaption>
 </figure>
 <figure>
 <svg class="ch" viewBox="0 0 400 280" role="img" aria-labelledby="chl-t chl-d" xmlns="http://www.w3.org/2000/svg">
@@ -417,59 +359,17 @@
 <text class="lb tr-t" x="62" y="22">training</text>
 <text class="lb va-t" x="146" y="22">validation</text>
 </svg>
-<figcaption>Focal cross-entropy loss per epoch for run 6. Focal loss gives smaller numbers than plain cross-entropy.</figcaption>
+<figcaption>Loss per epoch, run 6.</figcaption>
 </figure>
 </div>
-<div class="col">
-<p class="foot-note">Both charts are plotted from the training log of the final run: the 19 per-epoch lines (<code>loss</code>, <code>accuracy</code>, <code>val_loss</code>, <code>val_accuracy</code>) in the output of run 6 in <code>DogsCode.ipynb</code>. Each dot is one logged epoch, and nothing is smoothed or added. The full-data fit (cell 22) also logged 15 epochs, but it had no validation set, so it is not charted.</p>
-</div>
-</section>
 
-<section class="col" aria-labelledby="s6">
-<p class="n">06 &middot; Privacy and data</p>
-<h2 id="s6">Public dog photos, no personal data</h2>
-<ul>
-<li>The data is the public Kaggle &ldquo;Dog Breed Identification&rdquo; competition set. Its labels file holds only an image id and a breed name.</li>
-<li>The images are of dogs. The model takes no names, locations or account data, and has nothing to store about people.</li>
-<li>The dataset and the trained <code>.keras</code> files live in my Google Drive and are not in the repository, which holds only the notebook and a README.</li>
-<li>Training ran in Google Colab, so the data was processed in Google's cloud, not on my PC.</li>
-</ul>
-</section>
-
-<section class="col" aria-labelledby="s7">
-<p class="n">07 &middot; Stack</p>
-<h2 id="s7">Tools</h2>
-<p>Python, TensorFlow 2.15 with Keras, TensorFlow Hub for the pre-trained MobileNetV2, <code>tf.data</code> for the input pipeline, NumPy and pandas for labels, scikit-learn's <code>train_test_split</code>, Matplotlib for the image grids, and TensorBoard for training logs. Everything ran in Google Colab with a GPU runtime, reading data from Google Drive.</p>
-</section>
-
-<section class="col" aria-labelledby="s8">
-<p class="n">08 &middot; Limitations</p>
-<h2 id="s8">What this model does not show</h2>
-<ul>
-<li><b>Overfitting.</b> 97.2% training against 78.1% validation accuracy. With about 85 photos per breed, the head learns the training set much better than it generalises.</li>
-<li><b>The best epoch was lost.</b> Early stopping did not restore the best weights, so the saved model is 2.7 points below the run's own peak.</li>
-<li><b>Top-1 accuracy only.</b> There is no top-5 accuracy, per-breed score or confusion matrix, so I can't yet say which breeds it mixes up.</li>
-<li><b>Runs are not all comparable.</b> Runs 1 and 2 used a different validation split from runs 3&ndash;6, and each setting was trained once.</li>
-<li><b>Augmentation was only tried on the subset</b> (run 2). It has not been tried with the frozen base on the full data.</li>
-<li><b>No separate test score.</b> The validation split also drove early stopping and the choice between runs, so 78.1% is a validation score and slightly optimistic. The notebook has no score on a separate held-out test set.</li>
-<li><b>The full-data model has no score.</b> It was trained on every labelled image, and the notebook does not record a Kaggle leaderboard result for its test-set predictions.</li>
-<li><b>The head reads class scores.</b> The Hub module is the classification version, so the head learns from 1001 ImageNet class scores instead of the base's feature vector.</li>
-</ul>
-</section>
-
-<section class="col" aria-labelledby="s9">
-<p class="n">09 &middot; What's next</p>
-<h2 id="s9">Planned, not done</h2>
-<ul>
-<li>Add augmentation to the frozen-base model on the full data.</li>
-<li>Once the head has converged, unfreeze only the top few layers of the base with a low learning rate.</li>
-<li>Try a larger backbone (EfficientNetV2 or ConvNeXt) and report top-5 accuracy.</li>
-<li>Keep one fixed validation split for every run, and add a confusion matrix of the most-confused breeds.</li>
-</ul>
+<section class="col" aria-labelledby="stack">
+<h2 id="stack">Stack</h2>
+<p>Python, TensorFlow 2.15, TF Hub, Keras, Google Colab.</p>
 </section>
 
 <footer class="col">
-<p>Built during the Zero To Mastery Complete A.I. &amp; Machine Learning bootcamp, then extended with my own experiments. Code: <a href="https://github.com/mikachamp/dog-breed-identification" target="_blank" rel="noopener">github.com/mikachamp/dog-breed-identification</a> &middot; <a href="https://colab.research.google.com/github/mikachamp/dog-breed-identification/blob/main/DogsCode.ipynb" target="_blank" rel="noopener">open the notebook in Colab</a>.</p>
+<p>Built in the Zero To Mastery Complete A.I. &amp; Machine Learning bootcamp. Code: <a href="https://github.com/mikachamp/dog-breed-identification" target="_blank" rel="noopener">github.com/mikachamp/dog-breed-identification</a> &middot; <a href="https://colab.research.google.com/github/mikachamp/dog-breed-identification/blob/main/DogsCode.ipynb" target="_blank" rel="noopener">open the notebook in Colab</a>.</p>
 <p><a href="../../projects.html#dog-breed">&larr; All projects</a></p>
 </footer>
 
