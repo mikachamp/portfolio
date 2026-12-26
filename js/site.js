@@ -21,7 +21,6 @@ const post = (type) => { if (type === 'resume' && userPaused) return; try { if (
 // Pause control for the hero animation (WCAG 2.2.2): stays paused until the visitor presses it again.
 if (motionBtn) motionBtn.addEventListener('click', () => {
   userPaused = !userPaused
-  motionBtn.setAttribute('aria-pressed', String(userPaused))
   motionBtn.textContent = userPaused ? 'Play motion' : 'Pause motion'
   post(userPaused ? 'pause' : (visible && !document.hidden ? 'resume' : 'pause'))
 })

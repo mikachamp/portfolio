@@ -703,7 +703,8 @@ function loop(now) {
   apply(T, dt, snapNext); snapNext = false; R.render(scene, cam); updUI(T)
   requestAnimationFrame(loop)
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) playing = false; else if (!reduce) { playing = true; last = performance.now(); requestAnimationFrame(loop) } })
+// T-0249: when embedded, the parent page alone decides when to resume (it honours its Pause motion button)
+document.addEventListener('visibilitychange', () => { if (document.hidden) playing = false; else if (!reduce && !playing && window.parent === window) { playing = true; last = performance.now(); requestAnimationFrame(loop) } })
 addEventListener('message', (e) => { const d = e.data || {}; if (d.type === 'pause') playing = false; else if (d.type === 'resume' && !playing && !reduce && !document.hidden) { playing = true; last = performance.now(); requestAnimationFrame(loop) } })
 if (reduce) { T = STAGES[3].t1 - 2; draw() } else { apply(0, 0, true); updUI(0); requestAnimationFrame(loop) }
 window.__cf = { set: (t) => { T = t; clearChips(); apply(T, .016, true); R.render(scene, cam); updUI(T) }, pause: () => { playing = false } }

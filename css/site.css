@@ -386,7 +386,13 @@ section[id], main section[id] { scroll-margin-top: 72px; }
    below Work, so it drops out of the bar here; every other link stays at 44px. */
 @media (max-width: 360px) { nav.top .links a[href="#skills"] { display: none; } }
 @media (max-width: 400px) {
-  nav.top .wrap { padding-left: 8px; padding-right: 8px; }
+  nav.top .wrap { padding-left: 8px; padding-right: 8px; flex-wrap: wrap; height: auto; min-height: 54px; } /* wraps only under WCAG text spacing */
   nav.top .links { gap: 2px; }
   nav.top .links a, nav.top .name, .ddbtn { padding: 0 5px; }
 }
+/* T-0249 pass 2: four home cards sit 2x2 instead of 3 + 1 orphan; space above the graph; graph labels stay inside their layer so the focused link list paints above them; focus never hides under the fixed nav */
+@media (min-width: 1001px) { .feat { grid-template-columns: repeat(2, 1fr); } }
+.gsec { padding-top: 64px; }
+.glabels { isolation: isolate; z-index: 0; }
+.gflat.sr:focus-within { z-index: 10; }
+html { scroll-padding-top: 76px; }

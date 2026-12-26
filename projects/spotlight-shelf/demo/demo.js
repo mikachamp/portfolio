@@ -28,7 +28,7 @@ function light(i){
   lit.classList.add('on');
 }
 function zoom(i){
-  open=i; light(i); const p=P[i], k=3.2;
+  open=i; light(i); stage.querySelectorAll('.hit').forEach(h=>h.tabIndex=-1); /* bottles leave the Tab order while a card is open */ const p=P[i], k=3.2;
   const dx=(.5-p.x)*100, dy=(.5-p.y)*100;
   stage.style.transform=`translate(-50%,-50%) scale(${k}) translate(${dx}%,${dy}%)`;
   setTimeout(()=>card(p),650);
@@ -40,7 +40,7 @@ function card(p){
   $('#cname').textContent=p.n; $('#cnotes').textContent=p.notes; $('#bagMsg').textContent='';
   $('#add').textContent='Add to bag';
   const s=$('#sizes'); s.innerHTML='';
-  p.prices.forEach(([ml,pr],j)=>{const b=document.createElement('button');b.textContent=`${ml} · $${pr}`;if(!j)b.className='sel';b.onclick=()=>{[...s.children].forEach(c=>c.className='');b.className='sel';$('#bagMsg').textContent='';};s.appendChild(b)});
+  p.prices.forEach(([ml,pr],j)=>{const b=document.createElement('button');b.type='button';b.textContent=`${ml} · $${pr}`;b.setAttribute('aria-pressed',String(!j));if(!j)b.className='sel';b.onclick=()=>{[...s.children].forEach(c=>{c.className='';c.setAttribute('aria-pressed','false')});b.className='sel';b.setAttribute('aria-pressed','true');$('#bagMsg').textContent='';};s.appendChild(b)});
   $('#card').classList.add('show');
   s.firstChild?.focus({preventScroll:true}); /* move focus into the card so keyboard users land on the sizes */
 }
@@ -50,5 +50,5 @@ $('#add').onclick=()=>{
   $('#add').textContent='Added (demo)';
   $('#bagMsg').textContent=`Added ${activeP.n} (${sel}). Concept demo only, no checkout.`;
 };
-$('#back').onclick=()=>{open=-1;activeP=null;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1);lastHit?.focus({preventScroll:true})};
+$('#back').onclick=()=>{open=-1;activeP=null;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1);stage.querySelectorAll('.hit').forEach(h=>h.tabIndex=0);lastHit?.focus({preventScroll:true})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)$('#back').click()});

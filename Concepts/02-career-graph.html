@@ -227,7 +227,11 @@ function writeLines(geo, list) {
 }
 
 const panel = document.getElementById('panel'), body = document.getElementById('panelBody')
+let returnTo = null // T-0249: focus goes into the panel on open and back to the label on close
 function select(n) {
+  const from = document.activeElement
+  if (n && from && from.classList && from.classList.contains('lbl')) returnTo = from
+  if (!n && returnTo && panel.classList.contains('open')) { const r = returnTo; returnTo = null; setTimeout(() => r.focus({ preventScroll: true }), 0) }
   selected = n; controls.autoRotate = !n && !matchMedia('(prefers-reduced-motion: reduce)').matches
   panel.classList.toggle('open', !!n); apply()
   if (!n) return
@@ -237,6 +241,7 @@ function select(n) {
     <div class="label2">Connected</div><div class="links">${[...n.nb].map(i => nodes[i]).sort((a, b) => b.deg - a.deg)
       .map(m => `<button data-i="${m.i}" style="--c:${TYPES[m.type].color}">${esc(m.label)}</button>`).join('')}</div>`
   body.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => select(nodes[+b.dataset.i]))
+  const h = body.querySelector('h2'); if (h && returnTo) { h.tabIndex = -1; h.focus({ preventScroll: true }) }
   const spread = [...n.nb].reduce((m, i) => Math.max(m, nodes[i].base.distanceTo(n.base)), 0)
   const dir = camera.position.clone().sub(controls.target).normalize()
   tween = { t0: clock.elapsedTime, from: camera.position.clone(), fromT: controls.target.clone(), toT: n.base.clone(), to: n.base.clone().addScaledVector(dir, Math.max(6, spread * 1.9)) }

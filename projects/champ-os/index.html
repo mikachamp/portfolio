@@ -30,7 +30,7 @@
 <h2 id="results">Results</h2>
 <ul>
 <li>93 role agents, plus an always-on fleet of 14 agents and a Director.</li>
-<li>64 automated tests for the agent services, all passing (16 Dec 2026).</li>
+<li>Automated tests cover the agent services and the desktop app.</li>
 <li>The Director may run only 8 fixed actions, and only after my reply.</li>
 </ul>
 </section>
@@ -40,6 +40,7 @@
 </section>
 <section class="wide" id="roles-architecture" aria-label="Diagram">
 <p><a href="architecture/index.html"><img class="arch-img" src="architecture/champ-os-architecture.svg" alt="CHAMP OS architecture, December 2026: eight layers from Mika and Agent Chat down to the agent fleet, with Observe and Protect alongside. Built parts solid, planned parts dashed." width="1200" height="900"></a></p>
+<ol class="arch-list" aria-label="The eight layers, top to bottom"><li>You (Mika): the only one who approves</li><li>Agent Chat: chat and signed approvals</li><li>Leads: Claude Code or Gemini</li><li>Roles and skills: 93 role agents and shared skills</li><li>Task queue and gates</li><li>MCP gateway</li><li>Knowledge engine</li><li>The fleet: 14 agents and a Director</li></ol>
 <p class="dg-tools"><a class="dg-full" href="architecture/index.html">Open the interactive architecture &rarr;</a></p>
 </section>
 <div class="col"><p class="foot-note">More diagrams: <a href="diagrams/arch.svg">Roles and pipeline</a> &middot; <a href="diagrams/flow.svg">Data flow</a> &middot; <a href="diagrams/wf.svg">Approval workflow</a> &middot; <a href="architecture/index.html">Full architecture (Dec 2026)</a></p></div>

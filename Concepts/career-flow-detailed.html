@@ -102,7 +102,7 @@ const el = { k: document.getElementById('sk'), t: document.getElementById('st'),
 STAGES.forEach((s) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'seg' + (s.ai ? ' ai' : '')
   b.innerHTML = '<span class="bar"><i></i></span><span class="y">' + s.y + '</span><span class="n">' + s.n + '</span>'
-  b.setAttribute('aria-label', 'Jump to ' + s.n)
+  b.title = 'Jump to ' + s.y + ' ' + s.n // T-0249: the visible year and name are the accessible name (no aria-label mismatch)
   b.onclick = () => { T = reduce ? s.t1 - .3 : s.t0 + .01; clearChips(); snapNext = true; if (!playing) draw() }
   tl.appendChild(b); segs.push(b)
 })
