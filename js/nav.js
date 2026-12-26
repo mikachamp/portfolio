@@ -22,5 +22,7 @@
   fs.forEach((b) => b.addEventListener('click', () => {
     fs.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)) })
     document.querySelectorAll('.pcard').forEach((c) => { c.hidden = b.dataset.f !== 'all' && c.dataset.status !== b.dataset.f })
+    const st = document.getElementById('fcount') // T-0249: announce the result to screen readers
+    if (st) { const n = document.querySelectorAll('.pcard:not([hidden])').length; st.textContent = n + (n === 1 ? ' project shown' : ' projects shown') }
   }))
 })()

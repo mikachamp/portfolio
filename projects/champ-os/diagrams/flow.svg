@@ -6,7 +6,7 @@
 <svg viewBox="0 0 960 572" role="img" aria-labelledby="flow-t flow-d" xmlns="http://www.w3.org/2000/svg" class="dgfile">
 <g class="dg">
 <title id="flow-t">CHAMP OS data flow</title>
-<desc id="flow-d">Two paths into one local vault. The main path, drawn first: you assign a task as a markdown file in the queue; the lead agent (Claude or Gemini, cloud models) and the role agents work on it under a lock file and write a result note with status review. Review, design and UX, security and privacy gates and your approval come before anything ships, and only you mark it done. The lead agent prompts go to its cloud model provider. The smaller always-on fleet of one orchestrator and 13 agents is triggered by eight scheduled jobs, Director loops and you in the app. An agent builds a prompt from the task and vault notes and calls the shared model caller, which uses a local model by default and falls back to the Gemini API when the local model is down. The Researcher agent and the app chat page call Anthropic. Results from both paths are written as markdown into the vault on the local disk and shown in the dashboard and Agent Chat.</desc>
+<desc id="flow-d">Two paths into one local vault. The main path, drawn first: you assign a task as a markdown file in the queue; the lead agent (Claude or Gemini, cloud models) and the role agents work on it under a lock file and write a result note with status review. Review, design and UX, security and privacy gates and your approval come before anything ships, and only you mark it done. The lead agent prompts go to its cloud model provider. The smaller always-on fleet of 14 agents and a Director is triggered by eight scheduled jobs, Director loops and you in the app. An agent builds a prompt from the task and vault notes and calls the shared model caller, which uses a local model by default and falls back to the Gemini API when the local model is down. The Researcher agent and the app chat page call Anthropic. Results from both paths are written as markdown into the vault on the local disk and shown in the dashboard and Agent Chat.</desc>
 <defs>
 <marker id="bm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
 <marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-a"/></marker>
@@ -49,7 +49,7 @@
 <path class="ln" d="M595,186 V196 H186 V206" marker-end="url(#bm)"/>
 <path class="ln-a" d="M664,143 H700" marker-end="url(#ba)"/>
 <rect class="grp" x="20" y="314" width="660" height="200" rx="12"/>
-<text class="tt" x="36" y="340">Always-on fleet &#183; 1 orchestrator + 13 agents</text>
+<text class="tt" x="36" y="340">Always-on fleet &#183; 14 agents and a Director</text>
 <text class="ts" x="36" y="358">scheduled jobs and Director loops, run on this PC</text>
 <rect class="bx" x="36" y="372" width="150" height="112" rx="8"/>
 <text class="t" x="48" y="394">Triggers</text>

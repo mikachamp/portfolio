@@ -12,13 +12,13 @@ const P=[
 const CLOSE={0: "media/scene-2.jpg", 2: "media/scene-4.jpg", 4: "media/scene-3.jpg"};
 const $=s=>document.querySelector(s), stage=$('#stage'), lit=$('#lit');
 $('#dark').src=DARK; lit.src=LIT;
-let open=-1, activeP=null;
+let open=-1, activeP=null, lastHit=null;
 P.forEach((p,i)=>{
-  const h=document.createElement('div');h.className='hit';
+  const h=document.createElement('button');h.type='button';h.className='hit';
   Object.assign(h.style,{left:(p.x-p.w/2)*100+'%',top:(p.y-p.h/2)*100+'%',width:p.w*100+'%',height:p.h*100+'%'});
-  h.setAttribute('role','button');h.setAttribute('aria-label',p.n);
-  h.onmouseenter=()=>{if(open<0)light(i)}; h.onmouseleave=()=>{if(open<0)light(-1)};
-  h.onclick=()=>zoom(i); stage.appendChild(h);
+  h.setAttribute('aria-label',p.n+': '+p.notes);
+  h.onmouseenter=h.onfocus=()=>{if(open<0)light(i)}; h.onmouseleave=h.onblur=()=>{if(open<0)light(-1)};
+  h.onclick=()=>{lastHit=h;zoom(i)}; stage.appendChild(h);
 });
 /* Light only the hovered bottle: clip the lit layer to a soft cone above that bottle */
 function light(i){
@@ -42,6 +42,7 @@ function card(p){
   const s=$('#sizes'); s.innerHTML='';
   p.prices.forEach(([ml,pr],j)=>{const b=document.createElement('button');b.textContent=`${ml} · $${pr}`;if(!j)b.className='sel';b.onclick=()=>{[...s.children].forEach(c=>c.className='');b.className='sel';$('#bagMsg').textContent='';};s.appendChild(b)});
   $('#card').classList.add('show');
+  s.firstChild?.focus({preventScroll:true}); /* move focus into the card so keyboard users land on the sizes */
 }
 $('#add').onclick=()=>{
   if(!activeP) return;
@@ -49,5 +50,5 @@ $('#add').onclick=()=>{
   $('#add').textContent='Added (demo)';
   $('#bagMsg').textContent=`Added ${activeP.n} (${sel}). Concept demo only, no checkout.`;
 };
-$('#back').onclick=()=>{open=-1;activeP=null;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1)};
+$('#back').onclick=()=>{open=-1;activeP=null;$('#close').style.opacity=0;$('#card').classList.remove('show');$('#back').classList.remove('show');stage.style.transform='translate(-50%,-50%)';light(-1);lastHit?.focus({preventScroll:true})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)$('#back').click()});

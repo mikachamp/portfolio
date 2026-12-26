@@ -6,8 +6,9 @@ I optimise systems, physical and digital, and I build AI that runs them. This is
 
 ## What's inside
 
-- `index.html`: the portfolio. Selected work (Mika OS, Agent Chat, BPD Capture, Dime3 hardware), an "In progress now" section (Design Playground, sub-agent roster, gyro winder manufacturing review, unofficial concept sites), work history, skills and education.
-- `BPD-Capture/`: a case study of the offline Android and Windows field-photo app I built for Blueprint Digital, plus the interactive startup-animation gallery and the colour-scheme comparison. Client names and job numbers in the demos and screenshots are replaced with placeholders.
+- `index.html`: the portfolio. Featured work (CHAMP OS with Agent Chat, BPD Capture, Dog Breed Classifier, Chillipepper 3D), skills, work history and education.
+- `projects.html` and `projects/`: every project with its status, and the case studies.
+- `BPD-Capture/`: a case study of the offline Android and Windows field-photo app I built for Blueprint Digital, plus the interactive startup-animation gallery and the colour-scheme comparison. The app is a prototype and not in use; screenshots that show job data are not published.
 - `Concepts/`: four interactive three.js pieces. A career flow (hero and detailed), a career graph, a CNC router controller you can run and a dual-nozzle 3D printer that prints each project.
 - `media/`: screenshots used on the page.
 
@@ -19,8 +20,7 @@ To run it locally, serve the folder with any static server (for example `npx htt
 
 ## Related repos
 
-- [mika-os](https://github.com/mikachamp/mika-os): the agent system shown in the Mika OS screenshots, with its build story.
-- [mika-os-knowledge-base](https://github.com/mikachamp/mika-os-knowledge-base): the vault template behind it.
+- [champ-os](https://github.com/mikachamp/champ-os): the multi-agent system in the CHAMP OS case study.
 - [web-lab](https://github.com/mikachamp/web-lab) and [concept-sites](https://github.com/mikachamp/concept-sites): web and 3D work.
 - [dog-breed-identification](https://github.com/mikachamp/dog-breed-identification): a machine-learning course project.
 

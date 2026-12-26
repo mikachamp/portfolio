@@ -43,7 +43,7 @@
   .lcd b { font-variant-numeric: tabular-nums; }
   .lcd .bar { height: 6px; margin: 7px 0 4px; border: 1px solid rgba(168,240,255,.5); border-radius: 2px; overflow: hidden; }
   .lcd .bar i { display: block; height: 100%; width: 0; background: var(--lcd); box-shadow: 0 0 8px var(--lcd); }
-  .label { font: 700 12px var(--f-mono); letter-spacing: .14em; color: #7f848d; margin: 14px 4px 7px; }
+  .label { font: 700 12px var(--f-mono); letter-spacing: .14em; color: #a3a8b0; margin: 14px 4px 7px; }
   .jobs { display: grid; gap: 6px; }
   .job { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; cursor: pointer; padding: 9px 11px; border-radius: 10px;
     font: 600 12.5px var(--f-head); color: #e7e7e3; background: linear-gradient(180deg, #3a3e46, #2c2f35); border: 1px solid #454952;
@@ -164,8 +164,8 @@ const JOBS = [
     stats: [['2023', 'founded'], ['FDM+SLA', 'processes']] },
   { id: 'champ', file: 'MIKA_OS_AGENTS.nc', title: 'CHAMP OS', short: 'multi-agent system', when: 'Project · 2026',
     text: ['CHAMP OS'], icon: 'network',
-    points: ['An always-on fleet of 13 agents (local model first, cloud fallback) plus 41 role agents run by a lead (Claude Code, Gemini).', 'A Director agent that checks in, reports progress and runs jobs on request.', 'Electron desktop app with a Three.js AI core and a 3D knowledge graph.'],
-    stats: [['41', 'role agents'], ['13', 'fleet']] },
+    points: ['An always-on fleet of 14 agents and a Director (local model first, cloud fallback) plus 93 role agents run by a lead (Claude Code, Gemini).', 'A Director agent that checks in, reports progress and runs jobs on request.', 'Electron desktop app with a Three.js AI core and a 3D knowledge graph.'],
+    stats: [['93', 'role agents'], ['14', 'fleet agents']] },
   { id: 'capture', file: 'BPD_CAPTURE_APP.nc', title: 'BPD Capture', short: 'field documentation app', when: 'Project · 2026',
     text: ['CAPTURE'], icon: 'camera',
     points: ['Offline job documentation for CE-numbered field work — Android and Windows.', 'One-tap PDF field reports, daily digest, backups and in-app updates.', 'Branded Three.js startup animation built from the real logo paths.'],

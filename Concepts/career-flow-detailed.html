@@ -34,7 +34,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--
 .seg .bar { height: 4px; border-radius: 9px; background: rgba(255,255,255,.1); overflow: hidden; }
 .seg .bar i { display: block; height: 100%; width: 0; background: var(--amber); }
 .seg.ai .bar i { background: var(--ai); }
-.seg .y { font: 700 12px var(--mono); letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg .y { font: 700 12px var(--mono); color: var(--fg-2); letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seg .n { font-size: 13px; font-weight: 600; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .seg.on .y { color: var(--amber); } .seg.ai.on .y { color: var(--ai); }
 .seg.on .n { color: var(--fg); }
@@ -91,7 +91,7 @@ const STAGES = [
   { t0: 13.5, t1: 21.2, y: '2025–', n: 'Design · assembly', k: 'Blueprint Digital & Dime3 · CAD and product design', title: 'Design through to assembly',
     d: 'Role grew into CAD and product design, holding design intent and cost from substrate choice to final assembly. Dime3 designs functional products like this gyro watch winder.', f: ['GYRO_WINDER_ASSY.f3d'] },
   { t0: 21.2, t1: 29.4, y: 'Now', n: 'AI agents', k: '2026 – present · CHAMP OS', title: 'Building AI agents',
-    d: 'CHAMP OS: a multi-agent system where a lead agent (Claude Code or Gemini) orchestrates 41 role agents with human approval gates, plus an always-on fleet of 13 agents that run local models first with a cloud fallback. Courses in AI Prompt Engineering and Vibe Coding at ZTM Academy.', f: ['MIKA_OS_AGENTS.md'], ai: true }
+    d: 'CHAMP OS: a multi-agent system where a lead agent (Claude Code or Gemini) orchestrates 93 role agents with human approval gates, plus an always-on fleet of 14 agents and a Director that run local models first with a cloud fallback. Courses in AI Prompt Engineering and Vibe Coding at ZTM Academy.', f: ['MIKA_OS_AGENTS.md'], ai: true }
 ]
 const TOTAL = 30.4
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches

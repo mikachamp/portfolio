@@ -7,9 +7,7 @@
     { "id": "web3d", "label": "Web and 3D", "type": "skill" },
     { "id": "eduvos", "label": "Eduvos", "type": "source" },
     { "id": "ztm", "label": "ZTM Academy", "type": "source" },
-    { "id": "mika-os", "label": "CHAMP OS + Agent Chat", "type": "project", "href": "projects.html#mika-os" },
-    { "id": "offline-chat", "label": "Agent Chat", "type": "project", "href": "projects/agent-chat/index.html" },
-    { "id": "roles", "label": "Specialist & security roles", "type": "project", "href": "projects.html#roles" },
+    { "id": "champ-os", "label": "CHAMP OS + Agent Chat", "type": "project", "href": "projects.html#champ-os" },
     { "id": "bpd-capture", "label": "BPD Capture", "type": "project", "href": "projects/bpd-capture/index.html" },
     { "id": "dog-breed", "label": "Dog Breed Classifier", "type": "project", "href": "projects/dog-breed-classifier/index.html" },
     { "id": "plinth", "label": "Fusion 360 with AI", "type": "project", "href": "projects/fusion-plinth/index.html" },
@@ -25,9 +23,7 @@
     { "id": "lab", "label": "Lab pieces", "type": "project", "href": "projects.html#lab" }
   ],
   "links": [
-    ["mika-os", "ai"], ["mika-os", "software"],
-    ["offline-chat", "ai"], ["offline-chat", "software"],
-    ["roles", "ai"], ["roles", "software"],
+    ["champ-os", "ai"], ["champ-os", "software"],
     ["bpd-capture", "software"], ["bpd-capture", "web3d"],
     ["dog-breed", "ai"], ["dog-breed", "ztm"],
     ["plinth", "ai"], ["plinth", "maker"],

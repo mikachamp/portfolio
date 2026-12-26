@@ -44,13 +44,14 @@
 <header class="hero" id="top">
   <div class="hero-media">
     <picture><source media="(max-width: 760px)" srcset="media/hero-poster-phone.jpg" width="780" height="472"><img class="hero-poster" src="media/hero-poster.jpg" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></picture>
+    <button class="motion-btn" id="motionBtn" type="button" aria-pressed="false" hidden>Pause motion</button>
     <iframe id="heroScene" data-src="Concepts/career-flow-hero.html" sandbox="allow-scripts" title="Animation of Mika's career as a workshop: robots load a CNC router and a laser cutter, a 3D printer prints, the parts are assembled, and the product becomes an AI agent network" aria-hidden="true" tabindex="-1"></iframe>
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Mika Williamson · AI developer · Cape Town</p>
+      <p class="eyebrow">AI developer · Cape Town</p>
       <h1>I build AI agent systems <em>and make physical parts.</em></h1>
-      <p class="lede">I built CHAMP OS, an AI agent system with human approval gates, and BPD Capture, an offline app for field jobs, using Claude Code as my AI coding tool. I am also a CNC operator who tripled production throughput.</p>
+      <p class="lede">I built CHAMP OS, an AI agent system with human approval gates, and BPD Capture, an offline app for field jobs. I am also a CNC operator who tripled production throughput.</p>
       <div class="cta"><a class="btn primary" href="#contact">Get in touch</a><a class="btn" href="projects.html">See projects</a></div>
       <a class="story" href="Concepts/career-flow-detailed.html">Watch the full story &rarr;</a>
     </div>
@@ -60,17 +61,16 @@
 <main id="main">
   <section id="work" class="work-sec" aria-labelledby="work-h">
     <div class="wrap">
-      <p class="eyebrow">Featured work</p>
-      <h2 id="work-h">Five things I've built</h2>
+      <h2 id="work-h">Four things I've built</h2>
       <div class="feat">
         <article class="fcard">
-          <div class="shot"><img src="media/thumbs/champ-os-new.webp" alt="AI-generated illustration of a central agent core linked to panels of specialist agents" loading="lazy" decoding="async" width="640" height="400" /></div>
+          <div class="shot"><img src="media/thumbs/champ-os-approvals.webp" alt="Agent Chat window: a task thread where one signed approval line carries the Approval badge and a copied line is marked Not verified" loading="lazy" decoding="async" width="640" height="400" /></div>
           <div class="info">
             <span class="tag">Project · 2026</span>
             <h3>An AI team that runs my day</h3>
-            <p class="problem">My multi-agent system built with Claude Code and Gemini: 41 specialist role agents work through a tracked task queue with human approval gates, backed by an always-on fleet and a signed approval chat app.</p>
+            <p class="problem">My multi-agent system built with Claude Code and Gemini: 93 specialist role agents work through a tracked task queue with human approval gates, backed by an always-on fleet and a signed approval chat app.</p>
             <div class="stack"><span>Claude Code</span><span>Gemini</span><span>Node</span><span>Electron</span></div>
-            <div class="links"><a href="projects/champ-os/index.html#roles-architecture">Roles &amp; architecture →</a><a href="projects/champ-os/index.html">Read the case study →</a><a href="projects/agent-chat/index.html">Agent Chat case study →</a><a href="projects.html#mika-os">See the project →</a></div>
+            <div class="links"><a href="projects/champ-os/index.html">Read the case study →</a></div>
           </div>
         </article>
         <article class="fcard">
@@ -78,29 +78,19 @@
           <div class="info">
             <span class="tag">Project · 2026 · Blueprint Digital</span>
             <h3>Field jobs in one offline app</h3>
-            <p class="problem">Field teams were documenting jobs across phones and folders. Now it's one offline Android app with a Windows desktop version, and one-tap PDF field reports.</p>
+            <p class="problem">I built an offline Android app with a Windows desktop version that keeps job photos, notes and one-tap PDF field reports in one place. It is a prototype and not in use.</p>
             <div class="stack"><span>Expo / React Native</span><span>Electron</span><span>Three.js</span><span>SQLite</span></div>
-            <div class="links"><a href="projects/bpd-capture/index.html">Read the case study →</a><a href="BPD-Capture/index.html">Field demo →</a></div>
+            <div class="links"><a href="projects/bpd-capture/index.html">Read the case study →</a></div>
           </div>
         </article>
         <article class="fcard">
-          <div class="shot"><img src="media/thumbs/dog-breed-new.webp" alt="AI-generated illustration for the dog breed classifier project" loading="lazy" decoding="async" width="640" height="400" /></div>
+          <div class="shot"><img src="media/thumbs/dog-breed-samples.webp" alt="Eight training photos from the dataset, each titled with its breed label: tibetan terrier, beagle, chow, bull mastiff, silky terrier, pekinese, african hunting dog and brabancon griffon" loading="lazy" decoding="async" width="640" height="400" /></div>
           <div class="info">
             <span class="tag">ZTM course project</span>
             <h3>Telling 120 dog breeds apart</h3>
             <p class="problem">Classifies 120 dog breeds; best validation accuracy 78.1% with a frozen MobileNetV2 base.</p>
             <div class="stack"><span>Python</span><span>TensorFlow</span><span>MobileNetV2</span></div>
-            <div class="links"><a href="projects/dog-breed-classifier/index.html">Read the case study →</a><a href="https://github.com/mikachamp/dog-breed-identification" target="_blank" rel="noopener">Code on GitHub →</a></div>
-          </div>
-        </article>
-        <article class="fcard">
-          <div class="shot"><img src="media/thumbs/agent-chat-new.webp" alt="AI-generated illustration of a desktop chat window with approval buttons" loading="lazy" decoding="async" width="640" height="400" /></div>
-          <div class="info">
-            <span class="tag">Project · 2026</span>
-            <h3>Agent Chat</h3>
-            <p class="problem">Offline-first desktop &amp; mobile approval centre for AI agents with HMAC-signed gates, Reports viewer, and local model streaming.</p>
-            <div class="stack"><span>Electron</span><span>Node</span><span>LM Studio</span><span>HMAC</span></div>
-            <div class="links"><a href="projects/agent-chat/index.html">Read the case study →</a><a href="projects.html#offline-chat">See the project →</a></div>
+            <div class="links"><a href="projects/dog-breed-classifier/index.html">Read the case study →</a></div>
           </div>
         </article>
         <article class="fcard">
@@ -110,7 +100,7 @@
             <h3>Chillipepper 3D</h3>
             <p class="problem">Concept site for a filament supplier (not approved by the owner): three visual directions and a Three.js printing-chilli animation.</p>
             <div class="stack"><span>Three.js</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <div class="links"><a href="https://mikachamp.github.io/concept-sites/chillipepper/" target="_blank" rel="noopener">Open the concept →</a><a href="projects.html#chillipepper">See the project →</a></div>
+            <div class="links"><a href="https://mikachamp.github.io/concept-sites/chillipepper/" target="_blank" rel="noopener">Open the concept →</a></div>
           </div>
         </article>
       </div>
@@ -120,7 +110,6 @@
 
   <section id="skills" class="alt" aria-labelledby="skills-h">
     <div class="wrap">
-      <p class="eyebrow">Skills</p>
       <h2 id="skills-h">What I work with</h2>
       <div class="grid3">
         <div class="box"><h3>AI and agents</h3><div class="chips"><span>Agentic workflows (MCP, ReAct)</span><span>Prompt engineering</span><span>Local LLMs (LM Studio)</span><span>Claude Code</span><span>Cursor</span><span>Computer vision</span><span>Python</span><span>TensorFlow</span><span>Scikit-learn</span></div></div>
@@ -132,7 +121,6 @@
 
   <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
-      <p class="eyebrow">Experience</p>
       <h2 id="exp-h">Where I've worked</h2>
       <div class="timeline">
         <div class="role"><div class="when">04/2025 – present</div><h3>CNC Operator <small>· Blueprint Digital</small></h3><p>Increased production throughput 3× through machining-time and workflow optimisation.</p></div>
@@ -147,7 +135,6 @@
 
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
       <h2 id="contact-h">Let's build something that runs itself.</h2>
       <p>Email me or connect on LinkedIn. CV and references available on request.</p>
       <div class="cta"><a class="btn primary" href="mailto:mika.williamson777@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/mika-williamson-07992a142/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/mikachamp" target="_blank" rel="noopener">GitHub</a></div>

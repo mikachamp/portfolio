@@ -11,7 +11,7 @@ async function init() {
   const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (small || still || !webgl()) return flat(data, byId);
-  try { await three(data, byId); } catch (e) { flat(data, byId); }
+  try { await three(data, byId); } catch (e) { box.querySelector('.gflat.sr')?.remove(); flat(data, byId); }
 }
 
 function webgl() {
@@ -19,12 +19,11 @@ function webgl() {
 }
 
 // 2D fallback: each skill area and learning source with the projects it links to.
-function flat(data, byId) {
-  box.classList.add('flat');
-  box.closest('.gsec')?.classList.add('is-flat');
+function flat(data, byId, hidden) {
+  if (!hidden) { box.classList.add('flat'); box.closest('.gsec')?.classList.add('is-flat'); }
   const hubs = data.nodes.filter(n => n.type !== 'project');
   const ul = document.createElement('ul');
-  ul.className = 'gflat';
+  ul.className = hidden ? 'gflat sr' : 'gflat'; // desktop: the same links as a list for screen readers and keyboards
   for (const h of hubs) {
     const li = document.createElement('li');
     const b = document.createElement('b'); b.className = 't-' + h.type; b.textContent = h.label; li.appendChild(b);
@@ -74,8 +73,10 @@ async function three(data, byId) {
   P.forEach(p => { p.x *= 1.25; });
   const rad = Math.max(ext('y'), ext('x') / 2.6) + 1;
 
+  flat(data, byId, true);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.domElement.setAttribute('aria-hidden', 'true');
   box.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(40, 2, .1, 200);
@@ -97,7 +98,7 @@ async function three(data, byId) {
   lg.setAttribute('color', new THREE.BufferAttribute(lcol, 3));
   group.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true })));
 
-  const layer = document.createElement('div'); layer.className = 'glabels'; box.appendChild(layer);
+  const layer = document.createElement('div'); layer.className = 'glabels'; layer.setAttribute('aria-hidden', 'true'); box.appendChild(layer);
   const labels = nodes.map(n => {
     const el = document.createElement('span'); el.className = 'gl t-' + n.type; el.textContent = n.label;
     layer.appendChild(el); return el;
@@ -116,7 +117,7 @@ async function three(data, byId) {
     lg.attributes.color.needsUpdate = true;
     meshes.forEach((m, i) => { const o = hover < 0 || on.has(i); m.material.opacity = o ? 1 : .25; labels[i].classList.toggle('dim', !o); labels[i].classList.toggle('hot', i === hover); });
     box.style.cursor = hover >= 0 && nodes[hover].href ? 'pointer' : 'default';
-    need = true;
+    need = true; if (typeof loop === 'function' && started) loop();
   }
 
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -133,24 +134,39 @@ async function three(data, byId) {
 
   function resize() {
     const w = box.clientWidth, h = box.clientHeight;
-    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); need = true;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); need = true; if (started) loop();
   }
   new ResizeObserver(resize).observe(box);
 
-  let visible = true, need = true, last = performance.now(), raf = 0;
+  let visible = true, need = true, last = performance.now(), raf = 0, spun = 0, started = false;
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) loop(); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
 
   const v = new THREE.Vector3();
+  let sizes = null; // label width/height, measured once (labels never change text)
+  const rank = { skill: 0, source: 1, project: 2 };
   function render() {
     renderer.render(scene, cam);
     const w = box.clientWidth, h = box.clientHeight;
-    meshes.forEach((m, i) => {
+    if (!sizes) sizes = labels.map(el => [el.offsetWidth, el.offsetHeight]);
+    const boxes = meshes.map((m, i) => {
       m.getWorldPosition(v); const z = v.z; v.project(cam);
+      const x = (v.x * .5 + .5) * w, y = (-v.y * .5 + .5) * h + (nodes[i].type === 'project' ? 14 : 20);
       const el = labels[i];
-      el.style.transform = `translate(${(v.x * .5 + .5) * w}px, ${(-v.y * .5 + .5) * h}px) translate(-50%, ${nodes[i].type === 'project' ? '14px' : '20px'})`;
+      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, 0)`;
       el.style.zIndex = String(Math.round(100 + z * 5));
+      const [lw, lh] = sizes[i];
+      return { i, z, l: x - lw / 2 - 3, r: x + lw / 2 + 3, t: y - 1, b: y + lh + 1 };
     });
+    // Hide a label that would overlap one already placed, so no two labels sit on top of each other.
+    // Order: the hovered label first, then hubs (skills, sources), then nearer projects.
+    boxes.sort((a, b) => (b.i === hover) - (a.i === hover) || rank[nodes[a.i].type] - rank[nodes[b.i].type] || b.z - a.z);
+    const placed = [];
+    for (const bx of boxes) {
+      const hit = placed.some(p => bx.l < p.r && bx.r > p.l && bx.t < p.b && bx.b > p.t);
+      labels[bx.i].classList.toggle('clash', hit);
+      if (!hit) placed.push(bx);
+    }
   }
   function loop() {
     if (raf) return;
@@ -158,10 +174,12 @@ async function three(data, byId) {
       raf = 0;
       if (!visible || document.hidden) return;
       const dt = Math.min(t - last, 50); last = t;
-      if (hover < 0) group.rotation.y += dt * .00008;
+      spun += dt; // turn slowly for 5 s, then hold still (WCAG 2.2.2: nothing moves on its own for longer)
+      if (hover < 0 && spun < 5000) group.rotation.y += dt * .00008;
+      else if (!need) return; // nothing changed: stop the loop until a hover or resize asks for a frame
       render(); need = false;
       loop();
     });
   }
-  paint(); resize(); render(); box.classList.add('ready'); loop();
+  paint(); resize(); render(); box.classList.add('ready'); started = true; loop();
 }

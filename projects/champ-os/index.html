@@ -5,40 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHAMP OS case study</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M7 24V8l9 10 9-10v16' fill='none' stroke='%23ff9d42' stroke-width='3'/%3E%3C/svg%3E">
-<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 41 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 13 agents, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
+<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 93 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 14 agents and a Director, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="champ-os.css">
 <link rel="stylesheet" href="../../css/back.css">
 </head>
-<body><nav class="pgback pad" aria-label="Page navigation"><a href="../../projects.html#mika-os" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
+<body><nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#champ-os" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
 <main>
 
 <header class="col">
 <p class="eyebrow">Case study &middot; Multi-agent system &middot; 2026</p>
 <h1>CHAMP OS: a multi-agent system with human approval gates</h1>
-<p><span class="badge">In progress</span><span class="badge">Hardening committed 16 Dec 2026</span></p>
+<p><span class="badge">In progress</span></p>
 <p class="lede">I wanted one place to hand work to AI agents, with every task tracked, reviewed and approved by me.</p>
 <p class="btn-row"><a class="btn" href="architecture/index.html">Full architecture (Dec 2026) &rarr;</a><a class="btn alt" href="https://github.com/mikachamp/champ-os" target="_blank" rel="noopener">Code on GitHub</a></p>
 </header>
 
-<figure class="hero-shot"><img src="../../media/champ-os-dashboard.jpg" srcset="../../media/champ-os-dashboard-720.jpg 720w, ../../media/champ-os-dashboard.jpg 1440w" sizes="(max-width: 1100px) 100vw, 1100px" alt="CHAMP OS desktop app: the AI Core figure in the centre, an agent overview showing 14 of 14 agents running, quick commands and the Director panel" width="1440" height="900">
-<figcaption>The desktop app, with demo content. The screenshot still shows the old name, Mika OS.</figcaption></figure>
 <section class="col" aria-labelledby="built">
 <h2 id="built">What I built</h2>
-<p>I designed CHAMP OS and built it with Claude Code. A lead agent hands tasks to 41 specialist role agents through a markdown task queue with locks. A separate always-on fleet of 13 agents does the daily jobs. An Electron app is the control surface, and an Obsidian vault holds shared memory.</p>
+<p>I designed CHAMP OS and built it with Claude Code. A lead agent hands tasks to 93 specialist role agents through a markdown task queue with locks. A separate always-on fleet of 14 agents and a Director does the daily jobs. An Electron app is the control surface, and an Obsidian vault holds shared memory.</p>
 </section>
 <section class="col" aria-labelledby="results">
 <h2 id="results">Results</h2>
 <ul>
-<li>41 role agents, plus an always-on fleet of 1 orchestrator and 13 agents.</li>
+<li>93 role agents, plus an always-on fleet of 14 agents and a Director.</li>
 <li>64 automated tests for the agent services, all passing (16 Dec 2026).</li>
 <li>The Director may run only 8 fixed actions, and only after my reply.</li>
 </ul>
 </section>
 <section class="col" aria-labelledby="how">
 <h2 id="how">How it works</h2>
-<p>Role agents explore, build, review, then check UX, security and privacy before work reaches my approval gate. The agent services only listen on this PC. Prompts leave it only for the Gemini fallback, Anthropic research and chat, and npm checks.</p>
+<p>Role agents explore, build, review, then check UX, security and privacy before work reaches my approval gate. I approve with a signed line in Agent Chat (<a href="../agent-chat/index.html">Agent Chat case study</a>). The agent services only listen on this PC. Prompts leave it only for the Gemini fallback, Anthropic research and chat, and npm checks.</p>
 </section>
 <section class="wide" id="roles-architecture" aria-label="Diagram">
 <p><a href="architecture/index.html"><img class="arch-img" src="architecture/champ-os-architecture.svg" alt="CHAMP OS architecture, December 2026: eight layers from Mika and Agent Chat down to the agent fleet, with Observe and Protect alongside. Built parts solid, planned parts dashed." width="1200" height="900"></a></p>
@@ -52,8 +50,8 @@
 </section>
 
 <footer class="col">
-<p>CHAMP OS is my own project and runs on my PC. The screenshots use demo content. Code: <a href="https://github.com/mikachamp/champ-os" target="_blank" rel="noopener">github.com/mikachamp/champ-os</a>.</p>
-<p><a href="../../projects.html#mika-os">&larr; All projects</a></p>
+<p>CHAMP OS is my own project and runs on my PC. Code: <a href="https://github.com/mikachamp/champ-os" target="_blank" rel="noopener">github.com/mikachamp/champ-os</a>.</p>
+<p>Want something like this? <a href="../../index.html#contact">Get in touch</a> &middot; <a href="../../projects.html#champ-os">&larr; All projects</a></p>
 </footer>
 
 </main>

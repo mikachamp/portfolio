@@ -21,47 +21,41 @@
 <nav class="top solid" id="nav" aria-label="Main">
   <div class="wrap">
     <a class="name" href="index.html">Mika Williamson</a>
-    <div class="links"><a href="index.html#work">Work</a><div class="dd"><button class="ddbtn" type="button" aria-expanded="false" aria-controls="ddmenu" aria-haspopup="true">Projects<span aria-hidden="true"> &#9662;</span></button><div class="ddmenu" id="ddmenu" hidden><a class="keep" href="projects.html">All projects</a><a class="keep" href="projects.html#mika-os">CHAMP OS + Agent Chat</a><a class="keep" href="projects.html#bpd-capture">BPD Capture</a><a class="keep" href="projects.html#dog-breed">Dog Breed Classifier</a><a class="keep" href="projects.html#chillipepper">Chillipepper 3D</a><a class="keep" href="projects.html#fire-co">Fire &amp; Co</a><a class="keep" href="projects.html#grapevine">Grapevine Church</a><a class="keep" href="projects.html#gyro-winder">Gyro Winder Live</a><a class="keep" href="projects.html#playground">Design Playground + Site Tuner</a><a class="keep" href="projects.html#nest-plugin">Illustrator Nest plugin</a><a class="keep" href="projects.html#spotlight-shelf">Spotlight Shelf study</a></div></div><a class="keep" href="index.html#contact">Contact</a></div>
+    <div class="links"><a href="index.html#work">Work</a><div class="dd"><button class="ddbtn" type="button" aria-expanded="false" aria-controls="ddmenu" aria-haspopup="true">Projects<span aria-hidden="true"> &#9662;</span></button><div class="ddmenu" id="ddmenu" hidden><a class="keep" href="projects.html">All projects</a><a class="keep" href="projects.html#champ-os">CHAMP OS + Agent Chat</a><a class="keep" href="projects.html#bpd-capture">BPD Capture</a><a class="keep" href="projects.html#dog-breed">Dog Breed Classifier</a><a class="keep" href="projects.html#chillipepper">Chillipepper 3D</a><a class="keep" href="projects.html#fire-co">Fire &amp; Co</a><a class="keep" href="projects.html#grapevine">Grapevine Church</a><a class="keep" href="projects.html#gyro-winder">Gyro Winder Live</a><a class="keep" href="projects.html#playground">Design Playground + Site Tuner</a><a class="keep" href="projects.html#nest-plugin">Illustrator Nest plugin</a><a class="keep" href="projects.html#spotlight-shelf">Spotlight Shelf study</a></div></div><a class="keep" href="index.html#contact">Contact</a></div>
   </div>
 </nav>
 <main id="main" class="pj">
   <div class="wrap">
-    <nav class="pgback inline" aria-label="Page navigation"><a href="index.html" data-back>&larr; Back</a><a href="index.html">Home</a></nav>
-    <p class="eyebrow">All projects</p>
     <h1>Everything I'm building</h1>
-    <p class="lede">Live means built and viewable (some run locally or on GitHub Pages). Concept means a design for a real business, not yet approved by the owner. Where a full case study does not exist yet, the card links to the preview.</p>
-    <section class="gsec" aria-labelledby="graph-h">
-      <h2 id="graph-h">How it connects</h2>
-      <p class="gintro">Projects, the skill areas they use and where I learned them. <span class="gintro-live">Hover a node to see its links; click a project to open it.</span><span class="gintro-flat">Tap a project chip below to open it.</span></p>
-      <div class="graph" id="graph" role="img" aria-label="Graph linking each project to its skill areas and learning sources"></div>
-    </section>
+    <p class="lede">Concept means a design for a real business, not yet approved by the owner.</p>
     <div class="filters" role="group" aria-label="Filter projects by status">
       <button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="concept" aria-pressed="false">Concept</button><button type="button" data-f="progress" aria-pressed="false">In progress</button><button type="button" data-f="study" aria-pressed="false">Practice/Study</button>
     </div>
+    <p class="sr" role="status" id="fcount"></p>
     <div class="pgrid">
-        <article class="pcard" id="mika-os" data-status="progress">
-          <img class="pthumb" src="media/thumbs/champ-os-new.webp" alt="AI-generated illustration of a central agent core linked to specialist agents" width="640" height="400" loading="lazy" decoding="async">
+        <article class="pcard" id="champ-os" data-status="progress">
+          <img class="pthumb" src="media/thumbs/champ-os-approvals.webp" alt="Agent Chat window: a task thread where one signed approval line carries the Approval badge and a copied line is marked Not verified" width="640" height="400" loading="lazy" decoding="async">
           <div class="ptop"><span class="badge s-progress">In progress</span></div>
           <h3>CHAMP OS + Agent Chat</h3>
           <p>I built CHAMP OS using Claude Code as my AI coding tool: an orchestrated team of specialist role agents with task locks, review/security gates, an always-on background fleet, and signed approvals in Agent Chat.</p>
           <div class="stack"><span>Claude Code</span><span>Gemini</span><span>Node</span><span>Electron</span><span>Obsidian</span></div>
-          <div class="links two"><a href="projects/champ-os/index.html#roles-architecture">Roles &amp; architecture &rarr;</a><a href="projects/champ-os/index.html">Read the case study &rarr;</a><a href="projects/agent-chat/index.html">Agent Chat case study &rarr;</a><a href="media/champ-os-knowledge-graph.jpg">See the knowledge graph &rarr;</a></div>
+          <div class="links"><a href="projects/champ-os/index.html">Read the case study &rarr;</a></div>
         </article>
         <article class="pcard" id="bpd-capture" data-status="progress">
           <img class="pthumb" src="media/thumbs/bpd-capture-new.webp" alt="AI-generated illustration of a phone and a laptop for offline field inspection" width="640" height="400" loading="lazy" decoding="async">
           <div class="ptop"><span class="badge s-progress">In progress</span></div>
           <h3>BPD Capture</h3>
-          <p>Offline job-documentation app for field work on Android, with a Windows desktop version: photos, due dates and notes per job, and a Three.js startup animation. Shown with dummy data only.</p>
+          <p>Offline job-documentation app for field work on Android, with a Windows desktop version: photos, due dates and notes per job, and a Three.js startup animation. A prototype, not in use.</p>
           <div class="stack"><span>Expo / React Native</span><span>Electron</span><span>Vite + React</span><span>Three.js</span><span>SQLite</span></div>
-          <div class="links two"><a href="projects/bpd-capture/index.html">Read the case study &rarr;</a><a href="BPD-Capture/index.html">Field demo &rarr;</a></div>
+          <div class="links"><a href="projects/bpd-capture/index.html">Read the case study &rarr;</a></div>
         </article>
         <article class="pcard" id="dog-breed" data-status="study">
-          <img class="pthumb" src="media/thumbs/dog-breed-new.webp" alt="AI-generated illustration for the dog breed classifier project" width="640" height="400" loading="lazy" decoding="async">
+          <img class="pthumb" src="media/thumbs/dog-breed-samples.webp" alt="Eight training photos from the dataset, each titled with its breed label: tibetan terrier, beagle, chow, bull mastiff, silky terrier, pekinese, african hunting dog and brabancon griffon" width="640" height="400" loading="lazy" decoding="async">
           <div class="ptop"><span class="badge s-study">Practice/Study</span></div>
           <h3>Dog Breed Classifier</h3>
           <p>ZTM course project: classifies 120 dog breeds; best validation accuracy 78.1% with a frozen MobileNetV2 base.</p>
           <div class="stack"><span>Python</span><span>TensorFlow</span><span>MobileNetV2</span><span>Jupyter</span></div>
-          <div class="links two"><a href="projects/dog-breed-classifier/index.html">Read the case study &rarr;</a><a href="https://github.com/mikachamp/dog-breed-identification" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div>
+          <div class="links"><a href="projects/dog-breed-classifier/index.html">Read the case study &rarr;</a></div>
         </article>
         <article class="pcard" id="chillipepper" data-status="concept">
           <img class="pthumb" src="media/thumbs/chillipepper.jpg" alt="Chillipepper 3D site, Ember direction: dark page with molten orange accents" width="640" height="400" loading="lazy" decoding="async">
@@ -135,22 +129,6 @@
           <div class="stack"><span>Fusion 360</span><span>FDM &amp; SLA</span><span>Bambu Lab Studio</span><span>Creality Print</span></div>
           <div class="links"><a href="Concepts/06-h2d-printer.html">Print it yourself (interactive) &rarr;</a></div>
         </article>
-        <article class="pcard" id="offline-chat" data-status="progress">
-          <img class="pthumb" src="media/thumbs/agent-chat-new.webp" alt="AI-generated illustration of a desktop chat window with approval buttons" width="640" height="400" loading="lazy" decoding="async">
-          <div class="ptop"><span class="badge s-progress">In progress</span></div>
-          <h3>Agent Chat</h3>
-          <p>Chat with a local model and review signed approvals: replies stream in with a Stop button, and the app only talks to local addresses.</p>
-          <div class="stack"><span>Electron</span><span>Node</span><span>LM Studio</span></div>
-          <div class="links"><a href="projects/agent-chat/index.html">Read the case study &rarr;</a></div>
-        </article>
-        <article class="pcard" id="roles" data-status="progress">
-          <img class="pthumb" src="media/thumbs/roles-new.webp" alt="AI-generated illustration of specialist and security agent roles" width="640" height="400" loading="lazy" decoding="async">
-          <div class="ptop"><span class="badge s-progress">In progress</span></div>
-          <h3>Specialist &amp; security roles</h3>
-          <p>All specialist role agents and read-only security/privacy reviewer gates unified in one section alongside the CHAMP OS architecture.</p>
-          <div class="stack"><span>Node</span><span>Agents</span><span>JSON</span></div>
-          <div class="links"><a href="projects/champ-os/index.html#roles-architecture">See all roles &amp; architecture &rarr;</a></div>
-        </article>
         <article class="pcard" id="gyro-review" data-status="study">
           <img class="pthumb" src="media/thumbs/gyro-review.jpg" alt="Exploded 3D view of the gyro winder model used for the manufacturing review" width="640" height="400" loading="lazy" decoding="async">
           <div class="ptop"><span class="badge s-study">Study</span></div>
@@ -167,9 +145,14 @@
           <div class="links two"><a href="Concepts/career-flow-detailed.html">Career flow &rarr;</a><a href="Concepts/05-cnc-router-pro.html">Run the router &rarr;</a><a href="Concepts/06-h2d-printer.html">Print studio &rarr;</a><a href="Concepts/02-career-graph.html">Career graph &rarr;</a></div>
         </article>
     </div>
+    <section class="gsec" aria-labelledby="graph-h">
+      <h2 id="graph-h">How it connects</h2>
+      <p class="gintro">Projects, the skill areas they use and where I learned them. <span class="gintro-live">Hover a node to see its links; click a project to open it.</span><span class="gintro-flat">Tap a project chip below to open it.</span></p>
+      <div class="graph" id="graph" role="group" aria-label="Graph linking each project to its skill areas and learning sources"></div>
+    </section>
   </div>
 </main>
-<footer><div class="wrap"><span>&copy; 2026 Mika Williamson &middot; Cape Town</span><span><a href="index.html">Back to the portfolio</a></span></div></footer>
+<footer><div class="wrap"><span>&copy; 2026 Mika Williamson &middot; Cape Town</span><span>Want something like this? <a href="index.html#contact">Get in touch</a> &middot; <a href="index.html">Back to the portfolio</a></span></div></footer>
 <script src="js/nav.js"></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/back.js"></script>

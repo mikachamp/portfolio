@@ -8,3 +8,5 @@
 .pgback.shift ~ header { margin-top: 58px; }
 .pgback.shift ~ .ui .top { margin-top: 58px; }
 .pgback.pad ~ main { padding-top: 58px; }
+/* T-0249: on case studies and short pages the bar sits in the flow at the top, so it never covers the copy on scroll. */
+body > .pgback.inline { margin: 0; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); }

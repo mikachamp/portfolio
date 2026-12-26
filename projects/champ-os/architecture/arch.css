@@ -5,7 +5,7 @@
 :root[data-theme=dark]{--bg:#080a10;--bg2:#0e121b;--surf:#121724;--surf2:#171d2d;--line:#252c40;--t:#f2f4fa;--t2:#aeb6cc;--plan:#ffc766;--on:#07090f;--spine:#2b3350;--shadow:0 18px 40px -22px rgba(0,0,0,.9);--glowm:38%;--glow:radial-gradient(900px 500px at 15% -10%,rgba(245,177,61,.10),transparent 60%),radial-gradient(800px 600px at 95% 10%,rgba(143,155,255,.10),transparent 60%);--c-amber:#f5b13d;--c-sky:#52c7ff;--c-violet:#b99cff;--c-pink:#f78ac0;--c-lime:#a8e04a;--c-orange:#ff9a52;--c-teal:#34d9c0;--c-indigo:#8f9bff;--c-gold:#f2cf5b;--c-rose:#ff8196}
 *{box-sizing:border-box}
 html{color-scheme:dark light}
-body{margin:0;background:var(--bg) var(--glow) no-repeat;color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background-color:var(--bg);background-image:var(--glow);background-repeat:no-repeat;color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 .skip{position:absolute;left:12px;top:-60px;background:var(--t);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:9}.skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--plan);outline-offset:3px;border-radius:8px}
 main{max-width:1240px;margin:0 auto;padding:40px 32px 56px}
@@ -27,7 +27,7 @@ h1 span{background:linear-gradient(100deg,var(--c-amber),var(--c-orange) 45%,var
 .spine{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:26px}
 .spine::before{content:"";position:absolute;left:35px;top:20px;bottom:20px;width:3px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(180deg,var(--c-amber),var(--c-sky) 15%,var(--c-violet) 30%,var(--c-pink) 45%,var(--c-lime) 58%,var(--c-orange) 72%,var(--c-teal) 86%,var(--c-indigo));opacity:.55}
 .flow{position:absolute;left:35px;top:20px;bottom:20px;width:3px;margin-left:-1.5px;overflow:hidden;pointer-events:none}
-.flow i{position:absolute;inset:0;transform:translateY(-100%);animation:drop 5.5s linear infinite}
+.flow i{position:absolute;inset:0;transform:translateY(-100%);animation:drop 5.5s linear 1}
 .flow i::after{content:"";position:absolute;left:50%;bottom:0;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(255,255,255,.55),0 0 26px 8px var(--c-sky)}
 .flow i:nth-child(2){animation-delay:-1.8s}.flow i:nth-child(3){animation-delay:-3.7s}
 :root[data-theme=light] .flow i::after{background:var(--c-indigo);box-shadow:0 0 12px 3px var(--c-sky)}
