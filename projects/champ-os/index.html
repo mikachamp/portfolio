@@ -15,12 +15,13 @@
 <main>
 
 <header class="col">
-<p class="eyebrow">Case study &middot; Multi-agent system &middot; 2026</p>
 <h1>CHAMP OS: a multi-agent system with human approval gates</h1>
 <p><span class="badge">In progress</span></p>
 <p class="lede">I wanted one place to hand work to AI agents, with every task tracked, reviewed and approved by me.</p>
 <p class="btn-row"><a class="btn" href="architecture/index.html">Full architecture (Dec 2026) &rarr;</a><a class="btn alt" href="https://github.com/mikachamp/champ-os" target="_blank" rel="noopener">Code on GitHub</a></p>
 </header>
+<figure class="hero-shot" id="champ-os-shot"><img src="../../media/champ-os-knowledge-base.webp" srcset="../../media/champ-os-knowledge-base-720.webp 720w, ../../media/champ-os-knowledge-base.webp 1440w" sizes="(max-width: 1100px) 100vw, 1100px" alt="CHAMP OS desktop app with demo data: the Knowledge Base view, a list of fictional notes on the left and an open note called Garden planner on the right" width="1440" height="900" fetchpriority="high">
+<figcaption>The CHAMP OS knowledge base, shown with demo data (a fictional vault of hobby notes).</figcaption></figure>
 
 <section class="col" aria-labelledby="built">
 <h2 id="built">What I built</h2>
@@ -40,10 +41,14 @@
 </section>
 <section class="wide" id="roles-architecture" aria-label="Diagram">
 <p><a href="architecture/index.html"><img class="arch-img" src="architecture/champ-os-architecture.svg" alt="CHAMP OS architecture, December 2026: eight layers from Mika and Agent Chat down to the agent fleet, with Observe and Protect alongside. Built parts solid, planned parts dashed." width="1200" height="900"></a></p>
-<ol class="arch-list" aria-label="The eight layers, top to bottom"><li>You (Mika): the only one who approves</li><li>Agent Chat: chat and signed approvals</li><li>Leads: Claude Code or Gemini</li><li>Roles and skills: 93 role agents and shared skills</li><li>Task queue and gates</li><li>MCP gateway</li><li>Knowledge engine</li><li>The fleet: 14 agents and a Director</li></ol>
+<h3 class="arch-list arch-h">Architecture: eight layers, top to bottom</h3>
+<ol class="arch-list"><li>You (Mika): the only one who approves</li><li>Agent Chat: chat and signed approvals</li><li>Leads: Claude Code or Gemini</li><li>Roles and skills: 93 role agents and shared skills</li><li>Task queue and gates</li><li>MCP gateway</li><li>Knowledge engine</li><li>The fleet: 14 agents and a Director</li></ol>
 <p class="dg-tools"><a class="dg-full" href="architecture/index.html">Open the interactive architecture &rarr;</a></p>
 </section>
 <div class="col"><p class="foot-note">More diagrams: <a href="diagrams/arch.svg">Roles and pipeline</a> &middot; <a href="diagrams/flow.svg">Data flow</a> &middot; <a href="diagrams/wf.svg">Approval workflow</a> &middot; <a href="architecture/index.html">Full architecture (Dec 2026)</a></p></div>
+
+<figure class="hero-shot"><img src="../../media/champ-os-knowledge-graph-3d.webp" srcset="../../media/champ-os-knowledge-graph-3d-720.webp 720w, ../../media/champ-os-knowledge-graph-3d.webp 1440w" sizes="(max-width: 1100px) 100vw, 1100px" alt="CHAMP OS 3D knowledge graph with demo data: 24 fictional notes as linked nodes, with a legend and a Pause rotation button" width="1440" height="900" loading="lazy" decoding="async">
+<figcaption>The same demo data as a 3D knowledge graph: notes, logs and projects linked by their wikilinks.</figcaption></figure>
 
 <section class="col" aria-labelledby="stack">
 <h2 id="stack">Stack</h2>

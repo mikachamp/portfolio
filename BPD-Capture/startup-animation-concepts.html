@@ -39,6 +39,7 @@
 </style>
 </head>
 <body><nav class="pgback" aria-label="Page navigation"><a href="index.html" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
+<main>
   <div id="tabs">
     <h1>BPD Capture — loading screen concepts</h1>
     <button class="tab-btn" data-scene="aperture">1 · Aperture</button>
@@ -50,7 +51,7 @@
     <button class="tab-btn" data-scene="logodraw">7 · Pencil Draws Logo (chosen)</button>
     <button class="tab-btn" id="replay-btn">↻ Replay intro</button>
   </div>
-  <div id="hint">Drag to orbit · scroll to zoom — this is live 3D geometry, not a video. Each tab is a different concept.</div>
+  <div id="hint">Drag to orbit · scroll to zoom · or use the buttons on the right — this is live 3D geometry, not a video. Each tab is a different concept.</div>
   <div id="stage"></div>
 
   <script type="importmap">
@@ -64,6 +65,7 @@
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { orbitButtons } from '../js/orbit-buttons.js';
 
     const stage = document.getElementById('stage');
     const CYAN = 0x4fc3f7;
@@ -1001,8 +1003,10 @@
     document.getElementById('replay-btn').addEventListener('click', () => { if (current) current.restart(); });
 
     activate('logodraw');
+    orbitButtons(() => current);
   </script>
 
+</main>
 <script src="../js/back.js"></script>
 </body>
 </html>

@@ -55,7 +55,7 @@
     header p { display: none; }
     aside { top: auto; bottom: 0; right: 0; left: 0; width: auto; max-height: 55%; border-radius: 14px 14px 0 0; transform: translateY(110%); }
     .hint { display: none; } .filters { bottom: 14px; }
-    .lbl { max-width: 44vw; overflow: hidden; text-overflow: ellipsis; }
+    .lbl { max-width: 44vw; white-space: normal; overflow-wrap: anywhere; text-align: center; }
   }
 /* T-0120 / T-0161: 44px touch targets on phones, landscape and tablets */
 @media (max-width: 820px), (pointer: coarse), (max-height: 500px) { button { min-height: 44px; } button.x { min-width: 44px; } }
@@ -71,7 +71,7 @@
   <p>Every role, project, skill and qualification — and how they connect. Hover to trace, click to read.</p>
 </header>
 <div class="filters" id="filters"></div>
-<div class="hint">Drag to orbit · scroll to zoom · Esc to reset</div>
+<div class="hint">Drag to orbit · scroll to zoom · or use the buttons on the right · Esc to reset</div>
 <aside id="panel" aria-live="polite"><button class="x" id="close" aria-label="Close">×</button><div id="panelBody"></div></aside>
 
 <script type="importmap">
@@ -83,6 +83,7 @@
 <script type="module">
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { orbitButtons } from '../js/orbit-buttons.js'
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js'
 
 // ── Data: straight from the CV (private contacts deliberately excluded) ─────
@@ -138,6 +139,7 @@ const labelR = new CSS2DRenderer(); labelR.domElement.className = 'labels'; stag
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x07090f, .02)
 const camera = new THREE.PerspectiveCamera(50, 1, .1, 200)
 const controls = new OrbitControls(camera, renderer.domElement)
+orbitButtons(() => ({ camera, controls }))
 Object.assign(controls, { enableDamping: true, dampingFactor: .08, minDistance: 4, maxDistance: 40, autoRotate: !matchMedia('(prefers-reduced-motion: reduce)').matches, autoRotateSpeed: .4 })
 
 const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64)

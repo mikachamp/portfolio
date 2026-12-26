@@ -71,3 +71,4 @@ code{font:400 .88em var(--f-mono);background:var(--card);border:1px solid var(--
 /* T-0249: on phones the 1200px diagram shrinks to about 3.6px text, so phones get the eight layers as a plain list plus the link */
 .arch-list{display:none}
 @media (max-width:700px){#roles-architecture p:has(> a > .arch-img){display:none}.arch-list{display:block;margin:0 0 16px;padding-left:1.4em;line-height:1.6;color:var(--fg)}.arch-list li{margin:4px 0}}
+@media (max-width:700px){.arch-list.arch-h{padding-left:0;margin:8px 0 6px;font-size:1.1rem}}

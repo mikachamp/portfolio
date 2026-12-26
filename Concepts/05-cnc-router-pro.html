@@ -144,6 +144,7 @@
 <script type="module">
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { orbitButtons } from '../js/orbit-buttons.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { FontLoader } from 'three/addons/loaders/FontLoader.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -162,7 +163,7 @@ const JOBS = [
     text: ['DIME3'], icon: 'gimbal',
     points: ['Co-founded a 3D production studio: prototyping, reverse engineering, custom manufacturing.', 'Retail rollouts for Blueprint Digital and national retail groups; hardware for automotive and fitness-event clients.', 'Tooling, moulds, jigs, brackets — and this gyro watch winder.'],
     stats: [['2023', 'founded'], ['FDM+SLA', 'processes']] },
-  { id: 'champ', file: 'MIKA_OS_AGENTS.nc', title: 'CHAMP OS', short: 'multi-agent system', when: 'Project · 2026',
+  { id: 'champ', file: 'CHAMP_OS_AGENTS.nc', title: 'CHAMP OS', short: 'multi-agent system', when: 'Project · 2026',
     text: ['CHAMP OS'], icon: 'network',
     points: ['An always-on fleet of 14 agents and a Director (local model first, cloud fallback) plus 93 role agents run by a lead (Claude Code, Gemini).', 'A Director agent that checks in, reports progress and runs jobs on request.', 'Electron desktop app with a Three.js AI core and a 3D knowledge graph.'],
     stats: [['93', 'role agents'], ['14', 'fleet agents']] },
@@ -213,6 +214,7 @@ scene.environmentIntensity = .5
 const camera = new THREE.PerspectiveCamera(34, 1, .05, 140)
 camera.position.set(12, 10, 14)
 const controls = new OrbitControls(camera, renderer.domElement)
+orbitButtons(() => ({ camera, controls }), { top: '18px', phoneTop: '140px' })
 Object.assign(controls, { enableDamping: true, dampingFactor: .06, minDistance: 3, maxDistance: 32, maxPolarAngle: Math.PI * .47 })
 
 // Three-point lighting: warm key (shadows), cool rim to separate from the dark, soft fill
