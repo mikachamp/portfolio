@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -40,8 +40,6 @@ a:focus-visible, video:focus-visible, .table-wrap:focus-visible { outline: 2px s
 .meta div { display: grid; gap: 2px; }
 .meta b { font: 600 15px var(--f-head); color: var(--muted); }
 .meta span { font-family: var(--f-head); font-size: .98rem; }
-.step-head { display: grid; gap: 6px; }
-.step-head .n { font: 600 15px var(--f-head); color: var(--accent); }
 figure { margin: 0; display: grid; gap: 10px; }
 figure img, figure video { width: 100%; max-width: 100%; height: auto; border-radius: 14px; display: block; background: #111; }
 figure video { max-width: 240px; margin-inline: auto; }
@@ -68,6 +66,7 @@ th { font: 600 15px var(--f-head); color: var(--muted); }
 .cta a:hover { border-color: var(--accent); }
 .rounds { display: grid; gap: 28px; }
 .round-tag { font: 600 15px var(--f-head); color: var(--muted); }
+body.cs td code { font-size: 15px; }
 footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font: 400 17px/1.6 var(--f-head); }
 
 /* scroll reveal (js/reveal.js): hidden only when JS has added .js-reveal */
@@ -79,24 +78,24 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
 </style>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../css/back.css">
+<link rel="stylesheet" href="../projects/ledger.css">
+<link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body><nav class="pgback inline" aria-label="Page navigation"><a href="../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
-<main>
+<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="split">
+<header class="pane">
+<nav class="pgback inline" aria-label="Page navigation"><a href="../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
+<h1><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>a field photo app for Blueprint Digital</span></h1>
+<p class="lede">I designed and built an offline Android app, with a Windows desktop version, that lets site teams photograph and file every job by its CE number, then send a finished field report from the van.</p>
+<dl class="led"><div><dt>Status</dt><dd class="st">Prototype, not in use</dd></div><div><dt>Role</dt><dd>Builder (design, build, testing)</dd></div><div><dt>Built with</dt><dd>Claude Code (my AI coding tool)</dd></div><div><dt>Stack</dt><dd>Expo / React Native, Electron, Three.js, SQLite</dd></div><div><dt>Shipped</dt><dd>Android APK via GitHub Releases, v1.0 to v1.4.2</dd></div></dl>
+</header>
+<div class="right">
 
-  <header class="col">
-    <h1>BPD Capture: a field photo app for Blueprint Digital</h1>
-    <p class="lede">I designed and built an offline Android app, with a Windows desktop version, that lets site teams photograph and file every job by its CE number, then send a finished field report from the van. I built it, using Claude Code as my AI coding tool. This page walks through how the work actually went, including the parts that didn't work the first time.</p>
-    <div class="meta">
-      <div><b>My role</b><span>Builder (design, build, testing)</span></div>
-      <div><b>Status</b><span>In progress (a prototype, not in use)</span></div>
-      <div><b>Built with</b><span>Claude Code (my AI coding tool)</span></div>
-      <div><b>Stack</b><span>Expo / React Native, Electron, Three.js, SQLite</span></div>
-      <div><b>Shipped</b><span>Android APK via GitHub Releases, v1.0 → v1.4.2</span></div>
-    </div>
-  </header>
+  <div class="col"><p>I built it using Claude Code as my AI coding tool. This page walks through how the work actually went, including the parts that didn't work the first time.</p></div>
 
   <section class="col">
-    <div class="step-head"><span class="n">01 · The brief</span><h2>Capture, file and report, without a server</h2></div>
+    <h2>Capture, file and report, without a server</h2>
     <p>Blueprint Digital's jobs are tracked by CE number. On site, photos ended up mixed in personal camera rolls and had to be sorted by hand later. The app needed to:</p>
     <ul>
       <li>keep every photo and video in a folder for its CE number, on the phone;</li>
@@ -107,19 +106,19 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">02 · How I built it</span><h2>One loop for every feature, with Claude Code as my coding tool</h2></div>
+    <h2>One loop for every feature, with Claude Code as my coding tool</h2>
     <p>Every feature went through the same loop. I wrote the brief in plain language, often with reference screenshots from other apps, and built the feature with Claude Code. Each build went onto an Android emulator, with screenshots to check the result. I reviewed every result and kept refining until it was right.</p>
     <div class="loop" aria-label="Working loop"><span>My brief + references</span><i>→</i><span>Build with Claude Code</span><i>→</i><span>Emulator screenshots</span><i>→</i><span>My feedback</span><i>→</i><span>Refine or ship</span></div>
     <p>Decisions were written down as they were made, so they stayed consistent between sessions: a <strong>design system document</strong> (colours, type, components, a changelog row for every visual change), a <strong>security document</strong> with rules both apps follow, and a short instruction file that tells Claude to keep both up to date.</p>
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">03 · First version</span><h2>The working app</h2></div>
+    <h2>The working app</h2>
     <p>Version one covered the whole job: a dashboard of jobs in progress, capture straight into each job's folder, due dates with a calendar, insights on overdue work, PDF field reports, a daily digest and full backup and restore. I picked a dark theme with a cyan-to-purple gradient from a set of reference screenshots, and tested it on my own phone.</p>
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">04 · The startup animation</span><h2>Seven 3D concepts, two rejections, one logo drawn by its own pencil</h2></div>
+    <h2>Seven 3D concepts, two rejections, one logo drawn by its own pencil</h2>
     <p>I wanted the app to open with something that felt like Blueprint Digital, not a generic loading spinner. I built the concepts as live Three.js scenes in one gallery so I could compare them side by side and rotate them, rather than judging still images.</p>
     <blockquote class="quote">That's such a boring loading screen and it is so cliché, as many people use that exact one.<cite>My feedback on the first 3D attempt, a spinning torus knot</cite></blockquote>
     <blockquote class="quote">You have combined two designs in one animation, which does not look good.<cite>My feedback on a blend of the "camera iris" and "blueprint" concepts</cite></blockquote>
@@ -134,7 +133,7 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
   </div>
 
   <section class="col">
-    <div class="step-head"><span class="n">05 · Icons</span><h2>One source for every logo</h2></div>
+    <h2>One source for every logo</h2>
     <p>The app icon, the in-app logo and the desktop icon are all rendered from the animation's final frame, so they can never drift apart. Testing on the emulator caught one problem: Android crops icons to a circle, and the first version clipped the pencil tip. The logo now sits at 45% of the icon canvas instead of 58%.</p>
     <div class="pair">
       <figure><img src="media/icons.jpg" alt="Four icon variants: monochrome, adaptive, launcher and in-app logo" width="1600" height="400" loading="lazy" decoding="async"><figcaption>Themed (monochrome), adaptive, launcher and in-app versions.</figcaption></figure>
@@ -143,18 +142,18 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">06 · Shipping without an app store</span><h2>Updates in one tap</h2></div>
+    <h2>Updates in one tap, without an app store</h2>
     <p>The app is installed directly from an APK file, so it checks GitHub Releases for new versions itself. The first version of the updater asked people to save a backup zip before updating, and I found that confusing on my own phone. Now the backup is saved quietly on the device, the update downloads, and Android asks for the one confirmation it always requires. I tested the full path on the emulator, from an older build through to the installed new version.</p>
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">07 · Desktop companion</span><h2>The same jobs on a Windows PC</h2></div>
+    <h2>The same jobs on a Windows PC</h2>
     <p>A Windows version, built with Electron, mirrors the phone app's screens and data model for office work: reviewing jobs, adding photos from files or a webcam, and the same startup animation. Syncing data between the two through GitHub is planned next.</p>
   </section>
   <figure class="wide"><img src="media/desktop-app.jpg" alt="Desktop app: header with logo and tabs for Dashboard, Calendar, Insights and Clients, search bar and New Order button" width="1400" height="845" loading="lazy" decoding="async"><figcaption>The desktop app's dashboard.</figcaption></figure>
 
   <section class="col">
-    <div class="step-head"><span class="n">08 · Security review</span><h2>Testing it the way an attacker would</h2></div>
+    <h2>Testing it the way an attacker would</h2>
     <p>Before going further I ran a security check of both apps: a code review with Claude Code, then ten real attack attempts inside the desktop app (reading system files, escaping the data folder, deleting files outside it, navigating to a website). All ten are now blocked, and normal use still works.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Security findings">
 <table>
@@ -170,7 +169,7 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">09 · Redesign, in progress</span><h2>"It looks AI-generated"</h2></div>
+    <h2>"It looks AI-generated"</h2>
     <p>People I showed the app to said it looked like it was made by AI. They were right about why: a purple gradient, emoji used as icons, and identical rounded cards are the default look of generated apps. Redesigning is taking several rounds, and each round taught me something about how I want to brief design.</p>
     <div class="rounds">
       <p><strong>Round 1</strong> took its ideas from the business: blueprints, site work, print. I liked none of them. The design didn't need to illustrate the brand, so I shared four dashboard designs I liked instead.</p>
@@ -180,7 +179,7 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
   </section>
 
   <section class="col">
-    <div class="step-head"><span class="n">10 · What I learned</span><h2>Directing AI is a design skill</h2></div>
+    <h2>Directing AI is a design skill</h2>
     <ul>
       <li><strong>Show, then decide.</strong> Comparing live options side by side (7 animation concepts, 5 colour schemes) got to good answers faster than describing ideas in words.</li>
       <li><strong>Say what a reference is for.</strong> "Use this for the colours and type, not the layout" would have saved a whole round.</li>
@@ -199,11 +198,15 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
     </div>
   </section>
 
+
+</div>
+</div>
+<div class="band">
   <footer class="col">
     <p>BPD Capture was built for Blueprint Digital. It is a prototype and not in use. Screenshots that show job data are not published here.</p>
     <p>Want something like this? <a href="../index.html#contact">Get in touch</a> &middot; <a href="../projects.html#bpd-capture">All projects</a></p>
   </footer>
-
+</div>
 </main>
 <script src="../js/reveal.js" defer></script>
 <script src="../js/back.js"></script>

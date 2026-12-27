@@ -424,6 +424,16 @@ html { scroll-padding-top: 76px; }
 .cled > div:first-child dd { color: var(--amber); font-weight: 700; }
 .pcard .links, .fcard .info .links { margin: 6px 0 0; padding: 0; font: 700 16px var(--f); }
 .feat { gap: 64px 40px; }
+/* T-0267 fix 1: every card in a row shares one set of row tracks (image, title, text, ledger, link),
+   so the ledgers and links line up across the row whatever the title or text length. */
+@supports (grid-template-rows: subgrid) {
+  .pcard { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .fcard { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .fcard > .shot { grid-row: 1; }
+  .fcard > .info { grid-row: 2 / span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+  .pcard .cled, .fcard .cled { margin-top: 0; align-self: start; }
+  .pcard .links, .fcard .info .links { align-self: start; }
+}
 /* AI concept art says so on the picture itself */
 .tfig { position: relative; margin: 0; }
 .tfig figcaption { position: absolute; left: 10px; bottom: 10px; font: 600 14px/1 var(--f); color: var(--fg); background: rgba(11, 12, 14, .78); padding: 6px 9px; border-radius: 4px; }
