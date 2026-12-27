@@ -15,7 +15,7 @@
 
 <rect class="grp" x="20" y="30" width="470" height="570" rx="12"/>
 <text class="tt" x="36" y="56">Agent Chat desktop app</text>
-<text class="ts" x="36" y="74">Electron 44 &#183; Windows &#183; version 1.2.2</text>
+<text class="ts" x="36" y="74">Electron 44 &#183; Windows &#183; version 1.11.0</text>
 
 <rect class="bx" x="36" y="90" width="438" height="136" rx="8"/>
 <text class="t" x="50" y="114">Renderer (the window)</text>

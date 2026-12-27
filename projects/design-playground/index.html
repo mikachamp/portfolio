@@ -10,15 +10,19 @@
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="design-playground.css">
 <link rel="stylesheet" href="../../css/back.css">
+<link rel="stylesheet" href="../ledger.css">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body><nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#playground" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<main>
-
-<header class="col">
-<h1>Design Playground and Site Tuner</h1>
-<p><span class="badge">In progress</span><span class="badge warn">Save server hardening in progress</span></p>
+<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="split">
+<header class="pane">
+<nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#playground" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
+<h1 class="long">Design Playground and Site Tuner</h1>
 <p class="lede">Every new site started with the same hour of picking colours and fonts.</p>
+<dl class="led"><div><dt>Status</dt><dd class="st">In progress</dd></div><div><dt>Note</dt><dd class="warn">Save server hardening in progress</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Design and direction</dd></div><div><dt>Stack</dt><dd>HTML, CSS, plain JavaScript, JSON, Node scripts, a Python server.</dd></div></dl>
 </header>
+<div class="right">
 
 <figure class="hero-shot"><img src="media/playground.jpg" alt="Design Playground with a sidebar of theme, palette and font controls and a live sample web page on the right" width="1400" height="875">
 <figcaption>Pick a theme, palette, fonts and style. The sample page updates at once.</figcaption></figure>
@@ -28,16 +32,19 @@
 </section>
 <section class="col" aria-labelledby="results">
 <h2 id="results">Results</h2>
-<ul>
-<li>30 themes, 89 palettes, 50 fonts (all OFL-licensed) and 18 styles.</li>
-<li>5 sites hooked into the Site Tuner, with 0 console errors and 0 CSP violations at 1440 px and 390 px.</li>
-<li>A save needs the hash from the diff step, so a stale review cannot be saved. Save server hardening is still in progress.</li>
+<ul class="res">
+<li><span class="fig">30</span> <span class="tx">themes, 89 palettes, 50 fonts (all OFL-licensed) and 18 styles.</span></li>
+<li><span class="fig">5</span> <span class="tx">sites hooked into the Site Tuner, with 0 console errors and 0 CSP violations at 1440 px and 390 px.</span></li>
+<li><span class="tx">A save needs the hash from the diff step, so a stale review cannot be saved. Save server hardening is still in progress.</span></li>
 </ul>
 </section>
 <section class="col" aria-labelledby="how">
 <h2 id="how">How it works</h2>
 <p>The playground is one page with no framework. It reads the library from JSON. Site pages run only inside sandboxed frames. A small Python server on this PC has exactly one write route, for Site Tuner saves.</p>
 </section>
+</div>
+</div>
+<div class="band">
 <section class="wide" aria-label="Diagrams">
 <p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
@@ -152,10 +159,6 @@
 </section>
 <div class="col"><p class="foot-note">More diagrams: <a href="diagrams/flow.svg">Data flow</a> &middot; <a href="diagrams/wf.svg">Tuning workflow</a></p></div>
 
-<section class="col" aria-labelledby="stack">
-<h2 id="stack">Stack</h2>
-<p>HTML, CSS, plain JavaScript, JSON, Node scripts, a Python server.</p>
-</section>
 <figure class="hero-shot"><img src="media/compare.jpg" alt="Compare view showing two versions of the same sample page side by side" width="1400" height="875" loading="lazy"><figcaption>Compare view: two mixes side by side.</figcaption></figure><figure><img src="media/site-tuner.jpg" alt="Site Tuner panel with numbered steps Look, Motion, Features and Save, and Undo, Reset, Review and Save buttons" width="330" height="845" loading="lazy"><figcaption>The tuner panel: preview only, with a review step.</figcaption></figure>
 
 <footer class="col">
@@ -163,6 +166,7 @@
 <p>Want something like this? <a href="../../index.html#contact">Get in touch</a> &middot; <a href="../../projects.html#playground">&larr; All projects</a> &middot; <a href="https://github.com/mikachamp" target="_blank" rel="noopener">github.com/mikachamp</a></p>
 </footer>
 
+</div>
 </main>
 <script src="../../js/back.js"></script>
 <script src="../../js/reveal.js" defer></script>

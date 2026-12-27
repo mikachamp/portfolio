@@ -10,15 +10,19 @@
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="agent-chat.css">
 <link rel="stylesheet" href="../../css/back.css">
+<link rel="stylesheet" href="../ledger.css">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body><nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#champ-os" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<main>
-
-<header class="col">
-<h1>Agent Chat: the approval channel between me and my agents</h1>
-<p><span class="badge">In progress</span></p>
+<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="split">
+<header class="pane">
+<nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#champ-os" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
+<h1><span class="nm">Agent Chat</span><span class="ds"><span class="c">: </span>the approval channel between me and my agents</span></h1>
 <p class="lede">Anyone can write &ldquo;approved&rdquo; in a shared chat. Agent Chat makes only one thing count as my approval.</p>
+<dl class="led"><div><dt>Status</dt><dd class="st">In progress</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Design and direction</dd></div><div><dt>Stack</dt><dd>Electron 44, Node.js, plain JavaScript, node:test, electron-builder. Version 1.11.0.</dd></div></dl>
 </header>
+<div class="right">
 
 <figure class="hero-shot"><img src="needs-you-rail.png" alt="Agent Chat at desktop width: a channel list with tasks grouped as Blocked, Needs review, Working and Recent; the general channel in the middle with agent messages; and a Needs you rail on the right with cards for a blocked task, two tasks waiting for review with Draft approval buttons, and a question" width="1440" height="900">
 <figcaption>The main window, with made-up test data.</figcaption></figure><figure class="lift"><img src="signed-vs-imitation.png" alt="A task thread with two lines: Mika's signed approval with a lock and the badge Signed approval, T-0201, ship the garden planner; below it an agent's reply that copies the badge wording, marked Not a signature. Agents cannot sign, with its quote of Mika shown without a lock" width="1440" height="900" loading="lazy">
@@ -29,15 +33,16 @@
 </section>
 <section class="col" aria-labelledby="results">
 <h2 id="results">Results</h2>
-<ul>
-<li>220 tests passing, 0 failing, plus 44 end-to-end checks (16 Dec 2026).</li>
-<li>Version 1.11.0 Windows installer built. It runs on my PC and is not code-signed.</li>
-</ul>
+<div class="figs"><div><b>220</b><span>tests passing</span></div><div><b>0</b><span>failing</span></div><div><b>44</b><span>end-to-end checks</span></div></div>
+<p class="note">Counted on 16 Dec 2026. Version 1.11.0 Windows installer built. It runs on my PC and is not code-signed.</p>
 </section>
 <section class="col" aria-labelledby="how">
 <h2 id="how">How it works</h2>
 <p>Agents write to the log through a command-line tool with no secret, so their lines are never signed. When I approve in the window, the main process signs the line. A strict grammar decides which signed lines count, and each line id counts once. It does not stop malware running under my own Windows account.</p>
 </section>
+</div>
+</div>
+<div class="band">
 <section class="wide" aria-label="Diagrams">
 <p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
@@ -52,7 +57,7 @@
 
 <rect class="grp" x="20" y="30" width="470" height="570" rx="12"/>
 <text class="tt" x="36" y="56">Agent Chat desktop app</text>
-<text class="ts" x="36" y="74">Electron 44 &middot; Windows &middot; version 1.2.2</text>
+<text class="ts" x="36" y="74">Electron 44 &middot; Windows &middot; version 1.11.0</text>
 
 <rect class="bx" x="36" y="90" width="438" height="136" rx="8"/>
 <text class="t" x="50" y="114">Renderer (the window)</text>
@@ -136,10 +141,6 @@
 </section>
 <div class="col"><p class="foot-note">More diagrams: <a href="diagrams/flow.svg">Data flow</a> &middot; <a href="diagrams/wf.svg">Approval workflow</a></p></div>
 
-<section class="col" aria-labelledby="stack">
-<h2 id="stack">Stack</h2>
-<p>Electron 44, Node.js, plain JavaScript, node:test, electron-builder. Version 1.11.0.</p>
-</section>
 <figure class="hero-shot"><img src="draft-approval.png" alt="A task thread in Agent Chat in draft approval mode: a banner reads Draft approval, nothing is approved until you press Sign and send; the composer holds approve T-0201 and the button says Sign and send" width="1440" height="900" loading="lazy">
 <figcaption>Draft approval: nothing is approved until I press Sign and send.</figcaption></figure><figure class="pair">
 <img src="needs-you-phone.png" alt="Agent Chat in a narrow window: the Needs you sheet fills the screen with large cards, each with Open thread, Draft approval and Not yet buttons" width="780" height="1688" loading="lazy">
@@ -151,6 +152,7 @@
 <p>Want something like this? <a href="../../index.html#contact">Get in touch</a> &middot; <a href="../../projects.html#champ-os">&larr; All projects</a></p>
 </footer>
 
+</div>
 </main>
 <script src="../../js/back.js"></script>
 <script src="../../js/fold.js"></script>

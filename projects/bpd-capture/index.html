@@ -10,16 +10,20 @@
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="bpd-capture.css">
 <link rel="stylesheet" href="../../css/back.css">
+<link rel="stylesheet" href="../ledger.css">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body><nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<main>
-
-<header class="col">
-<h1>BPD Capture: an offline job tracker for a workshop floor</h1>
-<p><span class="badge">In progress</span></p>
+<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="split">
+<header class="pane">
+<nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
+<h1><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>an offline job tracker for a workshop floor</span></h1>
 <p class="lede">Job photos taken on a normal phone camera end up mixed with everything else, with no record of due dates or sign-offs.</p>
+<dl class="led"><div><dt>Status</dt><dd class="st">In progress</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Built with Claude Code</dd></div><div><dt>Stack</dt><dd>React Native, Expo, Electron, TypeScript, SQLite, Three.js. Version 1.4.2.</dd></div></dl>
 <p class="btn-row"><a class="btn" href="../../BPD-Capture/index.html">Field demo and build story &rarr;</a></p>
 </header>
+<div class="right">
 
 
 <section class="col" aria-labelledby="built">
@@ -28,16 +32,19 @@
 </section>
 <section class="col" aria-labelledby="results">
 <h2 id="results">Results</h2>
-<ul>
-<li>0 crashes in 9,000 random UI events, a 412&nbsp;ms median cold start, and 3 of 3 scripted workflow runs passed. These come from an Android emulator, not a physical phone.</li>
-<li>A security review found a path bug with CE numbers made only of dots. It is fixed and covered by 9 path-safety tests.</li>
-<li>4 order stages and 3 production steps, with the same rules on phone and PC.</li>
+<ul class="res">
+<li><span class="fig">0</span> <span class="tx">crashes in 9,000 random UI events, a 412&nbsp;ms median cold start, and 3 of 3 scripted workflow runs passed. These come from an Android emulator, not a physical phone.</span></li>
+<li><span class="tx">A security review found a path bug with CE numbers made only of dots. It is fixed and covered by 9 path-safety tests.</span></li>
+<li><span class="fig">4</span> <span class="tx">order stages and 3 production steps, with the same rules on phone and PC.</span></li>
 </ul>
 </section>
 <section class="col" aria-labelledby="how">
 <h2 id="how">How it works</h2>
 <p>Job data goes into a local SQLite database, and photos go into one folder per CE number. Input is checked before it reaches the database or the file system. Each step is signed off by name, and that history goes into the PDF report. Sync is built but not switched on, so data lives on one device.</p>
 </section>
+</div>
+</div>
+<div class="band">
 <section class="wide" aria-label="Diagrams">
 <p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
@@ -137,16 +144,13 @@
 </section>
 <div class="col"><p class="foot-note">More diagrams: <a href="diagrams/flow.svg">Data flow</a> &middot; <a href="diagrams/wf.svg">Order workflow</a></p></div>
 
-<section class="col" aria-labelledby="stack">
-<h2 id="stack">Stack</h2>
-<p>React Native, Expo, Electron, TypeScript, SQLite, Three.js. Version 1.4.2.</p>
-</section>
 
 <footer class="col">
 <p>Built for Blueprint Digital (BPD). This page uses example data only.</p>
 <p>Want something like this? <a href="../../index.html#contact">Get in touch</a> &middot; <a href="../../projects.html#bpd-capture">&larr; All projects</a></p>
 </footer>
 
+</div>
 </main>
 <script src="../../js/back.js"></script>
 <script src="../../js/fold.js"></script>

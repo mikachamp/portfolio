@@ -1,0 +1,140 @@
+/* T-0267: "Ledger split" layout (Mika's pick D3 from the T-0262 mocks) for every case study.
+   A sticky left pane holds the back links, the title, the lede and a hairline ledger (status, year, role, stack).
+   The story scrolls on the right. Diagrams, galleries and the footer run full width below the split, so diagram
+   text can render at 14px or more. Loaded last on each case study, after project.css and the page CSS.
+   Type: Schibsted Grotesk for titles, ledger and UI; Source Serif 4 for reading text. No text under 14px. */
+
+:root{--panel:#101213;--ink:#eeede7}
+:root[data-theme="light"]{--panel:#e9e7e1;--ink:#1D1F22}
+body.cs{font:400 19px/1.65 var(--f-body);background:var(--bg)}
+body.cs main{max-width:none;margin:0;padding:0;display:block;gap:0}
+
+/* skip link (first Tab on the page) */
+.skip{position:absolute;left:12px;top:-80px;z-index:40;background:var(--accent);color:var(--bg);padding:12px 18px;border-radius:8px;font:700 16px var(--f-head);text-decoration:none}
+.skip:focus{top:10px}
+
+/* ---- the split ---- */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.pane{background:var(--panel);padding:20px 48px 40px 56px;min-height:100vh;display:flex;flex-direction:column}
+@media (min-width:1001px) and (min-height:760px){.pane{position:sticky;top:0;height:100vh}}
+
+.pane .pgback.inline{position:static;margin:0 0 0 -12px;padding:0;display:flex;gap:4px;font:600 16px var(--f-head)}
+.pane .pgback a{background:none;border:0;border-radius:6px;color:var(--muted);padding:0 12px;min-height:44px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pane .pgback a:hover{color:var(--ink);border:0}
+.pane .pgback a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.pane h1{font:700 clamp(48px,6.4vw,96px)/.95 var(--f-head);letter-spacing:-.045em;margin:auto 0 22px;color:var(--ink);text-wrap:balance}
+.pane h1.long{font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.035em}
+.pane h1 .ds{display:block;margin-top:16px;font:500 clamp(21px,1.7vw,26px)/1.25 var(--f-head);letter-spacing:-.01em;color:var(--muted);text-wrap:pretty}
+.pane h1 .ds::first-letter{text-transform:uppercase}
+.pane h1 .c{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+.pane .lede{font:400 21px/1.5 var(--f-body);margin:0 0 28px;max-width:34ch;color:var(--fg)}
+.pane .credit{font:400 16px/1.5 var(--f-head);color:var(--muted);border:0;padding:0;margin:-12px 0 24px;max-width:44ch}
+
+/* hairline ledger */
+.led{margin:0;border-top:1px solid var(--line);font:500 16px/1.4 var(--f-head)}
+.led>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.led dt{color:var(--muted);font-weight:500}
+.led dd{margin:0;text-align:right;font-weight:700;color:var(--ink)}
+.led .st{color:var(--accent)}
+.led .warn{color:var(--flag)}
+.pane .btn-row{margin-top:24px;gap:12px}
+.pane .btn{font:600 16px var(--f-head);border-radius:8px;min-height:44px}
+
+/* ---- right column: the story ---- */
+.right{padding:40px 56px 80px 48px;display:grid;gap:64px;min-width:0;align-content:start}
+.right>*{min-width:0}
+.right .col,.right .lift{max-width:64ch;margin-inline:0;width:100%;gap:16px}
+.right .hero-shot,.right .shots{max-width:none;width:100%;margin:0}
+body.cs figure img{border:0;border-radius:2px}
+.right .hero-shot img{max-height:80vh;width:auto;max-width:100%}
+body.cs figcaption{font:400 16px/1.5 var(--f-head);color:var(--muted);max-width:64ch}
+body.cs h2{font:600 40px/1.1 var(--f-body);letter-spacing:-.015em;color:var(--ink)}
+.right .col>h2,.band .col>h2{padding-top:22px;border-top:1px solid var(--line);margin-bottom:2px}
+body.cs p,body.cs li{font-size:19px;line-height:1.65}
+body.cs ul{gap:10px}
+
+/* results as figures: the leading number of each result sits in its own column */
+.res{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);column-gap:28px;row-gap:0;border-top:1px solid var(--line)}
+.res li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.res li>.fig{grid-column:1;font:700 44px/1 var(--f-head);letter-spacing:-.035em;color:var(--ink)}
+.res li>.tx{grid-column:2}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 4px}
+.figs b{display:block;font:700 72px/1 var(--f-head);letter-spacing:-.04em;color:var(--ink)}
+.figs span{display:block;font:500 16px/1.4 var(--f-head);color:var(--muted);margin-top:8px}
+.right .note,.band .note{border:0;padding:0;font:400 19px/1.65 var(--f-body);color:var(--muted)}
+
+/* ---- full-width band under the split: diagrams, galleries, footer ---- */
+.band{max-width:1440px;margin:0 auto;padding:72px 56px 40px;display:grid;gap:56px}
+.band>*{min-width:0}
+.band .wide,.band .strip,.band .frames,.band .charts,.band .shots,.band .hero-shot{max-width:none;width:100%;margin:0;justify-self:stretch}
+.band .col,.band .lift{max-width:64ch;margin-inline:0;width:100%}
+body.cs .foot-note,body.cs .dg-tools{font:400 16px/1.55 var(--f-head);color:var(--muted)}
+body.cs .dg-full{font:600 16px var(--f-head);border-radius:8px}
+
+/* Diagram text never renders under 14px: each inline diagram is drawn at least 14/12 of its viewBox width
+   (labels are 12px in viewBox units) and scrolls sideways inside its frame when the screen is narrower. */
+body.cs .dg svg{width:100%;height:auto}
+body.cs .dg svg[viewBox^="0 0 1040 "]{min-width:1214px}
+body.cs .dg svg[viewBox^="0 0 1100 "]{min-width:1284px}
+body.cs .dg svg[viewBox^="0 0 960 "]{min-width:1120px}
+body.cs .dg svg[viewBox^="0 0 900 "]{min-width:1050px}
+body.cs .dg svg[viewBox^="0 0 800 "]{min-width:934px}
+body.cs .dg svg[viewBox^="0 0 760 "]{min-width:887px}
+body.cs .dg svg[viewBox^="0 0 720 "]{min-width:840px}
+body.cs .dg svg[viewBox^="0 0 640 "]{min-width:747px}
+body.cs .dg-hint{display:inline-flex;font:500 16px/1.5 var(--f-head)}
+
+/* training charts (Dog Breed): 400-unit viewBox, 12px labels; never drawn narrower than 343px x 1.0 at 14px */
+body.cs .ch{min-width:0}
+body.cs .ch text{font-size:13px}
+@media (max-width:700px){body.cs .ch text{font-size:18px}}
+@media (max-width:380px){body.cs .ch text{font-size:20px}}
+
+/* footer: the closing line at body size, accent link */
+body.cs .band>footer{border-top:1px solid var(--line);padding-top:24px;font:400 19px/1.6 var(--f-body);color:var(--fg);max-width:64ch;display:grid;gap:8px}
+body.cs .band>footer a{color:var(--accent)}
+
+/* ---- floor: nothing under 14px (page CSS still has mono caps labels from earlier passes) ---- */
+body.cs .today,body.cs .gap,body.cs .gram .ok,body.cs .gram .no{font:600 15px var(--f-head);letter-spacing:0;text-transform:none}
+body.cs .brief b,body.cs .meta b,body.cs .topline b,body.cs .eyebrow,body.cs .n{font:600 15px var(--f-head);letter-spacing:0;text-transform:none}
+body.cs .brief p,body.cs .gram li,body.cs .sec-list li{font-size:17px}
+body.cs .tbl table{font:400 16px/1.5 var(--f-head)}
+body.cs .tbl th{font:600 15px var(--f-head);letter-spacing:0;text-transform:none}
+body.cs .tbl td:first-child{font-size:15px}
+body.cs code{font-size:.85em}
+body.cs .badge{font:600 15px var(--f-head);letter-spacing:0;text-transform:none}
+
+@media (max-width:1120px),(pointer:coarse),(max-height:500px){
+  body.cs .eyebrow,body.cs .meta b,body.cs .n,body.cs .badge{font-size:15px}
+  body.cs .dg-tools{font-size:16px}
+  body.cs .dg-hint{font-size:15px}
+  body.cs .dg-hint::before{font:700 15px var(--f-head)}
+}
+
+/* ---- phones and narrow windows: the pane stacks on top ---- */
+@media (max-width:1000px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .pane{position:static;height:auto;min-height:0;padding:12px 20px 32px}
+  .pane h1,.pane h1.long{font-size:clamp(40px,11vw,56px);margin:36px 0 18px}
+  .pane h1 .ds{font-size:21px;margin-top:12px}
+  .pane .lede{font-size:19px;max-width:none}
+  .pane .pgback.inline{margin-left:-12px}
+  .right{padding:28px 20px 48px;gap:48px}
+  .band{padding:24px 20px 40px;gap:44px}
+  body.cs h2{font-size:30px}
+  body.cs p,body.cs li{font-size:18px}
+  .res{column-gap:18px}
+  .res li>.fig{font-size:34px}
+  .figs{gap:14px}
+  .figs b{font-size:48px}
+  body.cs .band>footer{font-size:18px}
+}
+@media (max-width:420px){
+  .res{grid-template-columns:minmax(0,1fr)}
+  .res li{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .res li>.fig,.res li>.tx{grid-column:1}
+  .led>div{grid-template-columns:5.5rem minmax(0,1fr)}
+}
+@media print{.pane{position:static;height:auto;min-height:0}}

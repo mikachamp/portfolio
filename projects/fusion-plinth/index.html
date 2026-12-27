@@ -11,15 +11,19 @@
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="plinth.css">
 <link rel="stylesheet" href="../../css/back.css">
+<link rel="stylesheet" href="../ledger.css">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body><nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#plinth" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<main>
-
-<header class="col">
-<h1>Designing in Fusion 360 with AI</h1>
-<p><span class="badge">In progress</span><span class="badge warn">Sample not printed yet</span></p>
+<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<div class="split">
+<header class="pane">
+<nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#plinth" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
+<h1 class="long">Designing in Fusion 360 with AI</h1>
 <p class="lede">A sneaker launch needed a soft, twisted display plinth that prints in one piece, with no support marks.</p>
+<dl class="led"><div><dt>Status</dt><dd class="st">In progress</dd></div><div><dt>Note</dt><dd class="warn">Sample not printed yet</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Direction and review</dd></div><div><dt>Stack</dt><dd>Autodesk Fusion 360, a Claude agent through its API connector, Python scripts, STL export, Bambu Lab H2D.</dd></div></dl>
 </header>
+<div class="right">
 
 <figure class="hero-shot"><img src="media/final-iso.jpg" alt="Grey Fusion render of a short round plinth made of five thick tubes twisting upward, with a flat flower-shaped top" width="700" height="830">
 <figcaption>Final model in Fusion: five tubes twisting around a core.</figcaption></figure>
@@ -29,16 +33,19 @@
 </section>
 <section class="col" aria-labelledby="results">
 <h2 id="results">Results</h2>
-<ul>
-<li>Brief to print file in one afternoon, over four rounds.</li>
-<li>0% of the side area is steeper than 45&deg;, so it is designed to print without supports.</li>
-<li>Exactly 315 mm across, so it fits the Bambu Lab H2D in one piece. Not printed yet.</li>
+<ul class="res">
+<li><span class="tx">Brief to print file in one afternoon, over four rounds.</span></li>
+<li><span class="fig">0%</span> <span class="tx">of the side area is steeper than 45&deg;, so it is designed to print without supports.</span></li>
+<li><span class="tx">Exactly 315 mm across, so it fits the Bambu Lab H2D in one piece. Not printed yet.</span></li>
 </ul>
 </section>
 <section class="col" aria-labelledby="how">
 <h2 id="how">How it works</h2>
 <p>I set the size, finish and printer limits. The agent writes a script, runs it in Fusion, takes a screenshot and measures the overhang. I review and send a note. After four rounds I signed off and the agent exported the STL. Next step: print the sample. The client is not named.</p>
 </section>
+</div>
+</div>
+<div class="band">
 <section class="wide" aria-label="Diagrams">
 <p class="dg-tools"><span class="dg-hint" id="h-arch">Scroll the diagram sideways, or open it full size.</span> <a class="dg-full" href="diagrams/arch.svg">Open full size</a></p>
 <div class="dg" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens" aria-describedby="h-arch">
@@ -122,10 +129,6 @@
 <figure><img src="media/iter-4-tubes.jpg" alt="Round 4: five equal round tubes twisting up" width="610" height="620" loading="lazy"><figcaption>4. Equal round tubes: the final look</figcaption></figure>
 </div>
 
-<section class="col" aria-labelledby="stack">
-<h2 id="stack">Stack</h2>
-<p>Autodesk Fusion 360, a Claude agent through its API connector, Python scripts, STL export, Bambu Lab H2D.</p>
-</section>
 <figure class="col"><img src="media/final-top.jpg" alt="Top view of the plinth showing a five-lobed flower outline" width="600" height="600" loading="lazy" class="w380"><figcaption>Top view of the plinth.</figcaption></figure>
 
 <footer class="col">
@@ -133,6 +136,7 @@
 <p>Want something like this? <a href="../../index.html#contact">Get in touch</a> &middot; <a href="../../projects.html#plinth">&larr; All projects</a></p>
 </footer>
 
+</div>
 </main>
 <script src="../../js/back.js"></script>
 <script src="../../js/reveal.js" defer></script>
