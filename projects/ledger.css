@@ -18,7 +18,7 @@ body.cs main{max-width:none;margin:0;padding:0;display:block;gap:0}
 .pane{background:var(--panel);padding:20px 48px 40px 56px;min-height:100vh;display:flex;flex-direction:column}
 @media (min-width:1001px) and (min-height:760px){.pane{position:sticky;top:0;height:100vh}}
 
-.pane .pgback.inline{position:static;margin:0 0 0 -12px;padding:0;display:flex;gap:4px;font:600 16px var(--f-head)}
+.pane .pgback.inline{position:static;z-index:auto;margin:0 0 0 -12px;padding:0;display:flex;gap:4px;font:600 16px var(--f-head)}
 .pane .pgback a{background:none;border:0;border-radius:6px;color:var(--muted);padding:0 12px;min-height:44px;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pane .pgback a:hover{color:var(--ink);border:0}
 .pane .pgback a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

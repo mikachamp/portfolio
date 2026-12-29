@@ -20,7 +20,7 @@
 <nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
 <h1><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>an offline job tracker for a workshop floor</span></h1>
 <p class="lede">Job photos taken on a normal phone camera end up mixed with everything else, with no record of due dates or sign-offs.</p>
-<dl class="led"><div><dt>Status</dt><dd class="st">Prototype, not in use</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Built with Claude Code</dd></div><div><dt>Stack</dt><dd>React Native, Expo, Electron, TypeScript, SQLite, Three.js. Version 1.4.2.</dd></div></dl>
+<dl class="led"><div><dt>Status</dt><dd class="st">Prototype, not in use</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Builder (design, build, testing)</dd></div><div><dt>Stack</dt><dd>React Native, Expo, Electron, TypeScript, SQLite, Three.js. Version 1.4.2.</dd></div></dl>
 <p class="btn-row"><a class="btn" href="../../BPD-Capture/index.html">Field demo and build story &rarr;</a></p>
 </header>
 <div class="right">
@@ -34,7 +34,7 @@
 <h2 id="results">Results</h2>
 <ul class="res">
 <li><span class="fig">0</span> <span class="tx">crashes in 9,000 random UI events, a 412&nbsp;ms median cold start, and 3 of 3 scripted workflow runs passed. These come from an Android emulator, not a physical phone.</span></li>
-<li><span class="tx">A security review found a path bug with CE numbers made only of dots. It is fixed and covered by 9 path-safety tests.</span></li>
+<li><span class="fig">9</span> <span class="tx">path-safety tests cover a bug found in a security review: CE numbers made only of dots. It is fixed.</span></li>
 <li><span class="fig">4</span> <span class="tx">order stages and 3 production steps, with the same rules on phone and PC.</span></li>
 </ul>
 </section>
@@ -59,7 +59,7 @@
 
 <rect class="grp" x="20" y="40" width="540" height="380" rx="12"/>
 <text class="tt" x="36" y="66">BPD Capture &middot; Android app</text>
-<text class="ts" x="250" y="66">Expo SDK 57 &middot; React Native 0.86 &middot; TypeScript</text>
+<text class="ts" x="236" y="66">Expo SDK 57 &middot; React Native 0.86 &middot; TypeScript</text>
 
 <rect class="bx" x="36" y="78" width="508" height="78" rx="8"/>
 <text class="t" x="50" y="100">Screens (React Navigation)</text>
@@ -69,7 +69,7 @@
 <path class="ln" d="M95,152 V180" marker-end="url(#am)"/>
 
 <rect class="bx" x="36" y="184" width="118" height="72" rx="8"/>
-<text class="t" x="46" y="206">Validation</text><text class="ts" x="46" y="226">CE number rules</text><text class="ts" x="46" y="242">safe file names</text>
+<text class="t" x="46" y="206">Validation</text><text class="ts" x="46" y="226">CE numbers</text><text class="ts" x="46" y="242">safe filenames</text>
 <rect class="bx" x="166" y="184" width="118" height="72" rx="8"/>
 <text class="t" x="176" y="206">Backup</text><text class="ts" x="176" y="226">zip + restore</text><text class="ts" x="176" y="242">keeps last 3</text>
 <rect class="bx" x="296" y="184" width="118" height="72" rx="8"/>
@@ -99,7 +99,7 @@
 <path class="ln-c" d="M544,220 H590" marker-end="url(#ac)"/>
 <path class="ln-c" d="M544,323 H590" marker-end="url(#ac)"/>
 
-<path class="ln-a" d="M116,362 V496" marker-end="url(#aa)"/>
+<path class="ln-a" d="M160,362 V496" marker-end="url(#aa)"/>
 <path class="ln-a" d="M300,362 V496" marker-end="url(#aa)"/>
 <path class="ln-a" d="M340,362 V440 H495 V496" marker-end="url(#aa)"/>
 <path class="ln-a" d="M504,362 V430 H681 V496" marker-end="url(#aa)"/>
@@ -115,7 +115,7 @@
 <rect class="bx" x="594" y="500" width="174" height="72" rx="8"/>
 <text class="t" x="606" y="522">Secure store</text><text class="ts" x="606" y="542">Android, encrypted</text><text class="ts" x="606" y="558">sync sign-in token</text>
 
-<path class="ln-c" d="M464,692 V628 H790 V323 H770" marker-end="url(#ac)"/>
+<path class="ln-c" d="M524,692 V628 H790 V323 H770" marker-end="url(#ac)"/>
 <text class="ts tc" x="580" y="618">same sync engine, once on</text>
 
 <rect class="grp" x="20" y="650" width="540" height="150" rx="12"/>

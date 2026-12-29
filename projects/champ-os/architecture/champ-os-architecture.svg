@@ -4,7 +4,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .bgr{fill:var(--bg)}.cd{fill:var(--surf);stroke:var(--line);stroke-width:1.2}
 .bt{stroke-width:1.5}.pl{fill:none;stroke:var(--plan);stroke-width:1.5;stroke-dasharray:6 5}
 .tg{fill:none;stroke:var(--plan);stroke-dasharray:3 3}
-.bl{font-size:15px;font-weight:700;fill:var(--t)}.bs{font-size:13px;fill:var(--t2)}.bp{font-size:12px;font-weight:700;fill:var(--plan)}
+.bl{font-size:15px;font-weight:700;fill:var(--t)}.bs{font-size:14px;transform:translateY(-7px);fill:var(--t2)}.bp{font-size:14px;font-weight:700;fill:var(--plan)}
 .h2{font-size:22px;font-weight:750;fill:var(--t);letter-spacing:-.02em}.num{font-size:28px;font-weight:800;fill:var(--on)}
 .ti{font-size:50px;font-weight:800;fill:var(--t);letter-spacing:-.035em}.su{font-size:20px;font-weight:600;fill:var(--t2)}.no{font-size:15px;fill:var(--t2)}
 .dot{animation:fall 5.5s linear infinite}.d1{animation-delay:-1.8s}.d2{animation-delay:-3.7s}
