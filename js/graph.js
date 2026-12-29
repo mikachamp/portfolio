@@ -11,7 +11,7 @@ async function init() {
   const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (small || still || !webgl()) return flat(data, byId);
-  try { await three(data, byId); } catch (e) { box.querySelector('.gflat.sr')?.remove(); flat(data, byId); }
+  try { await three(data, byId); } catch (e) { box.replaceChildren(); flat(data, byId); }
 }
 
 function webgl() {
@@ -81,6 +81,7 @@ async function three(data, byId) {
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(40, 2, .1, 200);
   cam.position.set(0, 0, rad / Math.tan(Math.PI / 9) * 1.15);
+  cam.updateMatrixWorld(); // names are placed before the first frame is drawn
   const group = new THREE.Group(); scene.add(group);
 
   const col = { skill: 0xff9d42, source: 0x7cc4ff, project: 0xeeece6 };
@@ -134,39 +135,82 @@ async function three(data, byId) {
 
   function resize() {
     const w = box.clientWidth, h = box.clientHeight;
-    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); need = true; if (started) loop();
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (started) place(); need = true; if (started) loop();
   }
   new ResizeObserver(resize).observe(box);
 
-  let visible = true, need = true, last = performance.now(), raf = 0, spun = 0, started = false;
+  let visible = true, need = true, last = performance.now(), raf = 0, started = false;
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) loop(); }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
 
-  const v = new THREE.Vector3();
-  let sizes = null; // label width/height, measured once (labels never change text)
-  const rank = { skill: 0, source: 1, project: 2 };
+  const v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  const TURN = .4; // radians: 5 s of slow turning
+  let spots = null, turns = false;
+
+  // Give every name one fixed spot beside its dot (T-0278). A set of spots counts only if no name overlaps
+  // another name, a dot or the frame at any of the given angles. Returns null when there is no such set.
+  function solve(angles) {
+    const w = box.clientWidth, h = box.clientHeight, sizes = labels.map(el => [el.offsetWidth, el.offsetHeight]);
+    const at = angles.map(a => P.map((p, i) => {
+      v.copy(p).applyAxisAngle(Y, a); const dist = cam.position.z - v.z; v.project(cam);
+      return { x: (v.x * .5 + .5) * w, y: (-v.y * .5 + .5) * h, r: size[nodes[i].type] / dist / Math.tan(Math.PI / 9) * h / 2 };
+    }));
+    const options = sizes.map(([lw, lh], i) => {
+      const r = Math.max(...at.map(q => q[i].r)) + 4, list = [];
+      for (const far of [0, 14, 28]) {
+        const k = r + far, s = k * .7;
+        list.push([-lw / 2, k], [-lw / 2, -k - lh], [k, -lh / 2], [-k - lw, -lh / 2], [s, s], [-s - lw, s], [s, -s - lh], [-s - lw, -s - lh]);
+      }
+      return list;
+    });
+    const rects = options.map((list, i) => list.map(([x, y]) => at.map(q => {
+      const l = q[i].x + x, t = q[i].y + y; return [l, t, l + sizes[i][0], t + sizes[i][1]];
+    })));
+    // Faults that do not depend on the other names: outside the frame, or on top of a dot.
+    const fixed = rects.map(list => list.map(by => {
+      let n = 0;
+      by.forEach(([l, t, r, b], a) => {
+        if (l < 6 || t < 6 || r > w - 6 || b > h - 6) n++;
+        for (const q of at[a]) if (l < q.x + q.r + 1 && r > q.x - q.r - 1 && t < q.y + q.r + 1 && b > q.y - q.r - 1) n++;
+      });
+      return n;
+    }));
+    const clash = (A, B) => { let n = 0; for (let a = 0; a < A.length; a++) if (A[a][0] < B[a][2] + 6 && A[a][2] > B[a][0] - 6 && A[a][1] < B[a][3] + 1 && A[a][3] > B[a][1] - 1) n++; return n; };
+    let seed = 7; const rnd = n => (seed = (seed * 16807) % 2147483647) % n;
+    for (let run = 0; run < 24; run++) {
+      const pick = options.map(o => run ? rnd(o.length) : 0);
+      for (let pass = 0; pass < 14; pass++) {
+        let faults = 0, moved = false;
+        for (let i = 0; i < N; i++) {
+          let best = 0, cost = Infinity, bad = 0;
+          for (let o = 0; o < options[i].length; o++) {
+            let n = fixed[i][o];
+            for (let j = 0; j < N; j++) if (j !== i) n += clash(rects[i][o], rects[j][pick[j]]);
+            const c = n * 100 + o; if (c < cost) { cost = c; best = o; bad = n; }
+          }
+          faults += bad; if (best !== pick[i]) { pick[i] = best; moved = true; }
+        }
+        if (!moved) { if (!faults) return pick.map((o, i) => options[i][o]); break; }
+      }
+    }
+    return null;
+  }
+  // Turn only if every name stays clear the whole way round; otherwise hold the map still.
+  function place() {
+    const step = 12;
+    spots = solve(Array.from({ length: step + 1 }, (_, k) => TURN * k / step)); turns = !!spots;
+    if (!turns) { group.rotation.y = 0; spots = solve([0]); }
+    return !!spots;
+  }
+
   function render() {
     renderer.render(scene, cam);
     const w = box.clientWidth, h = box.clientHeight;
-    if (!sizes) sizes = labels.map(el => [el.offsetWidth, el.offsetHeight]);
-    const boxes = meshes.map((m, i) => {
-      m.getWorldPosition(v); const z = v.z; v.project(cam);
-      const x = (v.x * .5 + .5) * w, y = (-v.y * .5 + .5) * h + (nodes[i].type === 'project' ? 14 : 20);
-      const el = labels[i];
-      el.style.transform = `translate(${x}px, ${y}px) translate(-50%, 0)`;
-      el.style.zIndex = String(Math.round(100 + z * 5));
-      const [lw, lh] = sizes[i];
-      return { i, z, l: x - lw / 2 - 3, r: x + lw / 2 + 3, t: y - 1, b: y + lh + 1 };
+    meshes.forEach((m, i) => {
+      m.getWorldPosition(v).project(cam);
+      const [x, y] = spots ? spots[i] : [8, -9];
+      labels[i].style.transform = `translate(${(v.x * .5 + .5) * w + x}px, ${(-v.y * .5 + .5) * h + y}px)`;
     });
-    // Hide a label that would overlap one already placed, so no two labels sit on top of each other.
-    // Order: the hovered label first, then hubs (skills, sources), then nearer projects.
-    boxes.sort((a, b) => (b.i === hover) - (a.i === hover) || rank[nodes[a.i].type] - rank[nodes[b.i].type] || b.z - a.z);
-    const placed = [];
-    for (const bx of boxes) {
-      const hit = placed.some(p => bx.l < p.r && bx.r > p.l && bx.t < p.b && bx.b > p.t);
-      labels[bx.i].classList.toggle('clash', hit);
-      if (!hit) placed.push(bx);
-    }
   }
   function loop() {
     if (raf) return;
@@ -174,12 +218,13 @@ async function three(data, byId) {
       raf = 0;
       if (!visible || document.hidden) return;
       const dt = Math.min(t - last, 50); last = t;
-      spun += dt; // turn slowly for 5 s, then hold still (WCAG 2.2.2: nothing moves on its own for longer)
-      if (hover < 0 && spun < 5000) group.rotation.y += dt * .00008;
+      // turn slowly for 5 s, then hold still (WCAG 2.2.2: nothing moves on its own for longer)
+      if (turns && hover < 0 && group.rotation.y < TURN) group.rotation.y = Math.min(TURN, group.rotation.y + dt * TURN / 5000);
       else if (!need) return; // nothing changed: stop the loop until a hover or resize asks for a frame
       render(); need = false;
       loop();
     });
   }
-  paint(); resize(); render(); box.classList.add('ready'); started = true; loop();
+  await document.fonts.ready; // names are measured, so the real font must be in first
+  paint(); resize(); if (!place()) throw new Error('names do not fit'); render(); box.classList.add('ready'); started = true; loop();
 }
