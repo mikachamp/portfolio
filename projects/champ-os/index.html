@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHAMP OS case study</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M7 24V8l9 10 9-10v16' fill='none' stroke='%23ff9d42' stroke-width='3'/%3E%3C/svg%3E">
-<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 93 specialist role agents through a markdown task queue with locks and human approval gates, plus an always-on fleet of 14 agents and a Director, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
+<meta name="description" content="How CHAMP OS works: a multi-agent system where a lead agent orchestrates 93 specialist role agents through a markdown task queue with locks and human approval gates, plus an on-demand fleet of 14 agents and a Director, an Electron desktop app and a markdown vault. Architecture, data flow, approval workflow and an honest security section.">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="champ-os.css">
@@ -29,15 +29,15 @@
 
 <section class="col" aria-labelledby="built">
 <h2 id="built">What I built</h2>
-<p>I designed CHAMP OS and built it with Claude Code. A lead agent hands tasks to 93 specialist role agents through a markdown task queue with locks. A separate always-on fleet of 14 agents and a Director does the daily jobs. An Electron app is the control surface, and an Obsidian vault holds shared memory.</p>
+<p>I designed CHAMP OS and built it with Claude Code. A lead agent hands tasks to 93 specialist role agents through a markdown task queue with locks. A separate on-demand fleet of 14 agents and a Director does the daily jobs, once I press Start agents. An Electron app is the control surface, and an Obsidian vault holds shared memory.</p>
 </section>
 <section class="col" aria-labelledby="results">
 <h2 id="results">Results</h2>
 <ul class="res">
-<li><span class="fig">93</span> <span class="tx">role agents, plus an always-on fleet of 14 agents and a Director.</span></li>
-<li><span class="tx">Automated tests cover the agent services and the desktop app.</span></li>
-<li><span class="tx">The Director may run only 8 fixed actions, and only after my reply.</span></li>
+<li><span class="fig">93</span> <span class="tx">role agents, plus an on-demand fleet of 14 agents and a Director.</span></li>
+<li><span class="fig">8</span> <span class="tx">fixed actions are all the Director may run, and only after my reply.</span></li>
 </ul>
+<p>Automated tests cover the agent services and the desktop app.</p>
 </section>
 <section class="col" aria-labelledby="how">
 <h2 id="how">How it works</h2>

@@ -6,8 +6,8 @@
 <svg viewBox="0 0 1000 470" style="min-width:1167px;height:max(100vh,549px)" role="img" aria-labelledby="wf-t wf-d" xmlns="http://www.w3.org/2000/svg" class="dgfile">
 <meta xmlns="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/>
 <g class="dg">
-<title id="wf-t">Always-on fleet: Director workflow with the approval step</title>
-<desc id="wf-d">Four lanes: You, Director, Agent and Vault. Step 1: you open CHAMP OS; the app starts the fleet and tells the orchestrator a session started. Step 2: the Director writes a check-in from gathered facts with a model call, ending with a question that offers one of 8 allowed actions. Step 3: you reply in Agent Chat. Step 4, the approval step: the Director reads the reply; if you agreed and the action is on the allowlist, it continues; if not, the reply is routed as a new request or it asks one follow-up question. Step 5: the orchestrator posts to the agent's trigger; the agent sets its state to Working, calls the model and writes a note. Step 6: the note, the chat and the director log are saved in the vault. Step 7: the result is posted back into Agent Chat.</desc>
+<title id="wf-t">On-demand fleet: Director workflow with the approval step</title>
+<desc id="wf-d">Four lanes: You, Director, Agent and Vault. Step 1: you press Start agents in CHAMP OS; the app starts the fleet and tells the orchestrator a session started. Opening the app does not start any agents. Step 2: the Director writes a check-in from gathered facts with a model call, ending with a question that offers one of 8 allowed actions. Step 3: you reply in Agent Chat. Step 4, the approval step: the Director reads the reply; if you agreed and the action is on the allowlist, it continues; if not, the reply is routed as a new request or it asks one follow-up question. Step 5: the orchestrator posts to the agent's trigger; the agent sets its state to Working, calls the model and writes a note. Step 6: the note, the chat and the director log are saved in the vault. Step 7: the result is posted back into Agent Chat.</desc>
 <defs>
 <marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
 <marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-a"/></marker>
@@ -24,7 +24,7 @@
 <text class="tt" x="22" y="416">Vault</text>
 
 <rect class="bx" x="118" y="50" width="150" height="70" rx="8"/>
-<text class="t" x="130" y="74">1 &#183; Open CHAMP OS</text><text class="ts" x="130" y="92">starts the fleet</text><text class="ts" x="130" y="108">pings the Director</text>
+<text class="t" x="130" y="74">1 &#183; Start agents</text><text class="ts" x="130" y="92">button in the app</text><text class="ts" x="130" y="108">pings the Director</text>
 <path class="ln" d="M193,120 V201 H246" marker-end="url(#cm)"/>
 
 <rect class="bx" x="250" y="158" width="190" height="86" rx="8"/>
