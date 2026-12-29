@@ -56,9 +56,9 @@
 <text class="ts" x="688" y="164">click or Ctrl+Enter</text>
 
 <polygon class="bx-g" points="600,230 679,178 758,230 679,282"/>
-<text class="t mid" x="679" y="224">5 &#183; Sign and send</text>
-<text class="ts mid" x="679" y="241">action + grammar</text>
-<text class="ts mid" x="679" y="256">ok?</text>
+<text class="t mid" x="679" y="213">5 &#183; Sign</text>
+<text class="t mid" x="679" y="230">and send</text>
+<text class="ts mid" x="679" y="247">grammar ok?</text>
 
 <path class="ln-c" d="M600,230 H595" marker-end="url(#cc)"/>
 <text class="ts tc" x="610" y="294">no</text>
