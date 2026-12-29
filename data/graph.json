@@ -14,7 +14,7 @@
     { "id": "nest-plugin", "label": "Illustrator Nest plugin", "type": "project", "href": "projects/nest-plugin/index.html" },
     { "id": "playground", "label": "Design Playground and Site Tuner", "type": "project", "href": "projects/design-playground/index.html" },
     { "id": "spotlight-shelf", "label": "Spotlight Shelf", "type": "project", "href": "projects/spotlight-shelf/index.html" },
-    { "id": "gyro-winder", "label": "Gyro Winder Live v2", "type": "project", "href": "projects.html#gyro-winder" },
+    { "id": "gyro-winder", "label": "Gyro Winder v2", "type": "project", "href": "projects.html#gyro-winder" },
     { "id": "gyro-review", "label": "Gyro winder: can it be made?", "type": "project", "href": "projects.html#gyro-review" },
     { "id": "dime3", "label": "Dime3 hardware", "type": "project", "href": "projects.html#dime3" },
     { "id": "chillipepper", "label": "Chillipepper 3D", "type": "project", "href": "projects.html#chillipepper" },

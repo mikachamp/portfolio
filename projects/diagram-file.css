@@ -2,3 +2,6 @@
    project.css and the page CSS; this only paints the background so it fits the screen and can be pinch-zoomed. */
 @import url("../fonts/fonts.css");
 svg.dgfile { background: var(--card); }
+/* T-0278: small labels sit on tinted boxes, so the label colours are one step stronger here (4.5:1 in both themes) */
+svg.dgfile { --muted: #50555C; --dg-soft: #50555C; --accent: #245A54; --flag: #97422D; }
+@media (prefers-color-scheme: dark) { svg.dgfile:root:root { --muted: #B4B9BE; --dg-soft: #B4B9BE; --accent: #7FC3B9; --flag: #E58A6E; } }

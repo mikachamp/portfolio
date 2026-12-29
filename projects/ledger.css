@@ -85,6 +85,7 @@ body.cs .dg svg[viewBox^="0 0 760 "]{min-width:887px}
 body.cs .dg svg[viewBox^="0 0 720 "]{min-width:840px}
 body.cs .dg svg[viewBox^="0 0 640 "]{min-width:747px}
 body.cs .dg-hint{display:inline-flex;font:500 16px/1.5 var(--f-head)}
+body.cs .dg-hint[hidden]{display:none!important}
 
 /* training charts (Dog Breed): 400-unit viewBox, 12px labels; never drawn narrower than 343px x 1.0 at 14px */
 body.cs .ch{min-width:0}

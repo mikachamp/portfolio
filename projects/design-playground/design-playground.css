@@ -14,10 +14,10 @@ code{font:400 .88em var(--f-mono);background:var(--card);border:1px solid var(--
 .feat li{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:400 .98rem/1.5 var(--f-head)}
 .feat li b{display:block;font:500 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 
-/* Screenshot beside text (tuner panel is a tall, narrow shot) */
-.side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;max-width:900px;width:100%;margin-inline:auto}
-.side figure img{max-width:300px}
-@media (max-width:700px){.side{grid-template-columns:1fr}.side figure img{margin-inline:auto}}
+/* T-0278: compare view beside the tuner panel, which is a 330px wide shot and is never drawn larger */
+.shot-pair{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}
+.shot-pair .tuner{max-width:330px}
+@media (max-width:1000px){.shot-pair{grid-template-columns:minmax(0,1fr)}}
 
 /* Diagrams: on phones they scroll sideways inside the frame. Each SVG's min-width equals its viewBox width,
    so 11px diagram text is never drawn smaller than 11px. The page itself never overflows. */
@@ -39,7 +39,7 @@ code{font:400 .88em var(--f-mono);background:var(--card);border:1px solid var(--
 .dg text{font-family:var(--f-head);fill:var(--fg)}
 .dg .tt{font-size:15px;font-weight:700}
 .dg .t{font-size:13.5px;font-weight:600}
-.dg .ts{font-family:var(--f-mono);font-size:12px;fill:#b4b9be}
+.dg .ts{font-family:var(--f-mono);font-size:12px;fill:var(--dg-soft,#b4b9be)}
 .dg .tc{fill:var(--flag)}
 .dg .ta{fill:var(--accent)}
 .dg .mid{text-anchor:middle}

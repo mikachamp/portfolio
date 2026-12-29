@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="../ledger.css">
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<body class="cs"><a class="skip" href="#content">Skip to content</a>
 <main id="main">
 <div class="split">
 <header class="pane">
 <nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#plinth" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<h1 class="long">Designing in Fusion 360 with AI</h1>
+<h1 id="content" tabindex="-1" class="long">Designing in Fusion 360 with AI</h1>
 <p class="lede">A sneaker launch needed a soft, twisted display plinth that prints in one piece, with no support marks.</p>
 <dl class="led"><div><dt>Status</dt><dd class="st">In progress</dd></div><div><dt>Note</dt><dd class="warn">Sample not printed yet</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Direction and review</dd></div><div><dt>Stack</dt><dd>Autodesk Fusion 360, a Claude agent through its API connector, Python scripts, STL export, Bambu Lab H2D.</dd></div></dl>
 </header>
@@ -36,7 +36,7 @@
 <ul class="res">
 <li><span class="fig">4</span> <span class="tx">rounds from brief to print file, in one afternoon.</span></li>
 <li><span class="fig">0%</span> <span class="tx">of the side area is steeper than 45&deg;, so it is designed to print without supports.</span></li>
-<li><span class="fig">315&nbsp;mm</span> <span class="tx">across exactly, so it fits the Bambu Lab H2D in one piece. Not printed yet.</span></li>
+<li><span class="fig">315&nbsp;mm</span> <span class="tx">across, so it fits the Bambu Lab H2D in one piece. Not printed yet.</span></li>
 </ul>
 </section>
 <section class="col" aria-labelledby="how">
@@ -97,7 +97,7 @@
 <text class="ts ta" x="48" y="348">edit: tube size, twist</text>
 <rect class="bx-a" x="290" y="226" width="208" height="62" rx="8"/>
 <text class="t" x="302" y="250">API connector</text>
-<text class="ts" x="302" y="270">scripts in, screenshots out</text>
+<text class="ts" x="302" y="270">scripts in, pictures out</text>
 <rect class="bx" x="290" y="302" width="208" height="62" rx="8"/>
 <text class="t" x="302" y="326">Scripts run in Fusion</text>
 <text class="ts" x="302" y="346">agent-written code</text>
@@ -139,6 +139,7 @@
 </div>
 </main>
 <script src="../../js/back.js"></script>
+<script src="../../js/diagram-hint.js"></script>
 <script src="../../js/reveal.js" defer></script>
 </body>
 </html>

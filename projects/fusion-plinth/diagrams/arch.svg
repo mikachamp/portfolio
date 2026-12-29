@@ -53,7 +53,7 @@
 <text class="ts ta" x="48" y="348">edit: tube size, twist</text>
 <rect class="bx-a" x="290" y="226" width="208" height="62" rx="8"/>
 <text class="t" x="302" y="250">API connector</text>
-<text class="ts" x="302" y="270">scripts in, screenshots out</text>
+<text class="ts" x="302" y="270">scripts in, pictures out</text>
 <rect class="bx" x="290" y="302" width="208" height="62" rx="8"/>
 <text class="t" x="302" y="326">Scripts run in Fusion</text>
 <text class="ts" x="302" y="346">agent-written code</text>

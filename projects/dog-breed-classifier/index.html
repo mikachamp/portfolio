@@ -13,12 +13,12 @@
 <link rel="stylesheet" href="../ledger.css">
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<body class="cs"><a class="skip" href="#content">Skip to content</a>
 <main id="main">
 <div class="split">
 <header class="pane">
 <nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#dog-breed" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<h1><span class="nm">Dog Breed Classifier</span><span class="ds"><span class="c">: </span>120 breeds with transfer learning</span></h1>
+<h1 id="content" tabindex="-1"><span class="nm">Dog Breed Classifier</span><span class="ds"><span class="c">: </span>120 breeds with transfer learning</span></h1>
 <p class="lede">Tell 120 dog breeds apart from a single photo, with only about 85 labelled photos per breed.</p>
 <dl class="led"><div><dt>Status</dt><dd class="st">Practice/Study</dd></div><div><dt>Note</dt><dd class="warn">Overfits: 97.2% train vs 78.1% validation</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Role</dt><dd>Course project, then my own experiments</dd></div><div><dt>Stack</dt><dd>Python, TensorFlow 2.15, TF Hub, Keras, Google Colab.</dd></div></dl>
 </header>
@@ -35,7 +35,7 @@
 <ul class="res">
 <li><span class="fig">78.1%</span> <span class="tx">validation accuracy (top-1) on 2,045 images, against 0.8% for a random guess.</span></li>
 <li><span class="fig">97.2%</span> <span class="tx">training accuracy against 78.1% validation: the model overfits.</span></li>
-<li><span class="tx">Fine-tuning the base cut validation accuracy to about 45%, so the last run froze it again.</span></li>
+<li><span class="fig">45%</span> <span class="tx">validation accuracy, roughly, after fine-tuning the base, so the last run froze it again.</span></li>
 </ul>
 </section>
 <section class="col" aria-labelledby="how">
@@ -244,6 +244,7 @@
 </div>
 </main>
 <script src="../../js/back.js"></script>
+<script src="../../js/diagram-hint.js"></script>
 <script src="../../js/reveal.js" defer></script>
 </body>
 </html>

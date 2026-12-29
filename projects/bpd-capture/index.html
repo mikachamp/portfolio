@@ -13,12 +13,12 @@
 <link rel="stylesheet" href="../ledger.css">
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<body class="cs"><a class="skip" href="#content">Skip to content</a>
 <main id="main">
 <div class="split">
 <header class="pane">
 <nav class="pgback inline" aria-label="Page navigation"><a href="../../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../../index.html">Home</a></nav>
-<h1><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>an offline job tracker for a workshop floor</span></h1>
+<h1 id="content" tabindex="-1"><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>an offline job tracker for a workshop floor</span></h1>
 <p class="lede">Job photos taken on a normal phone camera end up mixed with everything else, with no record of due dates or sign-offs.</p>
 <dl class="led"><div><dt>Status</dt><dd class="st">Prototype, not in use</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Builder (design, build, testing)</dd></div><div><dt>Stack</dt><dd>React Native, Expo, Electron, TypeScript, SQLite, Three.js. Version 1.4.2.</dd></div></dl>
 <p class="btn-row"><a class="btn" href="../../BPD-Capture/index.html">Field demo and build story &rarr;</a></p>
@@ -34,7 +34,7 @@
 <h2 id="results">Results</h2>
 <ul class="res">
 <li><span class="fig">0</span> <span class="tx">crashes in 9,000 random UI events, a 412&nbsp;ms median cold start, and 3 of 3 scripted workflow runs passed. These come from an Android emulator, not a physical phone.</span></li>
-<li><span class="fig">9</span> <span class="tx">path-safety tests cover a bug found in a security review: CE numbers made only of dots. It is fixed.</span></li>
+<li><span class="fig">9</span> <span class="tx">path-safety tests. They cover a bug found in a security review, CE numbers made only of dots, which is fixed.</span></li>
 <li><span class="fig">4</span> <span class="tx">order stages and 3 production steps, with the same rules on phone and PC.</span></li>
 </ul>
 </section>
@@ -154,6 +154,7 @@
 </main>
 <script src="../../js/back.js"></script>
 <script src="../../js/fold.js"></script>
+<script src="../../js/diagram-hint.js"></script>
 <script src="../../js/reveal.js" defer></script>
 </body>
 </html>

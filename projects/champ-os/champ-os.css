@@ -68,9 +68,10 @@ code{font:400 .88em var(--f-mono);background:var(--card);border:1px solid var(--
 
 .arch-img{display:block;width:1200px;max-width:none;height:auto;border-radius:16px}
 /* T-0278: the 14px labels stay 14px; below 1312px the diagram scrolls inside its frame like the others */
-#roles-architecture p:has(> a > .arch-img){overflow-x:auto}
+.arch-scroll{overflow-x:auto}
+.arch-scroll>a{display:block;width:max-content;outline-offset:-3px}
 .arch-new{margin:24px 0 12px}
 /* T-0249: on phones the 1200px diagram shrinks to about 3.6px text, so phones get the eight layers as a plain list plus the link */
 .arch-list{display:none}
-@media (max-width:700px){#roles-architecture p:has(> a > .arch-img){display:none}.arch-list{display:block;margin:0 0 16px;padding-left:1.4em;line-height:1.6;color:var(--fg)}.arch-list li{margin:4px 0}}
+@media (max-width:700px){.arch-scroll,#roles-architecture .dg-hint{display:none!important}.arch-list{display:block;margin:0 0 16px;padding-left:1.4em;line-height:1.6;color:var(--fg)}.arch-list li{margin:4px 0}}
 @media (max-width:700px){.arch-list.arch-h{padding-left:0;margin:8px 0 6px;font-size:1.1rem}}

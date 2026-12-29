@@ -61,6 +61,15 @@ ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 table { border-collapse: collapse; width: 100%; font: 400 16px/1.5 var(--f-head); min-width: 520px; }
 th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font: 600 15px var(--f-head); color: var(--muted); }
+.tl { display: none; }
+@media (max-width: 700px) { /* T-0278: each finding stacks, so the outcome is never off screen */
+  table { min-width: 0; }
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 2px 0; border: 0; }
+  .tl { display: inline; color: var(--muted); }
+}
 .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .cta a { font: 600 .95rem var(--f-head); text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--fg); padding: 10px 16px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
 .cta a:hover { border-color: var(--accent); }
@@ -81,13 +90,13 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
 <link rel="stylesheet" href="../projects/ledger.css">
 <link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body class="cs"><a class="skip" href="#main">Skip to content</a>
+<body class="cs"><a class="skip" href="#content">Skip to content</a>
 <main id="main">
 <div class="split">
 <header class="pane">
 <nav class="pgback inline" aria-label="Page navigation"><a href="../projects.html#bpd-capture" data-back>&larr; Back</a><a href="../index.html">Home</a></nav>
-<h1><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>a field photo app for Blueprint Digital</span></h1>
-<p class="lede">I designed and built an offline Android app, with a Windows desktop version, that lets site teams photograph and file every job by its CE number, then send a finished field report from the van.</p>
+<h1 id="content" tabindex="-1"><span class="nm">BPD Capture</span><span class="ds"><span class="c">: </span>a field photo app for Blueprint Digital</span></h1>
+<p class="lede">I designed and built an offline Android app, with a Windows desktop version, for photographing and filing every job by its CE number and sending a finished field report from the van.</p>
 <dl class="led"><div><dt>Status</dt><dd class="st">Prototype, not in use</dd></div><div><dt>Role</dt><dd>Builder (design, build, testing)</dd></div><div><dt>Built with</dt><dd>Claude Code (my AI coding tool)</dd></div><div><dt>Stack</dt><dd>Expo / React Native, Electron, Three.js, SQLite</dd></div><div><dt>Shipped</dt><dd>Android APK via GitHub Releases, v1.0 to v1.4.2</dd></div></dl>
 </header>
 <div class="right">
@@ -148,7 +157,7 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
 
   <section class="col">
     <h2>The same jobs on a Windows PC</h2>
-    <p>A Windows version, built with Electron, mirrors the phone app's screens and data model for office work: reviewing jobs, adding photos from files or a webcam, and the same startup animation. Syncing data between the two through GitHub is planned next.</p>
+    <p>A Windows version, built with Electron, mirrors the phone app's screens and data model for office work: reviewing jobs, adding photos from files or a webcam, and the same startup animation. Syncing data between the two through GitHub is built but not switched on.</p>
   </section>
   <figure class="wide"><img src="media/desktop-app.jpg" alt="Desktop app: header with logo and tabs for Dashboard, Calendar, Insights and Clients, search bar and New Order button" width="1400" height="845" loading="lazy" decoding="async"><figcaption>The desktop app's dashboard.</figcaption></figure>
 
@@ -156,13 +165,13 @@ footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--mute
     <h2>Testing it the way an attacker would</h2>
     <p>Before going further I ran a security check of both apps: a code review with Claude Code, then ten real attack attempts inside the desktop app (reading system files, escaping the data folder, deleting files outside it, navigating to a website). All ten are now blocked, and normal use still works.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Security findings">
-<table>
-      <thead><tr><th>Finding</th><th>Severity</th><th>Outcome</th></tr></thead>
-      <tbody>
-        <tr><td>A job number like <code>..</code> could point outside the jobs folder; deleting that job would have wiped every job's photos</td><td>High</td><td>Fixed in both apps with shared validation</td></tr>
-        <tr><td>Desktop accepted any file path from its own screens</td><td>High</td><td>Fixed: files outside the app's data folder are refused</td></tr>
-        <tr><td>Desktop window could be navigated to a website</td><td>Medium</td><td>Fixed: navigation and pop-ups blocked</td></tr>
-        <tr><td>Release signing hardening</td><td>–</td><td>Planned</td></tr>
+<table role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader">Finding</th><th role="columnheader">Severity</th><th role="columnheader">Outcome</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell">A job number like <code>..</code> could point outside the jobs folder; deleting that job would have wiped every job's photos</td><td role="cell"><span class="tl">Severity: </span>High</td><td role="cell"><span class="tl">Outcome: </span>Fixed in both apps with shared validation</td></tr>
+        <tr role="row"><td role="cell">Desktop accepted any file path from its own screens</td><td role="cell"><span class="tl">Severity: </span>High</td><td role="cell"><span class="tl">Outcome: </span>Fixed: files outside the app's data folder are refused</td></tr>
+        <tr role="row"><td role="cell">Desktop window could be navigated to a website</td><td role="cell"><span class="tl">Severity: </span>Medium</td><td role="cell"><span class="tl">Outcome: </span>Fixed: navigation and pop-ups blocked</td></tr>
+        <tr role="row"><td role="cell">Release signing hardening</td><td role="cell"><span class="tl">Severity: </span>–</td><td role="cell"><span class="tl">Outcome: </span>Planned</td></tr>
       </tbody>
     </table></div>
     <p>SQL injection was already ruled out, because every query passes typed text as data. An automatic check now fails the build if anyone ever writes a query that pastes text in.</p>

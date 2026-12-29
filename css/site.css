@@ -105,7 +105,7 @@ section { padding: 84px 0; }
 .contact p { color: var(--fg-2); }
 .contact .cta { justify-content: center; margin-top: 22px; }
 footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 13px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 nav.top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .2s, border-color .2s; border-bottom: 1px solid transparent; }
 nav.top.solid { background: rgba(11,12,14,.86); backdrop-filter: blur(10px); border-color: var(--line); }
 nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
@@ -148,7 +148,7 @@ nav.top .links a { text-decoration: none; color: var(--fg-2); } nav.top .links a
   .grid4, .grid2 { gap: 12px; margin-top: 22px; }
   .box { padding: 18px; }
   .contact { padding: 64px 0 52px; }
-  footer .wrap { flex-direction: column; gap: 6px; }
+  footer .wrap { flex-direction: column; align-items: stretch; gap: 6px; }
   footer { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
 }
 
@@ -334,7 +334,6 @@ section.alt + section { padding-top: 96px; }
 /* T-0120: short project pages (nest-plugin, offline-chat, security-roles, subagents). Their inline style="" was blocked
    by the CSP, so the 640px thumbnail overflowed phones; the same styles now live here. */
 .pj .wrap.stub { max-width: 760px; }
-.stub-img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; margin: 0 0 18px; }
 .soon.stub-status { margin-top: 22px; }
 
 /* T-0120: thumb-friendly nav on phones. Every nav target is 44px tall; on 360-400px screens the bar tightens so
